@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using VinMart.BUS;
 
@@ -13,24 +6,29 @@ namespace VinMart.GUI.BanHang
 {
     public partial class frmBanHang : Form
     {
+        // Tạo đối tượng xử lý nghiệp vụ bán hàng
+        private BanHangBUS banHangBUS = new BanHangBUS();
+
+        // Hàm khởi tạo Form
         public frmBanHang()
         {
             InitializeComponent();
+        }
+
+        // Chạy khi Form được tải
+        private void frmBanHang_Load(object sender, EventArgs e)
+        {
             TaiDanhSachSanPham();
         }
 
-        private void frmBanHang_Load(object sender, EventArgs e)
-        {
-
-        }
-        private BanHangBUS banHangBUS = new BanHangBUS();
-
+        // Hiển thị danh sách sản phẩm
         private void TaiDanhSachSanPham()
         {
             dgvSanPham.AutoGenerateColumns = true;
 
             dgvSanPham.DataSource = null;
-            dgvSanPham.DataSource = banHangBUS.LaySanPhamMau();
+            dgvSanPham.DataSource =
+                banHangBUS.LaySanPhamMau();
 
             dgvSanPham.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
@@ -39,6 +37,7 @@ namespace VinMart.GUI.BanHang
             dgvSanPham.AllowUserToAddRows = false;
         }
 
+        // Bỏ chọn sản phẩm khi Form vừa hiển thị
         private void frmBanHang_Shown(object sender, EventArgs e)
         {
             dgvSanPham.ClearSelection();
