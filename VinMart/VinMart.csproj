@@ -83,10 +83,16 @@
     <Folder Include="BUS\" />
     <Folder Include="DAL\" />
     <Folder Include="Database\" />
-    <Folder Include="Form\BanHang\" />
-    <Folder Include="Form\DangNhap\" />
-    <Folder Include="Form\Kho\" />
-    <Folder Include="Form\SanPham\" />
+    <Folder Include="GUI\BanHang\" />
+    <Folder Include="GUI\DangNhap\" />
+    <Folder Include="GUI\DanhMuc\" />
+    <Folder Include="GUI\HoaDon\" />
+    <Folder Include="GUI\KhachHang\" />
+    <Folder Include="GUI\Kho\" />
+    <Folder Include="GUI\NhanVien\" />
+    <Folder Include="GUI\SanPham\" />
+    <Folder Include="GUI\TaiKhoan\" />
+    <Folder Include="GUI\ThongKe\" />
     <Folder Include="Helpers\" />
     <Folder Include="Models\" />
   </ItemGroup>
