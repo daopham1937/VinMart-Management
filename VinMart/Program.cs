@@ -16,6 +16,14 @@ namespace VinMart
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            if (VinMart.DAL.DbConnection.TestConnection())
+            {
+                MessageBox.Show("Kết nối SQL Server thành công!");
+            }
+            else
+            {
+                MessageBox.Show("Kết nối SQL Server thất bại!");
+            }
             Application.Run(new frmMain());
         }
     }
