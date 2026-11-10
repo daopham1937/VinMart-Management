@@ -30,18 +30,17 @@
         {
             this.lbTieuDe = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtMaSanPham = new System.Windows.Forms.TextBox();
-            this.txtTenSanPham = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.txtDanhMuc = new System.Windows.Forms.TextBox();
-            this.label3 = new System.Windows.Forms.Label();
-            this.txtDonGia = new System.Windows.Forms.TextBox();
-            this.label4 = new System.Windows.Forms.Label();
-            this.txtSoLuongTon = new System.Windows.Forms.TextBox();
-            this.label5 = new System.Windows.Forms.Label();
             this.txtDoViTinh = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
+            this.txtSoLuongTon = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.txtDonGia = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
+            this.txtTenSanPham = new System.Windows.Forms.TextBox();
+            this.label2 = new System.Windows.Forms.Label();
+            this.txtMaSanPham = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
             this.btnThem = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
@@ -50,6 +49,7 @@
             this.textBox1 = new System.Windows.Forms.TextBox();
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.dgvSanPham = new System.Windows.Forms.DataGridView();
+            this.cbDanhMuc = new System.Windows.Forms.ComboBox();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSanPham)).BeginInit();
             this.SuspendLayout();
@@ -66,13 +66,13 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.cbDanhMuc);
             this.groupBox1.Controls.Add(this.txtDoViTinh);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.txtSoLuongTon);
             this.groupBox1.Controls.Add(this.label5);
             this.groupBox1.Controls.Add(this.txtDonGia);
             this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.txtDanhMuc);
             this.groupBox1.Controls.Add(this.label3);
             this.groupBox1.Controls.Add(this.txtTenSanPham);
             this.groupBox1.Controls.Add(this.label2);
@@ -86,73 +86,22 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin sản phẩm";
             // 
-            // label1
+            // txtDoViTinh
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.label1.Location = new System.Drawing.Point(25, 48);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(119, 21);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Mã sản phẩm: ";
+            this.txtDoViTinh.Location = new System.Drawing.Point(554, 151);
+            this.txtDoViTinh.Name = "txtDoViTinh";
+            this.txtDoViTinh.Size = new System.Drawing.Size(174, 30);
+            this.txtDoViTinh.TabIndex = 11;
             // 
-            // txtMaSanPham
+            // label6
             // 
-            this.txtMaSanPham.Location = new System.Drawing.Point(150, 39);
-            this.txtMaSanPham.Name = "txtMaSanPham";
-            this.txtMaSanPham.Size = new System.Drawing.Size(174, 30);
-            this.txtMaSanPham.TabIndex = 1;
-            // 
-            // txtTenSanPham
-            // 
-            this.txtTenSanPham.Location = new System.Drawing.Point(150, 94);
-            this.txtTenSanPham.Name = "txtTenSanPham";
-            this.txtTenSanPham.Size = new System.Drawing.Size(174, 30);
-            this.txtTenSanPham.TabIndex = 3;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.label2.Location = new System.Drawing.Point(25, 103);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(124, 21);
-            this.label2.TabIndex = 2;
-            this.label2.Text = "Tên sản phẩm: ";
-            // 
-            // txtDanhMuc
-            // 
-            this.txtDanhMuc.Location = new System.Drawing.Point(150, 151);
-            this.txtDanhMuc.Name = "txtDanhMuc";
-            this.txtDanhMuc.Size = new System.Drawing.Size(174, 30);
-            this.txtDanhMuc.TabIndex = 5;
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.label3.Location = new System.Drawing.Point(25, 160);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(95, 21);
-            this.label3.TabIndex = 4;
-            this.label3.Text = "Danh mục: ";
-            // 
-            // txtDonGia
-            // 
-            this.txtDonGia.Location = new System.Drawing.Point(554, 39);
-            this.txtDonGia.Name = "txtDonGia";
-            this.txtDonGia.Size = new System.Drawing.Size(174, 30);
-            this.txtDonGia.TabIndex = 7;
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.label4.Location = new System.Drawing.Point(429, 48);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(78, 21);
-            this.label4.TabIndex = 6;
-            this.label4.Text = "Đơn giá: ";
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Times New Roman", 11F);
+            this.label6.Location = new System.Drawing.Point(429, 160);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(104, 21);
+            this.label6.TabIndex = 10;
+            this.label6.Text = "Đơn vị tính: ";
             // 
             // txtSoLuongTon
             // 
@@ -171,22 +120,66 @@
             this.label5.TabIndex = 8;
             this.label5.Text = "Số lượng tồn: ";
             // 
-            // txtDoViTinh
+            // txtDonGia
             // 
-            this.txtDoViTinh.Location = new System.Drawing.Point(554, 151);
-            this.txtDoViTinh.Name = "txtDoViTinh";
-            this.txtDoViTinh.Size = new System.Drawing.Size(174, 30);
-            this.txtDoViTinh.TabIndex = 11;
+            this.txtDonGia.Location = new System.Drawing.Point(554, 39);
+            this.txtDonGia.Name = "txtDonGia";
+            this.txtDonGia.Size = new System.Drawing.Size(174, 30);
+            this.txtDonGia.TabIndex = 7;
             // 
-            // label6
+            // label4
             // 
-            this.label6.AutoSize = true;
-            this.label6.Font = new System.Drawing.Font("Times New Roman", 11F);
-            this.label6.Location = new System.Drawing.Point(429, 160);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(104, 21);
-            this.label6.TabIndex = 10;
-            this.label6.Text = "Đơn vị tính: ";
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Times New Roman", 11F);
+            this.label4.Location = new System.Drawing.Point(429, 48);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(78, 21);
+            this.label4.TabIndex = 6;
+            this.label4.Text = "Đơn giá: ";
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Times New Roman", 11F);
+            this.label3.Location = new System.Drawing.Point(25, 160);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(95, 21);
+            this.label3.TabIndex = 4;
+            this.label3.Text = "Danh mục: ";
+            // 
+            // txtTenSanPham
+            // 
+            this.txtTenSanPham.Location = new System.Drawing.Point(150, 94);
+            this.txtTenSanPham.Name = "txtTenSanPham";
+            this.txtTenSanPham.Size = new System.Drawing.Size(174, 30);
+            this.txtTenSanPham.TabIndex = 3;
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Times New Roman", 11F);
+            this.label2.Location = new System.Drawing.Point(25, 103);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(124, 21);
+            this.label2.TabIndex = 2;
+            this.label2.Text = "Tên sản phẩm: ";
+            // 
+            // txtMaSanPham
+            // 
+            this.txtMaSanPham.Location = new System.Drawing.Point(150, 39);
+            this.txtMaSanPham.Name = "txtMaSanPham";
+            this.txtMaSanPham.Size = new System.Drawing.Size(174, 30);
+            this.txtMaSanPham.TabIndex = 1;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Times New Roman", 11F);
+            this.label1.Location = new System.Drawing.Point(25, 48);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(119, 21);
+            this.label1.TabIndex = 0;
+            this.label1.Text = "Mã sản phẩm: ";
             // 
             // btnThem
             // 
@@ -266,6 +259,14 @@
             this.dgvSanPham.Size = new System.Drawing.Size(797, 193);
             this.dgvSanPham.TabIndex = 10;
             // 
+            // cbDanhMuc
+            // 
+            this.cbDanhMuc.FormattingEnabled = true;
+            this.cbDanhMuc.Location = new System.Drawing.Point(150, 151);
+            this.cbDanhMuc.Name = "cbDanhMuc";
+            this.cbDanhMuc.Size = new System.Drawing.Size(174, 30);
+            this.cbDanhMuc.TabIndex = 12;
+            // 
             // frmSanPham
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
@@ -301,7 +302,6 @@
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.TextBox txtDonGia;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtDanhMuc;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox txtTenSanPham;
         private System.Windows.Forms.Label label2;
@@ -315,5 +315,6 @@
         private System.Windows.Forms.TextBox textBox1;
         private System.Windows.Forms.Button btnTimKiem;
         private System.Windows.Forms.DataGridView dgvSanPham;
+        private System.Windows.Forms.ComboBox cbDanhMuc;
     }
 }
