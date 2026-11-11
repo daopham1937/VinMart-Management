@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Windows.Forms;
 using VinMart.BUS;
+using VinMart.Models;
+using SanPhamModel = VinMart.Models.SanPham;
 
 namespace VinMart.GUI.BanHang
 {
@@ -42,6 +44,114 @@ namespace VinMart.GUI.BanHang
         {
             dgvSanPham.ClearSelection();
             dgvSanPham.CurrentCell = null;
+        }
+        private void HienThiGioHang()
+        {
+            dgvGioHang.DataSource = null;
+            dgvGioHang.DataSource = banHangBUS.LayGioHang();
+
+            dgvGioHang.AutoSizeColumnsMode =
+                DataGridViewAutoSizeColumnsMode.Fill;
+
+            dgvGioHang.ReadOnly = true;
+            dgvGioHang.AllowUserToAddRows = false;
+
+            label3.Text = "Tổng tiền: " +
+                banHangBUS.TinhTongTien().ToString("N0") + " đ";
+        }
+        private void btnThemGio_Click(object sender, EventArgs e)
+        {
+            if (dgvSanPham.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sản phẩm!");
+                return;
+            }
+
+            SanPhamModel sanPham =
+                dgvSanPham.CurrentRow.DataBoundItem as SanPhamModel;
+
+            int soLuong = (int)nudSoLuong.Value;
+
+            try
+            {
+                banHangBUS.ThemVaoGio(sanPham, soLuong);
+
+                HienThiGioHang();
+
+                nudSoLuong.Value = 0;
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        private void btnXoaGio_Click(object sender, EventArgs e)
+        {
+            if (dgvGioHang.CurrentRow == null)
+            {
+                MessageBox.Show("Vui lòng chọn sản phẩm cần xóa!");
+                return;
+            }
+
+            ChiTietHoaDon chiTiet =
+                dgvGioHang.CurrentRow.DataBoundItem as ChiTietHoaDon;
+
+            if (chiTiet == null)
+            {
+                MessageBox.Show("Không thể xác định sản phẩm cần xóa!");
+                return;
+            }
+
+            DialogResult ketQua = MessageBox.Show(
+                "Bạn có chắc muốn xóa sản phẩm này khỏi giỏ hàng?",
+                "Xác nhận xóa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (ketQua == DialogResult.No)
+            {
+                return;
+            }
+
+            try
+            {
+                banHangBUS.XoaKhoiGio(chiTiet.MaSanPham);
+
+                HienThiGioHang();
+
+                dgvGioHang.ClearSelection();
+                dgvGioHang.CurrentCell = null;
+
+                MessageBox.Show("Đã xóa sản phẩm khỏi giỏ hàng!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            string tuKhoa = txtTimKiem.Text;
+
+            var ketQua = banHangBUS.TimKiemSanPham(tuKhoa);
+
+            dgvSanPham.DataSource = null;
+            dgvSanPham.DataSource = ketQua;
+
+            dgvSanPham.ClearSelection();
+            dgvSanPham.CurrentCell = null;
+
+            if (ketQua.Count == 0)
+            {
+                MessageBox.Show(
+                    "Không tìm thấy sản phẩm phù hợp!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
         }
     }
 }
