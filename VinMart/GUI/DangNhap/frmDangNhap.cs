@@ -16,5 +16,6 @@ namespace VinMart.GUI.DangNhap
         {
             InitializeComponent();
         }
+
     }
 }
