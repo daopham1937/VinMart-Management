@@ -66,17 +66,18 @@
             this.btnThoat.Location = new System.Drawing.Point(275, 441);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(182, 52);
-            this.btnThoat.TabIndex = 3;
+            this.btnThoat.TabIndex = 8;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
             // 
             // txtMatKhau
             // 
             this.txtMatKhau.Location = new System.Drawing.Point(77, 336);
+            this.txtMatKhau.MaxLength = 100;
             this.txtMatKhau.Name = "txtMatKhau";
             this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(304, 30);
-            this.txtMatKhau.TabIndex = 4;
+            this.txtMatKhau.TabIndex = 5;
             this.txtMatKhau.UseSystemPasswordChar = true;
             // 
             // txtTenDangNhap
@@ -84,7 +85,7 @@
             this.txtTenDangNhap.Location = new System.Drawing.Point(77, 235);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
             this.txtTenDangNhap.Size = new System.Drawing.Size(304, 30);
-            this.txtTenDangNhap.TabIndex = 5;
+            this.txtTenDangNhap.TabIndex = 3;
             // 
             // lblTenDangNhap
             // 
@@ -92,7 +93,7 @@
             this.lblTenDangNhap.Location = new System.Drawing.Point(73, 188);
             this.lblTenDangNhap.Name = "lblTenDangNhap";
             this.lblTenDangNhap.Size = new System.Drawing.Size(124, 23);
-            this.lblTenDangNhap.TabIndex = 6;
+            this.lblTenDangNhap.TabIndex = 2;
             this.lblTenDangNhap.Text = "Tên đăng nhập";
             // 
             // lblMatKhau
@@ -101,7 +102,7 @@
             this.lblMatKhau.Location = new System.Drawing.Point(73, 289);
             this.lblMatKhau.Name = "lblMatKhau";
             this.lblMatKhau.Size = new System.Drawing.Size(82, 23);
-            this.lblMatKhau.TabIndex = 7;
+            this.lblMatKhau.TabIndex = 4;
             this.lblMatKhau.Text = "Mật khẩu";
             // 
             // chkHienMatKhau
@@ -110,7 +111,7 @@
             this.chkHienMatKhau.Location = new System.Drawing.Point(77, 384);
             this.chkHienMatKhau.Name = "chkHienMatKhau";
             this.chkHienMatKhau.Size = new System.Drawing.Size(170, 27);
-            this.chkHienMatKhau.TabIndex = 8;
+            this.chkHienMatKhau.TabIndex = 6;
             this.chkHienMatKhau.Text = "HIển thị mật khẩu";
             this.chkHienMatKhau.UseVisualStyleBackColor = true;
             // 
@@ -123,9 +124,10 @@
             this.btnDangNhap.Location = new System.Drawing.Point(65, 441);
             this.btnDangNhap.Name = "btnDangNhap";
             this.btnDangNhap.Size = new System.Drawing.Size(182, 52);
-            this.btnDangNhap.TabIndex = 9;
+            this.btnDangNhap.TabIndex = 7;
             this.btnDangNhap.Text = "Đăng nhập";
             this.btnDangNhap.UseVisualStyleBackColor = false;
+            this.btnDangNhap.Click += new System.EventHandler(this.btnDangNhap_Click);
             // 
             // frmDangNhap
             // 

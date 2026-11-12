@@ -168,9 +168,10 @@
             this.chkTrangThai.AutoSize = true;
             this.chkTrangThai.Checked = true;
             this.chkTrangThai.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkTrangThai.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkTrangThai.Location = new System.Drawing.Point(506, 156);
             this.chkTrangThai.Name = "chkTrangThai";
-            this.chkTrangThai.Size = new System.Drawing.Size(163, 27);
+            this.chkTrangThai.Size = new System.Drawing.Size(158, 27);
             this.chkTrangThai.TabIndex = 11;
             this.chkTrangThai.Text = "Đang hoạt động";
             this.chkTrangThai.UseVisualStyleBackColor = true;
@@ -178,6 +179,7 @@
             // cboVaiTro
             // 
             this.cboVaiTro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboVaiTro.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboVaiTro.FormattingEnabled = true;
             this.cboVaiTro.Location = new System.Drawing.Point(176, 159);
             this.cboVaiTro.Name = "cboVaiTro";
@@ -187,18 +189,20 @@
             // lblTrangThaiTK
             // 
             this.lblTrangThaiTK.AutoSize = true;
+            this.lblTrangThaiTK.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTrangThaiTK.Location = new System.Drawing.Point(391, 159);
             this.lblTrangThaiTK.Name = "lblTrangThaiTK";
-            this.lblTrangThaiTK.Size = new System.Drawing.Size(97, 23);
+            this.lblTrangThaiTK.Size = new System.Drawing.Size(91, 23);
             this.lblTrangThaiTK.TabIndex = 9;
             this.lblTrangThaiTK.Text = "Trạng thái:";
             // 
             // lblVaiTro
             // 
             this.lblVaiTro.AutoSize = true;
+            this.lblVaiTro.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVaiTro.Location = new System.Drawing.Point(36, 157);
             this.lblVaiTro.Name = "lblVaiTro";
-            this.lblVaiTro.Size = new System.Drawing.Size(68, 23);
+            this.lblVaiTro.Size = new System.Drawing.Size(64, 23);
             this.lblVaiTro.TabIndex = 8;
             this.lblVaiTro.Text = "Vai trò:";
             // 
@@ -212,6 +216,7 @@
             // 
             // txtTenDangNhap
             // 
+            this.txtTenDangNhap.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTenDangNhap.Location = new System.Drawing.Point(176, 104);
             this.txtTenDangNhap.Name = "txtTenDangNhap";
             this.txtTenDangNhap.Size = new System.Drawing.Size(190, 30);
@@ -220,23 +225,26 @@
             // lblMatKhau
             // 
             this.lblMatKhau.AutoSize = true;
+            this.lblMatKhau.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMatKhau.Location = new System.Drawing.Point(391, 109);
             this.lblMatKhau.Name = "lblMatKhau";
-            this.lblMatKhau.Size = new System.Drawing.Size(91, 23);
+            this.lblMatKhau.Size = new System.Drawing.Size(88, 23);
             this.lblMatKhau.TabIndex = 5;
             this.lblMatKhau.Text = "Mật khẩu:";
             // 
             // lblTenDangNhap
             // 
             this.lblTenDangNhap.AutoSize = true;
+            this.lblTenDangNhap.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenDangNhap.Location = new System.Drawing.Point(36, 109);
             this.lblTenDangNhap.Name = "lblTenDangNhap";
-            this.lblTenDangNhap.Size = new System.Drawing.Size(133, 23);
+            this.lblTenDangNhap.Size = new System.Drawing.Size(128, 23);
             this.lblTenDangNhap.TabIndex = 4;
             this.lblTenDangNhap.Text = "Tên đăng nhập:";
             // 
             // txtMaTK
             // 
+            this.txtMaTK.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMaTK.Location = new System.Drawing.Point(176, 50);
             this.txtMaTK.Name = "txtMaTK";
             this.txtMaTK.ReadOnly = true;
@@ -246,18 +254,20 @@
             // lblNhanVien
             // 
             this.lblNhanVien.AutoSize = true;
+            this.lblNhanVien.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNhanVien.Location = new System.Drawing.Point(391, 54);
             this.lblNhanVien.Name = "lblNhanVien";
-            this.lblNhanVien.Size = new System.Drawing.Size(95, 23);
+            this.lblNhanVien.Size = new System.Drawing.Size(93, 23);
             this.lblNhanVien.TabIndex = 2;
             this.lblNhanVien.Text = "Nhân viên:";
             // 
             // lblMaTK
             // 
             this.lblMaTK.AutoSize = true;
+            this.lblMaTK.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMaTK.Location = new System.Drawing.Point(36, 54);
             this.lblMaTK.Name = "lblMaTK";
-            this.lblMaTK.Size = new System.Drawing.Size(120, 23);
+            this.lblMaTK.Size = new System.Drawing.Size(116, 23);
             this.lblMaTK.TabIndex = 1;
             this.lblMaTK.Text = "Mã tài khoản:";
             // 
