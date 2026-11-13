@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using VinMart.BUS;
+using VinMart.Helpers;
 
 namespace VinMart.GUI.DangNhap
 {
@@ -61,20 +62,40 @@ namespace VinMart.GUI.DangNhap
                     return;
                 }
 
-                // 4. Đăng nhập thành công
+                // Lưu phiên đăng nhập
+                Session.DangNhap(taiKhoan);
+
+
+                Session.DangNhap(taiKhoan);
+
                 MessageBox.Show(
-                    "Đăng nhập thành công!\n" +
-                    "Xin chào: " + taiKhoan["TenDangNhap"],
+                    "Đăng nhập thành công!",
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                // 5. Mở giao diện chính
-                frmMain main = new frmMain();
-
                 this.Hide();
-                main.ShowDialog();
-                this.Close();
+
+                try
+                {
+                    using (frmMain main = new frmMain())
+                    {
+                        main.ShowDialog();
+                    }
+                }
+                finally
+                {
+                    // Xóa phiên đăng nhập cũ
+                    Session.DangXuat();
+
+                    // Hiển thị lại màn hình đăng nhập
+                    txtTenDangNhap.Clear();
+                    txtMatKhau.Clear();
+
+                    this.Show();
+                    txtTenDangNhap.Focus();
+                }
+
             }
             catch (Exception ex)
             {

@@ -78,7 +78,6 @@
             this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(304, 30);
             this.txtMatKhau.TabIndex = 5;
-            this.txtMatKhau.UseSystemPasswordChar = true;
             // 
             // txtTenDangNhap
             // 

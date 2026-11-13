@@ -69,5 +69,39 @@ namespace VinMart.DAL
             }
         }
 
+        public DataTable LayDanhSachTaiKhoan()
+        {
+            DataTable dt = new DataTable();
+
+            string sql = @"
+        SELECT
+            tk.MaTK,
+            tk.MaNV,
+            nv.HoTen,
+            tk.TenDangNhap,
+            tk.VaiTro,
+            tk.TrangThai
+        FROM dbo.TaiKhoan tk
+        INNER JOIN dbo.NhanVien nv
+            ON tk.MaNV = nv.MaNV
+        ORDER BY tk.MaTK";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    conn.Open();
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        dt.Load(reader);
+                    }
+                }
+            }
+
+            return dt;
+        }
+
+
     }
 }

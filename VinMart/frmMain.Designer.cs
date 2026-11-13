@@ -202,6 +202,7 @@
             // lblMoTa
             // 
             this.lblMoTa.AutoSize = true;
+            this.lblMoTa.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblMoTa.Location = new System.Drawing.Point(25, 75);
             this.lblMoTa.Name = "lblMoTa";
             this.lblMoTa.Size = new System.Drawing.Size(415, 20);
@@ -211,9 +212,11 @@
             // lblChaoMung
             // 
             this.lblChaoMung.AutoSize = true;
+            this.lblChaoMung.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblChaoMung.ForeColor = System.Drawing.Color.DarkGreen;
             this.lblChaoMung.Location = new System.Drawing.Point(25, 25);
             this.lblChaoMung.Name = "lblChaoMung";
-            this.lblChaoMung.Size = new System.Drawing.Size(205, 20);
+            this.lblChaoMung.Size = new System.Drawing.Size(365, 41);
             this.lblChaoMung.TabIndex = 1;
             this.lblChaoMung.Text = "TỔNG QUAN HỆ THỐNG";
             // 
@@ -436,6 +439,7 @@
             this.btnDangXuat.TabIndex = 10;
             this.btnDangXuat.Text = "Đăng xuất";
             this.btnDangXuat.UseVisualStyleBackColor = true;
+            this.btnDangXuat.Click += new System.EventHandler(this.btnDangXuat_Click);
             // 
             // btnThongKe
             // 
@@ -534,6 +538,7 @@
             this.btnTaiKhoan.TabIndex = 3;
             this.btnTaiKhoan.Text = "Quản lý tài khoản";
             this.btnTaiKhoan.UseVisualStyleBackColor = true;
+            this.btnTaiKhoan.Click += new System.EventHandler(this.btnTaiKhoan_Click);
             // 
             // btnNhanVien
             // 
@@ -548,6 +553,7 @@
             this.btnNhanVien.TabIndex = 2;
             this.btnNhanVien.Text = "Quản lý nhân viên";
             this.btnNhanVien.UseVisualStyleBackColor = true;
+            this.btnNhanVien.Click += new System.EventHandler(this.btnNhanVien_Click);
             // 
             // btnTrangChu
             // 
@@ -561,6 +567,7 @@
             this.btnTrangChu.TabIndex = 1;
             this.btnTrangChu.Text = "Tổng quan";
             this.btnTrangChu.UseVisualStyleBackColor = false;
+            this.btnTrangChu.Click += new System.EventHandler(this.btnTrangChu_Click);
             // 
             // frmMain
             // 

@@ -52,5 +52,12 @@ namespace VinMart.BUS
             return taiKhoan;
         }
 
+        public DataTable LayDanhSachTaiKhoan()
+        {
+            TaiKhoanDAL dal = new TaiKhoanDAL();
+            return dal.LayDanhSachTaiKhoan();
+        }
+
+
     }
 }
