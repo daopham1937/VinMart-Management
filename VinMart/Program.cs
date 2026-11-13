@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using VinMart.GUI.DangNhap;
 
 namespace VinMart
 {
@@ -16,7 +17,17 @@ namespace VinMart
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.Run(new frmMain());
+
+            if (VinMart.DAL.DbConnection.TestConnection())
+            {
+                MessageBox.Show("Kết nối SQL Server thành công!");
+            }
+            else
+            {
+                MessageBox.Show("Kết nối SQL Server thất bại!");
+            }
+
+            Application.Run(new frmDangNhap());
         }
     }
 }

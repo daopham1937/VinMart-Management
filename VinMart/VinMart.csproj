@@ -34,6 +34,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -167,7 +168,12 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+
     <Folder Include="Database\" />
+    <Folder Include="GUI\Kho\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Database\QL_BanHangVinMart.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
