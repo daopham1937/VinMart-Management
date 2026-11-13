@@ -51,6 +51,7 @@
     <Compile Include="BUS\DanhMucBUS.cs" />
     <Compile Include="BUS\HoaDonBUS.cs" />
     <Compile Include="BUS\KhachHangBUS.cs" />
+    <Compile Include="BUS\KhoBUS.cs" />
     <Compile Include="BUS\NhanVienBUS.cs" />
     <Compile Include="BUS\SanPhamBUS.cs" />
     <Compile Include="BUS\TaiKhoanBUS.cs" />
@@ -59,6 +60,7 @@
     <Compile Include="DAL\DbConnection.cs" />
     <Compile Include="DAL\HoaDonDAL.cs" />
     <Compile Include="DAL\KhachHangDAL.cs" />
+    <Compile Include="DAL\KhoDAL.cs" />
     <Compile Include="DAL\NhanVienDAL.cs" />
     <Compile Include="DAL\SanPhamDAL.cs" />
     <Compile Include="DAL\TaiKhoanDAL.cs" />
@@ -99,6 +101,12 @@
     <Compile Include="GUI\KhachHang\frmKhachHang.Designer.cs">
       <DependentUpon>frmKhachHang.cs</DependentUpon>
     </Compile>
+    <Compile Include="GUI\Kho\frmKho.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="GUI\Kho\frmKho.Designer.cs">
+      <DependentUpon>frmKho.cs</DependentUpon>
+    </Compile>
     <Compile Include="GUI\NhanVien\frmNhanVien.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -123,6 +131,7 @@
     <Compile Include="GUI\ThongKe\frmThongKe.Designer.cs">
       <DependentUpon>frmThongKe.cs</DependentUpon>
     </Compile>
+    <Compile Include="Helpers\PasswordHelper.cs" />
     <Compile Include="Helpers\Session.cs" />
     <Compile Include="Helpers\ValidateData.cs" />
     <Compile Include="Models\ChiTietHoaDon.cs" />
@@ -137,6 +146,18 @@
     <EmbeddedResource Include="frmMain.resx">
       <DependentUpon>frmMain.cs</DependentUpon>
     </EmbeddedResource>
+
+
+    <EmbeddedResource Include="GUI\DangNhap\frmDangNhap.resx">
+      <DependentUpon>frmDangNhap.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\NhanVien\frmNhanVien.resx">
+      <DependentUpon>frmNhanVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="GUI\TaiKhoan\frmTaiKhoan.resx">
+      <DependentUpon>frmTaiKhoan.cs</DependentUpon>
+    <EmbeddedResource Include="GUI\BanHang\frmBanHang.resx">
+      <DependentUpon>frmBanHang.cs</DependentUpon>
     <EmbeddedResource Include="GUI\DanhMuc\frmDanhMuc.resx">
       <DependentUpon>frmDanhMuc.cs</DependentUpon>
     </EmbeddedResource>
@@ -166,6 +187,8 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+
+    <Folder Include="Database\" />
     <Folder Include="GUI\Kho\" />
   </ItemGroup>
   <ItemGroup>
