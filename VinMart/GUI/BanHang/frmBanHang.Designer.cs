@@ -103,7 +103,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
-            this.label2.Location = new System.Drawing.Point(1, 318);
+            this.label2.Location = new System.Drawing.Point(1, 295);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(64, 17);
             this.label2.TabIndex = 4;
@@ -111,7 +111,7 @@
             // 
             // nudSoLuong
             // 
-            this.nudSoLuong.Location = new System.Drawing.Point(12, 250);
+            this.nudSoLuong.Location = new System.Drawing.Point(12, 256);
             this.nudSoLuong.Maximum = new decimal(new int[] {
             1000,
             0,
@@ -127,16 +127,16 @@
             this.dgvSanPham.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvSanPham.Location = new System.Drawing.Point(0, 102);
             this.dgvSanPham.Name = "dgvSanPham";
-            this.dgvSanPham.Size = new System.Drawing.Size(801, 142);
+            this.dgvSanPham.Size = new System.Drawing.Size(801, 148);
             this.dgvSanPham.TabIndex = 6;
             // 
             // dgvGioHang
             // 
             this.dgvGioHang.BackgroundColor = System.Drawing.Color.White;
             this.dgvGioHang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvGioHang.Location = new System.Drawing.Point(4, 338);
+            this.dgvGioHang.Location = new System.Drawing.Point(0, 315);
             this.dgvGioHang.Name = "dgvGioHang";
-            this.dgvGioHang.Size = new System.Drawing.Size(801, 114);
+            this.dgvGioHang.Size = new System.Drawing.Size(801, 137);
             this.dgvGioHang.TabIndex = 7;
             // 
             // btnThemGio
@@ -145,7 +145,7 @@
             this.btnThemGio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnThemGio.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(163)));
             this.btnThemGio.ForeColor = System.Drawing.Color.Transparent;
-            this.btnThemGio.Location = new System.Drawing.Point(696, 250);
+            this.btnThemGio.Location = new System.Drawing.Point(696, 256);
             this.btnThemGio.Name = "btnThemGio";
             this.btnThemGio.Size = new System.Drawing.Size(101, 28);
             this.btnThemGio.TabIndex = 8;
