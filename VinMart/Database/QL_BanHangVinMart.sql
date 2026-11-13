@@ -194,10 +194,6 @@ UNION ALL SELECT 'KhachHang',COUNT(*) FROM dbo.KhachHang
 UNION ALL SELECT 'HoaDon',COUNT(*) FROM dbo.HoaDon
 UNION ALL SELECT 'ChiTietHoaDon',COUNT(*) FROM dbo.ChiTietHoaDon;
 GO
--- BƯỚC TIẾP THEO: tạo tài khoản Admin ban đầu bằng C#, sử dụng PBKDF2 với muối ngẫu nhiên để băm mật khẩu.
--- Khi bán hàng thực tế, cần tạo hóa đơn, thêm chi tiết, trừ tồn kho và cập nhật tổng tiền
--- trong một giao dịch SQL; chỉ cho phép trừ kho khi số lượng tồn đủ đáp ứng số lượng mua.
-
 
 
 
