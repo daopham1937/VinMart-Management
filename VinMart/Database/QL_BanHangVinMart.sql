@@ -197,3 +197,17 @@ GO
 -- BƯỚC TIẾP THEO: tạo tài khoản Admin ban đầu bằng C#, sử dụng PBKDF2 với muối ngẫu nhiên để băm mật khẩu.
 -- Khi bán hàng thực tế, cần tạo hóa đơn, thêm chi tiết, trừ tồn kho và cập nhật tổng tiền
 -- trong một giao dịch SQL; chỉ cho phép trừ kho khi số lượng tồn đủ đáp ứng số lượng mua.
+
+
+
+
+USE QLBanHangVinMart;
+GO
+
+-- Kiểm tra dữ liệu nhân viên
+SELECT MaNV, HoTen, ChucVu, TrangThai
+FROM dbo.NhanVien;
+
+-- Kiểm tra tài khoản hiện có
+SELECT MaTK, MaNV, TenDangNhap, VaiTro, TrangThai
+FROM dbo.TaiKhoan;
