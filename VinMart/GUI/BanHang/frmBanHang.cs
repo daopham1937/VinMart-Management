@@ -30,7 +30,7 @@ namespace VinMart.GUI.BanHang
 
             dgvSanPham.DataSource = null;
             dgvSanPham.DataSource =
-                banHangBUS.LaySanPhamMau();
+                banHangBUS.LayDanhSachSanPham();
 
             dgvSanPham.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
@@ -147,6 +147,41 @@ namespace VinMart.GUI.BanHang
             {
                 MessageBox.Show(
                     "Không tìm thấy sản phẩm phù hợp!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information
+                );
+            }
+        }
+
+        private void btnThanhToan_Click(object sender, EventArgs e)
+        {
+            if (banHangBUS.LayGioHang().Count == 0)
+            {
+                MessageBox.Show(
+                    "Giỏ hàng đang trống! Vui lòng thêm sản phẩm.",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                return;
+            }
+
+            decimal tongTien = banHangBUS.TinhTongTien();
+
+            DialogResult ketQua = MessageBox.Show(
+                "Tổng tiền thanh toán: " + tongTien.ToString("N0") + " đ\n" +
+                "Bạn có chắc chắn muốn thanh toán?",
+                "Xác nhận thanh toán",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (ketQua == DialogResult.Yes)
+            {
+                MessageBox.Show(
+                    "Đã xác nhận thanh toán. Chưa lưu hóa đơn vào SQL Server.",
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information

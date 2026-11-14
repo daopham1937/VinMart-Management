@@ -160,12 +160,6 @@
     <EmbeddedResource Include="GUI\BanHang\frmBanHang.resx">
       <DependentUpon>frmBanHang.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="GUI\DanhMuc\frmDanhMuc.resx">
-      <DependentUpon>frmDanhMuc.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="GUI\SanPham\frmSanPham.resx">
-      <DependentUpon>frmSanPham.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
