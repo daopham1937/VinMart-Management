@@ -93,13 +93,13 @@
             this.pnlHeader.ForeColor = System.Drawing.Color.White;
             this.pnlHeader.Location = new System.Drawing.Point(0, 0);
             this.pnlHeader.Name = "pnlHeader";
-            this.pnlHeader.Size = new System.Drawing.Size(1082, 70);
+            this.pnlHeader.Size = new System.Drawing.Size(1125, 70);
             this.pnlHeader.TabIndex = 0;
             // 
             // lblNguoiDung
             // 
             this.lblNguoiDung.AutoSize = true;
-            this.lblNguoiDung.Location = new System.Drawing.Point(949, 47);
+            this.lblNguoiDung.Location = new System.Drawing.Point(983, 47);
             this.lblNguoiDung.Name = "lblNguoiDung";
             this.lblNguoiDung.Size = new System.Drawing.Size(130, 20);
             this.lblNguoiDung.TabIndex = 2;
@@ -131,7 +131,7 @@
             this.pnlStatus.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.pnlStatus.Location = new System.Drawing.Point(0, 668);
             this.pnlStatus.Name = "pnlStatus";
-            this.pnlStatus.Size = new System.Drawing.Size(1082, 35);
+            this.pnlStatus.Size = new System.Drawing.Size(1125, 35);
             this.pnlStatus.TabIndex = 2;
             // 
             // lblPhienBan
@@ -139,7 +139,7 @@
             this.lblPhienBan.AutoSize = true;
             this.lblPhienBan.Font = new System.Drawing.Font("Segoe UI Light", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhienBan.ForeColor = System.Drawing.Color.DimGray;
-            this.lblPhienBan.Location = new System.Drawing.Point(985, 6);
+            this.lblPhienBan.Location = new System.Drawing.Point(1028, 6);
             this.lblPhienBan.Name = "lblPhienBan";
             this.lblPhienBan.Size = new System.Drawing.Size(85, 20);
             this.lblPhienBan.TabIndex = 1;
@@ -163,7 +163,7 @@
             this.pnlNoiDung.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlNoiDung.Location = new System.Drawing.Point(0, 70);
             this.pnlNoiDung.Name = "pnlNoiDung";
-            this.pnlNoiDung.Size = new System.Drawing.Size(1082, 598);
+            this.pnlNoiDung.Size = new System.Drawing.Size(1125, 598);
             this.pnlNoiDung.TabIndex = 3;
             // 
             // pnlTrangChu
@@ -175,7 +175,7 @@
             this.pnlTrangChu.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pnlTrangChu.Location = new System.Drawing.Point(230, 0);
             this.pnlTrangChu.Name = "pnlTrangChu";
-            this.pnlTrangChu.Size = new System.Drawing.Size(852, 598);
+            this.pnlTrangChu.Size = new System.Drawing.Size(895, 598);
             this.pnlTrangChu.TabIndex = 1;
             // 
             // grpHuongDan
@@ -573,7 +573,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1082, 703);
+            this.ClientSize = new System.Drawing.Size(1125, 703);
             this.Controls.Add(this.pnlNoiDung);
             this.Controls.Add(this.pnlStatus);
             this.Controls.Add(this.pnlHeader);

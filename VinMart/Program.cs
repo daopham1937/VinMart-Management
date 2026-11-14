@@ -2,7 +2,6 @@
 using System;
 using System.Windows.Forms;
 using VinMart.GUI.DangNhap;
-using VinMart.GUI.DangNhap;
 
 namespace VinMart
 {
