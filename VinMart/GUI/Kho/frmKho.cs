@@ -16,5 +16,30 @@ namespace VinMart.GUI.Kho
         {
             InitializeComponent();
         }
+
+        private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblMaSP_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTenSP_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTimKiem_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
