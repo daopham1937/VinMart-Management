@@ -16,5 +16,45 @@ namespace VinMart.GUI.KhachHang
         {
             InitializeComponent();
         }
+
+        private void frmKhachHang_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblDiaChi_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dgvKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void lblTimKiem_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
