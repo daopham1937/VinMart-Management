@@ -137,5 +137,25 @@ namespace VinMart.BUS
             ).ToList();
         }
 
+        private HoaDonDAL hoaDonDAL = new HoaDonDAL();
+
+        public int ThanhToan(int maNV, string phuongThucTT)
+        {
+            if (gioHang.Count == 0)
+            {
+                throw new Exception("Giỏ hàng đang trống!");
+            }
+
+            int maHD = hoaDonDAL.ThanhToan(
+                maNV,
+                phuongThucTT,
+                gioHang.ToList()
+            );
+
+            // Chỉ xóa giỏ hàng sau khi SQL Server lưu thành công
+            gioHang.Clear();
+
+            return maHD;
+        }
     }
 }
