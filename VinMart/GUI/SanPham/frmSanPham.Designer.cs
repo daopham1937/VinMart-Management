@@ -28,11 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lbTieuDe = new System.Windows.Forms.Label();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.cbDanhMuc = new System.Windows.Forms.ComboBox();
-            this.txtDoViTinh = new System.Windows.Forms.TextBox();
+            this.cboDanhMuc = new System.Windows.Forms.ComboBox();
+            this.txtDonViTinh = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.txtSoLuongTon = new System.Windows.Forms.TextBox();
             this.btnLamMoi = new System.Windows.Forms.Button();
@@ -48,13 +50,15 @@
             this.txtMaSanPham = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.btnTimKiem = new System.Windows.Forms.Button();
+            this.txtTimKiem = new System.Windows.Forms.TextBox();
+            this.btnTim = new System.Windows.Forms.Button();
             this.dgvSanPham = new System.Windows.Forms.DataGridView();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.epr = new System.Windows.Forms.ErrorProvider(this.components);
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSanPham)).BeginInit();
             this.groupBox2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.epr)).BeginInit();
             this.SuspendLayout();
             // 
             // lbTieuDe
@@ -66,7 +70,7 @@
             this.lbTieuDe.Location = new System.Drawing.Point(0, 0);
             this.lbTieuDe.Name = "lbTieuDe";
             this.lbTieuDe.Padding = new System.Windows.Forms.Padding(15, 5, 15, 5);
-            this.lbTieuDe.Size = new System.Drawing.Size(1530, 90);
+            this.lbTieuDe.Size = new System.Drawing.Size(1731, 90);
             this.lbTieuDe.TabIndex = 0;
             this.lbTieuDe.Text = "VINMART\r\n\r\nHệ thống quản lý sản phẩm và tồn kho\r\n";
             this.lbTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -74,8 +78,8 @@
             // groupBox1
             // 
             this.groupBox1.BackColor = System.Drawing.Color.White;
-            this.groupBox1.Controls.Add(this.cbDanhMuc);
-            this.groupBox1.Controls.Add(this.txtDoViTinh);
+            this.groupBox1.Controls.Add(this.cboDanhMuc);
+            this.groupBox1.Controls.Add(this.txtDonViTinh);
             this.groupBox1.Controls.Add(this.label6);
             this.groupBox1.Controls.Add(this.txtSoLuongTon);
             this.groupBox1.Controls.Add(this.btnLamMoi);
@@ -99,20 +103,20 @@
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Thông tin sản phẩm";
             // 
-            // cbDanhMuc
+            // cboDanhMuc
             // 
-            this.cbDanhMuc.FormattingEnabled = true;
-            this.cbDanhMuc.Location = new System.Drawing.Point(29, 230);
-            this.cbDanhMuc.Name = "cbDanhMuc";
-            this.cbDanhMuc.Size = new System.Drawing.Size(373, 43);
-            this.cbDanhMuc.TabIndex = 12;
+            this.cboDanhMuc.FormattingEnabled = true;
+            this.cboDanhMuc.Location = new System.Drawing.Point(29, 230);
+            this.cboDanhMuc.Name = "cboDanhMuc";
+            this.cboDanhMuc.Size = new System.Drawing.Size(373, 43);
+            this.cboDanhMuc.TabIndex = 12;
             // 
-            // txtDoViTinh
+            // txtDonViTinh
             // 
-            this.txtDoViTinh.Location = new System.Drawing.Point(29, 387);
-            this.txtDoViTinh.Name = "txtDoViTinh";
-            this.txtDoViTinh.Size = new System.Drawing.Size(373, 41);
-            this.txtDoViTinh.TabIndex = 11;
+            this.txtDonViTinh.Location = new System.Drawing.Point(29, 387);
+            this.txtDonViTinh.Name = "txtDonViTinh";
+            this.txtDonViTinh.Size = new System.Drawing.Size(373, 41);
+            this.txtDonViTinh.TabIndex = 11;
             // 
             // label6
             // 
@@ -144,6 +148,7 @@
             this.btnLamMoi.TabIndex = 5;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // label5
             // 
@@ -168,6 +173,7 @@
             this.btnSua.TabIndex = 3;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnXoa
             // 
@@ -181,6 +187,7 @@
             this.btnXoa.TabIndex = 4;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // txtDonGia
             // 
@@ -212,6 +219,7 @@
             this.btnThem.TabIndex = 2;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // label3
             // 
@@ -244,8 +252,10 @@
             // 
             // txtMaSanPham
             // 
+            this.txtMaSanPham.BackColor = System.Drawing.Color.White;
             this.txtMaSanPham.Location = new System.Drawing.Point(29, 73);
             this.txtMaSanPham.Name = "txtMaSanPham";
+            this.txtMaSanPham.ReadOnly = true;
             this.txtMaSanPham.Size = new System.Drawing.Size(373, 41);
             this.txtMaSanPham.TabIndex = 1;
             // 
@@ -271,26 +281,27 @@
             this.label8.TabIndex = 7;
             this.label8.Text = "Tìm kiếm:";
             // 
-            // textBox1
+            // txtTimKiem
             // 
-            this.textBox1.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.textBox1.Location = new System.Drawing.Point(158, 63);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(358, 30);
-            this.textBox1.TabIndex = 8;
+            this.txtTimKiem.Font = new System.Drawing.Font("Times New Roman", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtTimKiem.Location = new System.Drawing.Point(158, 63);
+            this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.Size = new System.Drawing.Size(358, 30);
+            this.txtTimKiem.TabIndex = 8;
             // 
-            // btnTimKiem
+            // btnTim
             // 
-            this.btnTimKiem.BackColor = System.Drawing.Color.ForestGreen;
-            this.btnTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTimKiem.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimKiem.ForeColor = System.Drawing.Color.White;
-            this.btnTimKiem.Location = new System.Drawing.Point(534, 61);
-            this.btnTimKiem.Name = "btnTimKiem";
-            this.btnTimKiem.Size = new System.Drawing.Size(78, 32);
-            this.btnTimKiem.TabIndex = 9;
-            this.btnTimKiem.Text = "Tìm ";
-            this.btnTimKiem.UseVisualStyleBackColor = false;
+            this.btnTim.BackColor = System.Drawing.Color.ForestGreen;
+            this.btnTim.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTim.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTim.ForeColor = System.Drawing.Color.White;
+            this.btnTim.Location = new System.Drawing.Point(534, 61);
+            this.btnTim.Name = "btnTim";
+            this.btnTim.Size = new System.Drawing.Size(78, 32);
+            this.btnTim.TabIndex = 9;
+            this.btnTim.Text = "Tìm ";
+            this.btnTim.UseVisualStyleBackColor = false;
+            this.btnTim.Click += new System.EventHandler(this.btnTim_Click);
             // 
             // dgvSanPham
             // 
@@ -305,46 +316,61 @@
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
             this.dgvSanPham.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dgvSanPham.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvSanPham.Location = new System.Drawing.Point(40, 128);
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Segoe UI", 10F);
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvSanPham.DefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvSanPham.Location = new System.Drawing.Point(41, 128);
             this.dgvSanPham.Name = "dgvSanPham";
             this.dgvSanPham.RowHeadersWidth = 51;
             this.dgvSanPham.RowTemplate.Height = 24;
-            this.dgvSanPham.Size = new System.Drawing.Size(875, 447);
+            this.dgvSanPham.Size = new System.Drawing.Size(1069, 447);
             this.dgvSanPham.TabIndex = 10;
+            this.dgvSanPham.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvSanPham_CellClick);
             // 
             // groupBox2
             // 
             this.groupBox2.BackColor = System.Drawing.Color.White;
             this.groupBox2.Controls.Add(this.dgvSanPham);
-            this.groupBox2.Controls.Add(this.btnTimKiem);
+            this.groupBox2.Controls.Add(this.btnTim);
             this.groupBox2.Controls.Add(this.label8);
-            this.groupBox2.Controls.Add(this.textBox1);
+            this.groupBox2.Controls.Add(this.txtTimKiem);
             this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.groupBox2.ForeColor = System.Drawing.Color.ForestGreen;
             this.groupBox2.Location = new System.Drawing.Point(541, 127);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(952, 613);
+            this.groupBox2.Size = new System.Drawing.Size(1148, 613);
             this.groupBox2.TabIndex = 11;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Bảng sản phẩm";
+            // 
+            // epr
+            // 
+            this.epr.ContainerControl = this;
             // 
             // frmSanPham
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(1530, 780);
+            this.ClientSize = new System.Drawing.Size(1731, 780);
             this.Controls.Add(this.groupBox2);
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.lbTieuDe);
             this.ForeColor = System.Drawing.Color.White;
             this.Name = "frmSanPham";
             this.Text = "Quản lý Sản phẩm - VinMart";
+            this.Load += new System.EventHandler(this.frmSanPham_Load);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSanPham)).EndInit();
             this.groupBox2.ResumeLayout(false);
             this.groupBox2.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.epr)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -353,7 +379,7 @@
 
         private System.Windows.Forms.Label lbTieuDe;
         private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox txtDoViTinh;
+        private System.Windows.Forms.TextBox txtDonViTinh;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.TextBox txtSoLuongTon;
         private System.Windows.Forms.Label label5;
@@ -369,10 +395,11 @@
         private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Button btnLamMoi;
         private System.Windows.Forms.Label label8;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.Button btnTimKiem;
+        private System.Windows.Forms.TextBox txtTimKiem;
+        private System.Windows.Forms.Button btnTim;
         private System.Windows.Forms.DataGridView dgvSanPham;
-        private System.Windows.Forms.ComboBox cbDanhMuc;
+        private System.Windows.Forms.ComboBox cboDanhMuc;
         private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.ErrorProvider epr;
     }
 }
