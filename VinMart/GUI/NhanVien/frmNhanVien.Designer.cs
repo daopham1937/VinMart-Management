@@ -117,6 +117,7 @@
             this.btnLamMoi.TabIndex = 20;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // btnXoa
             // 
@@ -131,6 +132,7 @@
             this.btnXoa.TabIndex = 19;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
             // btnSua
             // 
@@ -145,6 +147,7 @@
             this.btnSua.TabIndex = 18;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnThem
             // 
@@ -181,6 +184,7 @@
             this.dtpNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpNgaySinh.Location = new System.Drawing.Point(425, 140);
             this.dtpNgaySinh.Name = "dtpNgaySinh";
+            this.dtpNgaySinh.ShowCheckBox = true;
             this.dtpNgaySinh.Size = new System.Drawing.Size(340, 30);
             this.dtpNgaySinh.TabIndex = 14;
             // 
@@ -396,6 +400,7 @@
             this.btnTimKiem.TabIndex = 0;
             this.btnTimKiem.Text = "Tìm kiếm";
             this.btnTimKiem.UseVisualStyleBackColor = false;
+            this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
             // 
             // frmNhanVien
             // 
@@ -414,6 +419,7 @@
             this.MinimizeBox = false;
             this.Name = "frmNhanVien";
             this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Quản lý nhân viên";
             this.grpThongTin.ResumeLayout(false);
             this.grpThongTin.PerformLayout();

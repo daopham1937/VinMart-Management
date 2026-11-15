@@ -292,6 +292,8 @@
             // grpDanhSach
             // 
             this.grpDanhSach.Controls.Add(this.dgvTaiKhoan);
+            this.grpDanhSach.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpDanhSach.ForeColor = System.Drawing.Color.DarkGreen;
             this.grpDanhSach.Location = new System.Drawing.Point(25, 381);
             this.grpDanhSach.Name = "grpDanhSach";
             this.grpDanhSach.Size = new System.Drawing.Size(835, 249);

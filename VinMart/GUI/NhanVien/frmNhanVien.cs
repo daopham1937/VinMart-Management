@@ -186,5 +186,197 @@ namespace VinMart.GUI.NhanVien
             }
         }
 
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (maNhanVienDangChon <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên cần sửa!");
+                return;
+            }
+
+            try
+            {
+                string hoTen = txtHoTen.Text.Trim();
+
+                string gioiTinh =
+                    cboGioiTinh.SelectedItem?.ToString();
+
+                DateTime? ngaySinh = dtpNgaySinh.Checked
+                    ? (DateTime?)dtpNgaySinh.Value.Date
+                    : null;
+
+                string soDienThoai = txtSDT.Text.Trim();
+                string diaChi = txtDiaChi.Text.Trim();
+
+                string chucVu =
+                    cboChucVu.SelectedItem?.ToString();
+
+                bool trangThai = chkTrangThai.Checked;
+
+                DialogResult xacNhan = MessageBox.Show(
+                    "Bạn có chắc chắn muốn sửa nhân viên này?",
+                    "Xác nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (xacNhan != DialogResult.Yes)
+                    return;
+
+                bool ketQua = nhanVienBUS.SuaNhanVien(
+                    maNhanVienDangChon,
+                    hoTen,
+                    gioiTinh,
+                    ngaySinh,
+                    soDienThoai,
+                    diaChi,
+                    chucVu,
+                    trangThai);
+
+                if (ketQua)
+                {
+                    MessageBox.Show("Cập nhật nhân viên thành công!");
+
+                    TaiDanhSachNhanVien();
+                }
+                else
+                {
+                    MessageBox.Show("Không tìm thấy nhân viên cần sửa!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi sửa nhân viên:\n" + ex.Message);
+            }
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (maNhanVienDangChon <= 0)
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên!");
+                return;
+            }
+
+            try
+            {
+                // Lấy trạng thái thực tế từ dòng đang chọn
+                DataGridViewRow row = dgvNhanVien.CurrentRow;
+
+                if (row == null ||
+                    Convert.ToInt32(row.Cells["MaNV"].Value)
+                        != maNhanVienDangChon)
+                {
+                    MessageBox.Show("Vui lòng chọn lại nhân viên!");
+                    return;
+                }
+
+                bool trangThaiHienTai =
+                    Convert.ToBoolean(row.Cells["TrangThai"].Value);
+
+                bool trangThaiMoi = !trangThaiHienTai;
+
+                string hanhDong = trangThaiMoi
+                    ? "kích hoạt lại"
+                    : "ngừng hoạt động";
+
+                DialogResult xacNhan = MessageBox.Show(
+                    "Bạn có chắc chắn muốn " + hanhDong
+                    + " nhân viên này?",
+                    "Xác nhận",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question);
+
+                if (xacNhan != DialogResult.Yes)
+                    return;
+
+                bool ketQua = nhanVienBUS.CapNhatTrangThai(
+                    maNhanVienDangChon,
+                    trangThaiMoi);
+
+                if (ketQua)
+                {
+                    MessageBox.Show(
+                        "Đã " + hanhDong + " nhân viên thành công!");
+
+                    maNhanVienDangChon = -1;
+                    TaiDanhSachNhanVien();
+                    dgvNhanVien.ClearSelection();
+
+                    txtMaNV.Clear();
+                    txtHoTen.Clear();
+                    txtSDT.Clear();
+                    txtDiaChi.Clear();
+
+                    cboGioiTinh.SelectedIndex = -1;
+                    cboChucVu.SelectedIndex = -1;
+
+                    dtpNgaySinh.Value = DateTime.Today;
+                    dtpNgaySinh.Checked = false;
+
+                    chkTrangThai.Checked = true;
+                }
+                else
+                {
+                    MessageBox.Show("Không tìm thấy nhân viên!");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi thay đổi trạng thái nhân viên:\n"
+                    + ex.Message);
+            }
+        }
+
+        private void btnLamMoi_Click(object sender, EventArgs e)
+        {
+            // Bỏ chọn nhân viên
+            maNhanVienDangChon = -1;
+
+            // Xóa dữ liệu nhập
+            txtMaNV.Clear();
+            txtHoTen.Clear();
+            txtSDT.Clear();
+            txtDiaChi.Clear();
+            txtTimKiem.Clear();
+
+            // Đặt lại ComboBox
+            cboGioiTinh.SelectedIndex = -1;
+            cboChucVu.SelectedIndex = -1;
+
+            // Đặt lại ngày sinh
+            dtpNgaySinh.Value = DateTime.Today;
+            dtpNgaySinh.Checked = false;
+
+            // Mặc định nhân viên đang hoạt động
+            chkTrangThai.Checked = true;
+
+            // Tải lại danh sách
+            TaiDanhSachNhanVien();
+            dgvNhanVien.ClearSelection();
+
+            txtHoTen.Focus();
+        }
+
+        private void btnTimKiem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                string tuKhoa = txtTimKiem.Text.Trim();
+
+                dgvNhanVien.DataSource =
+                    nhanVienBUS.TimKiemNhanVien(tuKhoa);
+
+                maNhanVienDangChon = -1;
+                dgvNhanVien.ClearSelection();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Lỗi tìm kiếm nhân viên:\n" + ex.Message);
+            }
+        }
+
     }
 }
