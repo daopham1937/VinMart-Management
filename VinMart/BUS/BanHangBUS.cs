@@ -4,18 +4,25 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using VinMart.Models;
+using VinMart.DAL;
 
 namespace VinMart.BUS
 {
     internal class BanHangBUS
     {
+        private SanPhamDAL sanPhamDAL = new SanPhamDAL();
+
+        public List<SanPham> LayDanhSachSanPham()
+        {
+            return sanPhamDAL.LayDanhSachSanPham();
+        }
         public List<SanPham> LaySanPhamMau()
         {
             List<SanPham> danhSach = new List<SanPham>();
 
             danhSach.Add(new SanPham
             {
-                MaSanPham = "SP01",
+                MaSanPham = 1,
                 TenSanPham = "Sữa Vinamilk",
                 DonGia = 12000,
                 SoLuongTon = 50
@@ -23,7 +30,7 @@ namespace VinMart.BUS
 
             danhSach.Add(new SanPham
             {
-                MaSanPham = "SP02",
+                MaSanPham = 2,
                 TenSanPham = "Mì Hảo Hảo",
                 DonGia = 4000,
                 SoLuongTon = 100
@@ -31,7 +38,7 @@ namespace VinMart.BUS
 
             danhSach.Add(new SanPham
             {
-                MaSanPham = "SP03",
+                MaSanPham = 3,
                 TenSanPham = "Coca Cola",
                 DonGia = 10000,
                 SoLuongTon = 30
@@ -97,7 +104,7 @@ namespace VinMart.BUS
         {
             return gioHang.Sum(x => x.ThanhTien);
         }
-        public void XoaKhoiGio(string maSanPham)
+        public void XoaKhoiGio(int maSanPham)
         {
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
                 x => x.MaSanPham == maSanPham
@@ -112,7 +119,7 @@ namespace VinMart.BUS
         }
         public List<SanPham> TimKiemSanPham(string tuKhoa)
         {
-            List<SanPham> danhSach = LaySanPhamMau();
+            List<SanPham> danhSach = LayDanhSachSanPham();
 
             if (string.IsNullOrWhiteSpace(tuKhoa))
             {
@@ -122,9 +129,7 @@ namespace VinMart.BUS
             tuKhoa = tuKhoa.Trim();
 
             return danhSach.Where(sp =>
-                sp.MaSanPham.IndexOf(
-                    tuKhoa,
-                    StringComparison.OrdinalIgnoreCase) >= 0
+                sp.MaSanPham.ToString().Contains(tuKhoa)
                 ||
                 sp.TenSanPham.IndexOf(
                     tuKhoa,
