@@ -107,6 +107,20 @@ namespace VinMart.GUI.DangNhap
             }
         }
 
+        private void btnThoat_Click(object sender, EventArgs e)
+        {
+            DialogResult ketQua = MessageBox.Show(
+                "Bạn có chắc chắn muốn thoát chương trình?",
+                "Xác nhận thoát",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question);
+
+            if (ketQua == DialogResult.Yes)
+            {
+                Application.Exit();
+            }
+        }
+
 
     }
 }
