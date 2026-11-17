@@ -172,6 +172,7 @@
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
     </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -189,6 +190,12 @@
   <ItemGroup />
   <ItemGroup>
     <Content Include="Database\QL_BanHangVinMart.sql" />
+    <None Include="Resources\house-plus.png" />
+    <None Include="Resources\VinMart_Warehouse.ico" />
+    <None Include="Resources\375045_layout_dashboard_vfa525ddc80 %283%29.png" />
+    <None Include="Resources\375045_layout_dashboard_vfa525ddc80 %282%29.png" />
+    <None Include="Resources\375045_layout_dashboard_vfa525ddc80 %281%29.png" />
+    <None Include="Resources\375045_layout_dashboard_vfa525ddc80.png" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
