@@ -79,6 +79,7 @@ namespace VinMart.DAL
             }
         }
 
+
         public bool SuaNhanVien(
             int maNV,
             string hoTen,
@@ -89,49 +90,93 @@ namespace VinMart.DAL
             string chucVu,
             bool trangThai)
         {
-            string sql = @"
-        UPDATE dbo.NhanVien
-        SET HoTen = @HoTen,
-            GioiTinh = @GioiTinh,
-            NgaySinh = @NgaySinh,
-            SoDienThoai = @SoDienThoai,
-            DiaChi = @DiaChi,
-            ChucVu = @ChucVu,
-            TrangThai = @TrangThai
-        WHERE MaNV = @MaNV";
-
             using (SqlConnection conn = DbConnection.GetConnection())
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
             {
-                cmd.Parameters.Add("@MaNV", SqlDbType.Int)
-                    .Value = maNV;
-
-                cmd.Parameters.Add("@HoTen", SqlDbType.NVarChar, 100)
-                    .Value = hoTen;
-
-                cmd.Parameters.Add("@GioiTinh", SqlDbType.NVarChar, 10)
-                    .Value = (object)gioiTinh ?? DBNull.Value;
-
-                cmd.Parameters.Add("@NgaySinh", SqlDbType.Date)
-                    .Value = ngaySinh.HasValue
-                        ? (object)ngaySinh.Value.Date
-                        : DBNull.Value;
-
-                cmd.Parameters.Add("@SoDienThoai", SqlDbType.VarChar, 15)
-                    .Value = (object)soDienThoai ?? DBNull.Value;
-
-                cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 255)
-                    .Value = (object)diaChi ?? DBNull.Value;
-
-                cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50)
-                    .Value = chucVu;
-
-                cmd.Parameters.Add("@TrangThai", SqlDbType.Bit)
-                    .Value = trangThai;
-
                 conn.Open();
 
-                return cmd.ExecuteNonQuery() == 1;
+                using (SqlTransaction transaction = conn.BeginTransaction())
+                {
+                    try
+                    {
+                        string sql = @"
+                    UPDATE dbo.NhanVien
+                    SET HoTen = @HoTen,
+                        GioiTinh = @GioiTinh,
+                        NgaySinh = @NgaySinh,
+                        SoDienThoai = @SoDienThoai,
+                        DiaChi = @DiaChi,
+                        ChucVu = @ChucVu,
+                        TrangThai = @TrangThai
+                    WHERE MaNV = @MaNV";
+
+                        int soDong;
+
+                        using (SqlCommand cmd = new SqlCommand(
+                            sql, conn, transaction))
+                        {
+                            cmd.Parameters.Add("@MaNV", SqlDbType.Int)
+                                .Value = maNV;
+
+                            cmd.Parameters.Add("@HoTen", SqlDbType.NVarChar, 100)
+                                .Value = hoTen;
+
+                            cmd.Parameters.Add("@GioiTinh", SqlDbType.NVarChar, 10)
+                                .Value = (object)gioiTinh ?? DBNull.Value;
+
+                            cmd.Parameters.Add("@NgaySinh", SqlDbType.Date)
+                                .Value = ngaySinh.HasValue
+                                    ? (object)ngaySinh.Value.Date
+                                    : DBNull.Value;
+
+                            cmd.Parameters.Add("@SoDienThoai", SqlDbType.VarChar, 15)
+                                .Value = (object)soDienThoai ?? DBNull.Value;
+
+                            cmd.Parameters.Add("@DiaChi", SqlDbType.NVarChar, 255)
+                                .Value = (object)diaChi ?? DBNull.Value;
+
+                            cmd.Parameters.Add("@ChucVu", SqlDbType.NVarChar, 50)
+                                .Value = chucVu;
+
+                            cmd.Parameters.Add("@TrangThai", SqlDbType.Bit)
+                                .Value = trangThai;
+
+                            soDong = cmd.ExecuteNonQuery();
+                        }
+
+                        if (soDong != 1)
+                        {
+                            transaction.Rollback();
+                            return false;
+                        }
+
+                        // Nếu nhân viên ngừng hoạt động,
+                        // tự động khóa tài khoản liên kết
+                        if (!trangThai)
+                        {
+                            string sqlTaiKhoan = @"
+                        UPDATE dbo.TaiKhoan
+                        SET TrangThai = 0
+                        WHERE MaNV = @MaNV";
+
+                            using (SqlCommand cmd = new SqlCommand(
+                                sqlTaiKhoan, conn, transaction))
+                            {
+                                cmd.Parameters.Add("@MaNV", SqlDbType.Int)
+                                    .Value = maNV;
+
+                                cmd.ExecuteNonQuery();
+                            }
+                        }
+
+                        transaction.Commit();
+                        return true;
+                    }
+                    catch
+                    {
+                        transaction.Rollback();
+                        throw;
+                    }
+                }
             }
         }
 

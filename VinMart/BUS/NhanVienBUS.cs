@@ -93,6 +93,11 @@ namespace VinMart.BUS
             if (maNV <= 0)
                 throw new Exception("Vui lòng chọn nhân viên cần sửa!");
 
+            if (maNV == Session.MaNV && !trangThai)
+            {
+                throw new Exception(
+                    "Bạn không thể tự ngừng hoạt động nhân viên của mình!");
+            }
             hoTen = (hoTen ?? "").Trim();
             soDienThoai = (soDienThoai ?? "").Trim();
             diaChi = (diaChi ?? "").Trim();

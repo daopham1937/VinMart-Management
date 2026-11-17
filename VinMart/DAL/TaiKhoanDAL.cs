@@ -36,16 +36,21 @@ namespace VinMart.DAL
 
         public DataRow LayTaiKhoanTheoTenDangNhap(string tenDangNhap)
         {
+
             string sql = @"
-        SELECT
-            MaTK,
-            MaNV,
-            TenDangNhap,
-            MatKhauHash,
-            VaiTro,
-            TrangThai
-        FROM dbo.TaiKhoan
-        WHERE TenDangNhap = @TenDangNhap";
+            SELECT
+                tk.MaTK,
+                tk.MaNV,
+                tk.TenDangNhap,
+                tk.MatKhauHash,
+                tk.VaiTro,
+                tk.TrangThai,
+                nv.TrangThai AS TrangThaiNhanVien
+            FROM dbo.TaiKhoan tk
+            INNER JOIN dbo.NhanVien nv
+                ON tk.MaNV = nv.MaNV
+            WHERE tk.TenDangNhap = @TenDangNhap";
+
 
             using (SqlConnection conn = DbConnection.GetConnection())
             {
@@ -197,6 +202,30 @@ namespace VinMart.DAL
                 }
             }
         }
+        public bool KiemTraTenDangNhapTrungKhiSua(
+            int maTK,
+            string tenDangNhap)
+        {
+            string sql = @"
+        SELECT COUNT(*)
+        FROM dbo.TaiKhoan
+        WHERE TenDangNhap = @TenDangNhap
+          AND MaTK <> @MaTK";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaTK", SqlDbType.Int).Value = maTK;
+
+                cmd.Parameters.Add("@TenDangNhap", SqlDbType.VarChar, 50)
+                    .Value = tenDangNhap;
+
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
 
         public bool KiemTraNhanVienDaCoTaiKhoan(int maNV)
         {
@@ -219,6 +248,25 @@ namespace VinMart.DAL
                 }
             }
         }
+        public bool NhanVienDangHoatDong(int maNV)
+        {
+            string sql = @"
+        SELECT COUNT(*)
+        FROM dbo.NhanVien
+        WHERE MaNV = @MaNV
+          AND TrangThai = 1";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaNV", SqlDbType.Int).Value = maNV;
+
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
 
         public bool SuaTaiKhoan(
             int maTK,
@@ -271,6 +319,27 @@ namespace VinMart.DAL
                 return cmd.ExecuteNonQuery() == 1;
             }
         }
+        public bool NhanVienDangHoatDongTheoTaiKhoan(int maTK)
+        {
+            string sql = @"
+        SELECT COUNT(*)
+        FROM dbo.TaiKhoan tk
+        INNER JOIN dbo.NhanVien nv
+            ON tk.MaNV = nv.MaNV
+        WHERE tk.MaTK = @MaTK
+          AND nv.TrangThai = 1";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaTK", SqlDbType.Int).Value = maTK;
+
+                conn.Open();
+
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
 
         public bool DatLaiMatKhau(int maTK, string matKhauHash)
         {
