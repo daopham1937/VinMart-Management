@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows.Forms;
 using VinMart.BUS;
+using VinMart.DAL;
 using VinMart.Models;
 using SanPhamModel = VinMart.Models.SanPham;
 
@@ -21,6 +22,11 @@ namespace VinMart.GUI.BanHang
         private void frmBanHang_Load(object sender, EventArgs e)
         {
             TaiDanhSachSanPham();
+            cboPhuongThucTT.Items.Clear();
+            cboPhuongThucTT.Items.Add("Tiền mặt");
+            cboPhuongThucTT.Items.Add("Chuyển khoản");
+
+            cboPhuongThucTT.SelectedIndex = 0;
         }
 
         // Hiển thị danh sách sản phẩm
@@ -154,8 +160,10 @@ namespace VinMart.GUI.BanHang
             }
         }
 
+
         private void btnThanhToan_Click(object sender, EventArgs e)
         {
+            // 1. Kiểm tra giỏ hàng
             if (banHangBUS.LayGioHang().Count == 0)
             {
                 MessageBox.Show(
@@ -164,14 +172,25 @@ namespace VinMart.GUI.BanHang
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning
                 );
-
                 return;
             }
 
+            // 2. Kiểm tra phương thức thanh toán
+            if (cboPhuongThucTT.SelectedItem == null)
+            {
+                MessageBox.Show("Vui lòng chọn phương thức thanh toán!");
+                return;
+            }
+
+            string phuongThucTT = cboPhuongThucTT.SelectedItem.ToString();
+
+            // 3. Tính tổng tiền
             decimal tongTien = banHangBUS.TinhTongTien();
 
+            // 4. Hiển thị hộp thoại xác nhận
             DialogResult ketQua = MessageBox.Show(
-                "Tổng tiền thanh toán: " + tongTien.ToString("N0") + " đ\n" +
+                "Tổng tiền: " + tongTien.ToString("N0") + " đ\n" +
+                "Phương thức thanh toán: " + phuongThucTT + "\n\n" +
                 "Bạn có chắc chắn muốn thanh toán?",
                 "Xác nhận thanh toán",
                 MessageBoxButtons.YesNo,
@@ -181,12 +200,18 @@ namespace VinMart.GUI.BanHang
             if (ketQua == DialogResult.Yes)
             {
                 MessageBox.Show(
-                    "Đã xác nhận thanh toán. Chưa lưu hóa đơn vào SQL Server.",
+                    "Đã xác nhận thông tin.\n" +
+                    "Chức năng lưu hóa đơn đang chờ kết nối tài khoản nhân viên.",
                     "Thông báo",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information
                 );
             }
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
