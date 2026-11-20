@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing.Drawing2D;
 
 namespace VinMart.GUI.ThongKe
 {
@@ -15,6 +16,26 @@ namespace VinMart.GUI.ThongKe
         public frmThongKe()
         {
             InitializeComponent();
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void pnlDoanhThu_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void lblGiaTriDoanhThu_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label7_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
