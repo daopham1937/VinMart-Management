@@ -1,158 +1,170 @@
-﻿using System;
+﻿
+using System;
+using System.Data;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using VinMart.Models;
 using VinMart.DAL;
+using VinMart.Models;
 
 namespace VinMart.BUS
 {
     internal class BanHangBUS
     {
-        private SanPhamDAL sanPhamDAL = new SanPhamDAL();
+        private readonly SanPhamDAL sanPhamDAL = new SanPhamDAL();
+        private readonly HoaDonDAL hoaDonDAL = new HoaDonDAL();
 
-        public List<SanPham> LayDanhSachSanPham()
-        {
-            return sanPhamDAL.LayDanhSachSanPham();
-        }
-        public List<SanPham> LaySanPhamMau()
+        private readonly List<ChiTietHoaDon> gioHang =
+            new List<ChiTietHoaDon>();
+
+        // 1. Chuyển dữ liệu từ DataTable sang List
+        private List<SanPham> ChuyenDanhSachSanPham(DataTable dt)
         {
             List<SanPham> danhSach = new List<SanPham>();
 
-            danhSach.Add(new SanPham
+            foreach (DataRow row in dt.Rows)
             {
-                MaSanPham = 1,
-                TenSanPham = "Sữa Vinamilk",
-                DonGia = 12000,
-                SoLuongTon = 50
-            });
+                // Chỉ lấy sản phẩm đang hoạt động
+                if (!Convert.ToBoolean(row["TrangThai"]))
+                    continue;
 
-            danhSach.Add(new SanPham
-            {
-                MaSanPham = 2,
-                TenSanPham = "Mì Hảo Hảo",
-                DonGia = 4000,
-                SoLuongTon = 100
-            });
-
-            danhSach.Add(new SanPham
-            {
-                MaSanPham = 3,
-                TenSanPham = "Coca Cola",
-                DonGia = 10000,
-                SoLuongTon = 30
-            });
+                danhSach.Add(new SanPham
+                {
+                    MaSP = Convert.ToInt32(row["MaSP"]),
+                    MaDM = Convert.ToInt32(row["MaDM"]),
+                    TenSP = row["TenSP"].ToString(),
+                    DonViTinh = row["DonViTinh"].ToString(),
+                    DonGia = Convert.ToDecimal(row["DonGia"]),
+                    SoLuongTon = Convert.ToInt32(row["SoLuongTon"]),
+                    TrangThai = Convert.ToBoolean(row["TrangThai"])
+                });
+            }
 
             return danhSach;
         }
-        // 2. Danh sách sản phẩm trong hóa đơn đang lập
-        private List<ChiTietHoaDon> gioHang =
-            new List<ChiTietHoaDon>();
 
-        // 3. Lấy danh sách giỏ hàng
-        public List<ChiTietHoaDon> LayGioHang()
+        // 2. Lấy danh sách sản phẩm từ database
+        public List<SanPham> LayDanhSachSanPham()
         {
-            return gioHang.ToList();
+            return ChuyenDanhSachSanPham(
+                sanPhamDAL.LayDanhSach());
         }
 
-        // 4. Thêm sản phẩm vào giỏ hàng
+        // 3. Tìm kiếm sản phẩm
+        public List<SanPham> TimKiemSanPham(string tuKhoa)
+        {
+            if (string.IsNullOrWhiteSpace(tuKhoa))
+                return LayDanhSachSanPham();
+
+            return ChuyenDanhSachSanPham(
+                sanPhamDAL.TimKiem(tuKhoa.Trim()));
+        }
+
+        // 4. Lấy danh sách giỏ hàng
+        public List<ChiTietHoaDon> LayGioHang()
+        {
+            return gioHang.Select(item => new ChiTietHoaDon
+            {
+                MaSanPham = item.MaSanPham,
+                TenSanPham = item.TenSanPham,
+                DonGia = item.DonGia,
+                SoLuong = item.SoLuong
+            }).ToList();
+        }
+
+        // 5. Thêm sản phẩm vào giỏ hàng
         public void ThemVaoGio(SanPham sanPham, int soLuong)
         {
             if (sanPham == null)
-            {
                 throw new Exception("Bạn chưa chọn sản phẩm!");
-            }
 
             if (soLuong <= 0)
+                throw new Exception(
+                    "Bạn hãy thêm số lượng sản phẩm!");
+
+            if (sanPham.MaSP <= 0 ||
+                sanPham.DonGia < 0 ||
+                sanPham.SoLuongTon < 0)
             {
-                throw new Exception("Hãy thêm số lượng của sản phẩm");
+                throw new Exception(
+                    "Dữ liệu sản phẩm không hợp lệ!");
             }
 
+            if (!sanPham.TrangThai)
+                throw new Exception("Sản phẩm đã ngừng bán!");
+
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
-                x => x.MaSanPham == sanPham.MaSanPham
-            );
+                x => x.MaSanPham == sanPham.MaSP);
 
             int soLuongDaThem =
                 chiTiet == null ? 0 : chiTiet.SoLuong;
 
-            if (soLuong + soLuongDaThem > sanPham.SoLuongTon)
+            if (soLuong > sanPham.SoLuongTon - soLuongDaThem)
             {
                 throw new Exception(
-                    "Số lượng mua vượt quá số lượng tồn kho!"
-                );
+                    "Số lượng mua vượt quá số lượng tồn kho!");
             }
 
             if (chiTiet != null)
             {
+                if (chiTiet.DonGia != sanPham.DonGia)
+                {
+                    throw new Exception(
+                        "Giá sản phẩm đã thay đổi. " +
+                        "Vui lòng cập nhật lại giỏ hàng!");
+                }
+
                 chiTiet.SoLuong += soLuong;
             }
             else
             {
                 gioHang.Add(new ChiTietHoaDon
                 {
-                    MaSanPham = sanPham.MaSanPham,
-                    TenSanPham = sanPham.TenSanPham,
+                    MaSanPham = sanPham.MaSP,
+                    TenSanPham = sanPham.TenSP,
                     DonGia = sanPham.DonGia,
                     SoLuong = soLuong
                 });
             }
         }
 
-        // 5. Tính tổng tiền hóa đơn
+        // 6. Xóa sản phẩm khỏi giỏ hàng
+        public void XoaKhoiGio(int maSanPham)
+        {
+            ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
+                x => x.MaSanPham == maSanPham);
+
+            if (chiTiet == null)
+                throw new Exception(
+                    "Không tìm thấy sản phẩm trong giỏ hàng!");
+
+            gioHang.Remove(chiTiet);
+        }
+
+        // 7. Tính tổng tiền
         public decimal TinhTongTien()
         {
             return gioHang.Sum(x => x.ThanhTien);
         }
-        public void XoaKhoiGio(int maSanPham)
-        {
-            ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
-                x => x.MaSanPham == maSanPham
-            );
 
-            if (chiTiet == null)
-            {
-                throw new Exception("Không tìm thấy sản phẩm trong giỏ hàng!");
-            }
-
-            gioHang.Remove(chiTiet);
-        }
-        public List<SanPham> TimKiemSanPham(string tuKhoa)
-        {
-            List<SanPham> danhSach = LayDanhSachSanPham();
-
-            if (string.IsNullOrWhiteSpace(tuKhoa))
-            {
-                return danhSach;
-            }
-
-            tuKhoa = tuKhoa.Trim();
-
-            return danhSach.Where(sp =>
-                sp.MaSanPham.ToString().Contains(tuKhoa)
-                ||
-                sp.TenSanPham.IndexOf(
-                    tuKhoa,
-                    StringComparison.OrdinalIgnoreCase) >= 0
-            ).ToList();
-        }
-
-        private HoaDonDAL hoaDonDAL = new HoaDonDAL();
-
+        // 8. Thanh toán
         public int ThanhToan(int maNV, string phuongThucTT)
         {
+            if (maNV <= 0)
+                throw new Exception("Mã nhân viên không hợp lệ!");
+
             if (gioHang.Count == 0)
-            {
                 throw new Exception("Giỏ hàng đang trống!");
+
+            if (phuongThucTT != "Tiền mặt" &&
+                phuongThucTT != "Chuyển khoản")
+            {
+                throw new Exception(
+                    "Phương thức thanh toán không hợp lệ!");
             }
 
             int maHD = hoaDonDAL.ThanhToan(
-                maNV,
-                phuongThucTT,
-                gioHang.ToList()
-            );
+                maNV, phuongThucTT, LayGioHang());
 
-            // Chỉ xóa giỏ hàng sau khi SQL Server lưu thành công
             gioHang.Clear();
 
             return maHD;

@@ -65,6 +65,50 @@ namespace VinMart.DAL
                                 throw new Exception("Dữ liệu giỏ hàng không hợp lệ.");
                             }
 
+                            string sqlKiemTra = @"
+                                SELECT DonGia, SoLuongTon
+                                FROM dbo.SanPham WITH (UPDLOCK, HOLDLOCK)
+                                WHERE MaSP = @MaSP AND TrangThai = 1";
+
+                            using (SqlCommand cmd = new SqlCommand(
+                                sqlKiemTra, conn, transaction))
+                            {
+                                cmd.Parameters.Add("@MaSP", SqlDbType.Int)
+                                    .Value = item.MaSanPham;
+
+                                using (SqlDataReader reader = cmd.ExecuteReader())
+                                {
+                                    if (!reader.Read())
+                                    {
+                                        throw new Exception(
+                                            "Sản phẩm mã " + item.MaSanPham +
+                                            " không tồn tại hoặc đã ngừng bán.");
+                                    }
+
+                                    decimal giaHienTai =
+                                        Convert.ToDecimal(reader["DonGia"]);
+
+                                    int tonKhoHienTai =
+                                        Convert.ToInt32(reader["SoLuongTon"]);
+
+                                    if (giaHienTai != item.DonGia)
+                                    {
+                                        throw new Exception(
+                                            "Giá sản phẩm " + item.TenSanPham +
+                                            " đã thay đổi. Vui lòng tải lại sản phẩm " +
+                                            "và cập nhật giỏ hàng trước khi thanh toán.");
+                                    }
+
+                                    if (tonKhoHienTai < item.SoLuong)
+                                    {
+                                        throw new Exception(
+                                            "Sản phẩm " + item.TenSanPham +
+                                            " không đủ tồn kho. Hiện còn " +
+                                            tonKhoHienTai + " sản phẩm.");
+                                    }
+                                }
+                            }
+
                             string sqlTruKho = @"
                                 UPDATE dbo.SanPham
                                 SET SoLuongTon = SoLuongTon - @SoLuong
@@ -144,6 +188,131 @@ namespace VinMart.DAL
                     {
                         transaction.Rollback();
                         throw;
+                    }
+                }
+            }
+        }
+        public DataTable LayDanhSachHoaDon()
+        {
+            string sql = @"
+        SELECT
+            hd.MaHD,
+            nv.HoTen AS TenNhanVien,
+            hd.NgayLap,
+            hd.TongTien,
+            hd.PhuongThucTT
+        FROM dbo.HoaDon hd
+        INNER JOIN dbo.NhanVien nv
+            ON hd.MaNV = nv.MaNV
+        ORDER BY hd.NgayLap DESC, hd.MaHD DESC";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlDataAdapter adapter =
+                    new SqlDataAdapter(sql, conn))
+                {
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    return dt;
+                }
+            }
+        }
+        public DataTable LayChiTietHoaDon(int maHD)
+        {
+            string sql = @"
+        SELECT
+            ct.MaSP,
+            sp.TenSP,
+            ct.SoLuong,
+            ct.DonGia,
+            ct.ThanhTien
+        FROM dbo.ChiTietHoaDon ct
+        INNER JOIN dbo.SanPham sp
+            ON ct.MaSP = sp.MaSP
+        WHERE ct.MaHD = @MaHD
+        ORDER BY ct.MaSP";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add("@MaHD", SqlDbType.Int)
+                        .Value = maHD;
+
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        return dt;
+                    }
+                }
+            }
+        }
+        public DataTable TimKiemHoaDon(int maHD)
+        {
+            string sql = @"
+        SELECT
+            hd.MaHD,
+            nv.HoTen AS TenNhanVien,
+            hd.NgayLap,
+            hd.TongTien,
+            hd.PhuongThucTT
+        FROM dbo.HoaDon hd
+        INNER JOIN dbo.NhanVien nv
+            ON hd.MaNV = nv.MaNV
+        WHERE hd.MaHD = @MaHD";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add("@MaHD", SqlDbType.Int)
+                        .Value = maHD;
+
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        return dt;
+                    }
+                }
+            }
+        }
+        public DataTable LocHoaDonTheoNgay(
+    DateTime tuNgay, DateTime denNgay)
+        {
+            string sql = @"
+        SELECT
+            hd.MaHD,
+            nv.HoTen AS TenNhanVien,
+            hd.NgayLap,
+            hd.TongTien,
+            hd.PhuongThucTT
+        FROM dbo.HoaDon hd
+        INNER JOIN dbo.NhanVien nv
+            ON hd.MaNV = nv.MaNV
+        WHERE hd.NgayLap >= @TuNgay
+          AND hd.NgayLap < @DenNgay
+        ORDER BY hd.NgayLap DESC, hd.MaHD DESC";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add("@TuNgay", SqlDbType.DateTime2)
+                        .Value = tuNgay.Date;
+
+                    cmd.Parameters.Add("@DenNgay", SqlDbType.DateTime2)
+                        .Value = denNgay.Date.AddDays(1);
+
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        return dt;
                     }
                 }
             }
