@@ -81,7 +81,7 @@
             this.grbThongTinKhoHang.Controls.Add(this.lblSoLuongTonKho);
             this.grbThongTinKhoHang.Controls.Add(this.lblTenSP);
             this.grbThongTinKhoHang.Controls.Add(this.lblMaSP);
-            this.grbThongTinKhoHang.Font = new System.Drawing.Font("Segoe UI Black", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grbThongTinKhoHang.Font = new System.Drawing.Font("Segoe UI", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grbThongTinKhoHang.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.grbThongTinKhoHang.Location = new System.Drawing.Point(12, 69);
             this.grbThongTinKhoHang.Name = "grbThongTinKhoHang";
@@ -371,10 +371,11 @@
             // txtTimKiem
             // 
             this.txtTimKiem.BackColor = System.Drawing.Color.White;
+            this.txtTimKiem.Font = new System.Drawing.Font("Segoe UI", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTimKiem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.txtTimKiem.Location = new System.Drawing.Point(145, 33);
             this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Size = new System.Drawing.Size(300, 38);
+            this.txtTimKiem.Size = new System.Drawing.Size(300, 34);
             this.txtTimKiem.TabIndex = 2;
             this.txtTimKiem.Text = "Nhập ...";
             this.txtTimKiem.TextChanged += new System.EventHandler(this.txtTimKiem_TextChanged);
@@ -395,10 +396,11 @@
             // 
             this.lblTimKiem.AutoSize = true;
             this.lblTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTimKiem.ForeColor = System.Drawing.Color.Black;
             this.lblTimKiem.Location = new System.Drawing.Point(16, 40);
             this.lblTimKiem.Name = "lblTimKiem";
-            this.lblTimKiem.Size = new System.Drawing.Size(123, 31);
+            this.lblTimKiem.Size = new System.Drawing.Size(106, 28);
             this.lblTimKiem.TabIndex = 0;
             this.lblTimKiem.Text = "Tìm Kiếm:";
             this.lblTimKiem.Click += new System.EventHandler(this.lblTimKiem_Click);
@@ -406,7 +408,7 @@
             // pnlDuongKe
             // 
             this.pnlDuongKe.BackColor = System.Drawing.Color.Green;
-            this.pnlDuongKe.Location = new System.Drawing.Point(12, 51);
+            this.pnlDuongKe.Location = new System.Drawing.Point(18, 57);
             this.pnlDuongKe.Name = "pnlDuongKe";
             this.pnlDuongKe.Size = new System.Drawing.Size(970, 3);
             this.pnlDuongKe.TabIndex = 3;
