@@ -49,16 +49,18 @@ namespace VinMart
 
         private void PhanQuyen()
         {
-            bool laAdmin = Session.LaAdmin;
+            // Tất cả vai trò đều nhìn thấy các nút
+            btnTaiKhoan.Visible = true;
+            btnNhanVien.Visible = true;
 
-            // Chỉ Admin được quản lý tài khoản, nhân viên
-            btnTaiKhoan.Visible = laAdmin;
-            btnNhanVien.Visible = laAdmin;
+            // Cho phép bấm để chương trình kiểm tra quyền
+            btnTaiKhoan.Enabled = true;
+            btnNhanVien.Enabled = true;
         }
 
         private void MoFormTrongPanel(Form formCon)
         {
-            // Đóng Form con đang mở
+            // 1. Đóng Form con đang mở
             if (formDangMo != null)
             {
                 formDangMo.Close();
@@ -66,18 +68,25 @@ namespace VinMart
                 formDangMo = null;
             }
 
-            // Ẩn các Control Tổng quan trong pnlTrangChu
-            foreach (Control control in pnlTrangChu.Controls)
+            // 2. Ẩn các Control của Trang chủ
+            foreach (Control control in controlsTrangChu)
             {
                 control.Visible = false;
             }
 
-            // Cấu hình Form con
+            // 3. Lưu kích thước thiết kế ban đầu
+            Size kichThuocGoc = formCon.ClientSize;
+
+            // 4. Cấu hình Form con
             formCon.TopLevel = false;
             formCon.FormBorderStyle = FormBorderStyle.None;
             formCon.Dock = DockStyle.Fill;
 
-            // Thêm vào đúng Panel bên phải menu
+            // 5. Bật thanh cuộn khi nội dung lớn hơn vùng hiển thị
+            formCon.AutoScroll = true;
+            formCon.AutoScrollMinSize = kichThuocGoc;
+
+            // 6. Thêm Form vào Panel
             formDangMo = formCon;
             pnlTrangChu.Controls.Add(formCon);
 
@@ -87,14 +96,16 @@ namespace VinMart
 
         private void btnTaiKhoan_Click(object sender, EventArgs e)
         {
-            // Kiểm tra quyền
             if (!Session.LaAdmin)
             {
-                MessageBox.Show("Bạn không có quyền quản lý tài khoản!");
+                MessageBox.Show(
+                    "Bạn không có quyền quản lý tài khoản!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
-            // Mở Form tài khoản trong Panel
             MoFormTrongPanel(new frmTaiKhoan());
         }
 
@@ -102,7 +113,11 @@ namespace VinMart
         {
             if (!Session.LaAdmin)
             {
-                MessageBox.Show("Bạn không có quyền quản lý nhân viên!");
+                MessageBox.Show(
+                    "Bạn không có quyền quản lý nhân viên!",
+                    "Thông báo",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning);
                 return;
             }
 
@@ -152,6 +167,34 @@ namespace VinMart
         {
             MoFormTrongPanel(new frmSanPham());
         }
+        // Quản lý Kho
+        private void btnKho_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new VinMart.GUI.Kho.frmKho());
+        }
 
+        // Quản lý Bán hàng
+        private void btnBanHang_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new VinMart.GUI.BanHang.frmBanHang());
+        }
+
+        // Quản lý Khách hàng
+        private void btnKhachHang_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new VinMart.GUI.KhachHang.frmKhachHang());
+        }
+
+        // Quản lý Hóa đơn
+        private void btnHoaDon_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new VinMart.GUI.HoaDon.frmHoaDon());
+        }
+
+        // Thống kê
+        private void btnThongKe_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new VinMart.GUI.ThongKe.frmThongKe());
+        }
     }
 }

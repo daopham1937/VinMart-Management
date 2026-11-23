@@ -13,8 +13,18 @@ namespace VinMart
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Giữ nguyên kiểm tra kết nối SQL Server
-            if (VinMart.DAL.DbConnection.TestConnection())
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+
+            bool ketNoi = VinMart.DAL.DbConnection.TestConnection();
+
+            sw.Stop();
+
+            MessageBox.Show(
+                "Thời gian kết nối SQL: " +
+                sw.ElapsedMilliseconds + " ms"
+            );
+
+            if (ketNoi)
             {
                 MessageBox.Show("Kết nối SQL Server thành công!");
             }

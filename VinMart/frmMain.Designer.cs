@@ -60,6 +60,7 @@
             this.lblTongSanPham = new System.Windows.Forms.Label();
             this.lblTieuDeSanPham = new System.Windows.Forms.Label();
             this.pnlMenu = new System.Windows.Forms.Panel();
+            this.btnKho = new System.Windows.Forms.Button();
             this.btnDangXuat = new System.Windows.Forms.Button();
             this.btnThongKe = new System.Windows.Forms.Button();
             this.btnKhachHang = new System.Windows.Forms.Button();
@@ -70,7 +71,6 @@
             this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnNhanVien = new System.Windows.Forms.Button();
             this.btnTrangChu = new System.Windows.Forms.Button();
-            this.btnKho = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.pnlNoiDung.SuspendLayout();
@@ -428,6 +428,19 @@
             this.pnlMenu.Size = new System.Drawing.Size(230, 598);
             this.pnlMenu.TabIndex = 0;
             // 
+            // btnKho
+            // 
+            this.btnKho.FlatAppearance.BorderSize = 0;
+            this.btnKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKho.ForeColor = System.Drawing.Color.DarkGreen;
+            this.btnKho.Location = new System.Drawing.Point(4, 447);
+            this.btnKho.Name = "btnKho";
+            this.btnKho.Size = new System.Drawing.Size(220, 42);
+            this.btnKho.TabIndex = 11;
+            this.btnKho.Text = "Kho";
+            this.btnKho.UseVisualStyleBackColor = true;
+            this.btnKho.Click += new System.EventHandler(this.btnKho_Click);
+            // 
             // btnDangXuat
             // 
             this.btnDangXuat.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -456,6 +469,7 @@
             this.btnThongKe.TabIndex = 9;
             this.btnThongKe.Text = "Thống kê";
             this.btnThongKe.UseVisualStyleBackColor = true;
+            this.btnThongKe.Click += new System.EventHandler(this.btnThongKe_Click);
             // 
             // btnKhachHang
             // 
@@ -470,6 +484,7 @@
             this.btnKhachHang.TabIndex = 8;
             this.btnKhachHang.Text = "Quản lý khách hàng";
             this.btnKhachHang.UseVisualStyleBackColor = true;
+            this.btnKhachHang.Click += new System.EventHandler(this.btnKhachHang_Click);
             // 
             // btnHoaDon
             // 
@@ -484,6 +499,7 @@
             this.btnHoaDon.TabIndex = 7;
             this.btnHoaDon.Text = "Quản lý hóa đơn";
             this.btnHoaDon.UseVisualStyleBackColor = true;
+            this.btnHoaDon.Click += new System.EventHandler(this.btnHoaDon_Click);
             // 
             // btnBanHang
             // 
@@ -498,6 +514,7 @@
             this.btnBanHang.TabIndex = 6;
             this.btnBanHang.Text = "Bán hàng";
             this.btnBanHang.UseVisualStyleBackColor = true;
+            this.btnBanHang.Click += new System.EventHandler(this.btnBanHang_Click);
             // 
             // btnSanPham
             // 
@@ -573,18 +590,6 @@
             this.btnTrangChu.Text = "Tổng quan";
             this.btnTrangChu.UseVisualStyleBackColor = false;
             this.btnTrangChu.Click += new System.EventHandler(this.btnTrangChu_Click);
-            // 
-            // btnKho
-            // 
-            this.btnKho.FlatAppearance.BorderSize = 0;
-            this.btnKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKho.ForeColor = System.Drawing.Color.DarkGreen;
-            this.btnKho.Location = new System.Drawing.Point(4, 447);
-            this.btnKho.Name = "btnKho";
-            this.btnKho.Size = new System.Drawing.Size(220, 42);
-            this.btnKho.TabIndex = 11;
-            this.btnKho.Text = "Kho";
-            this.btnKho.UseVisualStyleBackColor = true;
             // 
             // frmMain
             // 
