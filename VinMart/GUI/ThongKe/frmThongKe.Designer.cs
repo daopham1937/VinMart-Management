@@ -38,34 +38,34 @@
             this.lblMoTa = new System.Windows.Forms.Label();
             this.pnlDuongKe = new System.Windows.Forms.Panel();
             this.pnlDoanhThu = new System.Windows.Forms.Panel();
-            this.lblTongDoanhThu = new System.Windows.Forms.Label();
-            this.lblGiaTriDoanhThu = new System.Windows.Forms.Label();
             this.lblMoTaDoanhThu = new System.Windows.Forms.Label();
+            this.lblGiaTriDoanhThu = new System.Windows.Forms.Label();
+            this.lblTongDoanhThu = new System.Windows.Forms.Label();
             this.pnlHoaDon = new System.Windows.Forms.Panel();
-            this.pnlSanPhamDaBan = new System.Windows.Forms.Panel();
-            this.pnlDoanhThuBinhQuan = new System.Windows.Forms.Panel();
-            this.lblTongHoaDon = new System.Windows.Forms.Label();
-            this.lblGiaTriHoaDon = new System.Windows.Forms.Label();
             this.lblMoTaGiaTri = new System.Windows.Forms.Label();
-            this.lblSanPhamDaBan = new System.Windows.Forms.Label();
-            this.lblGiaTriSanPham = new System.Windows.Forms.Label();
+            this.lblGiaTriHoaDon = new System.Windows.Forms.Label();
+            this.lblTongHoaDon = new System.Windows.Forms.Label();
+            this.pnlSanPhamDaBan = new System.Windows.Forms.Panel();
             this.lblTongSoLuongSanPham = new System.Windows.Forms.Label();
-            this.lblGiaTriDoanhThuBinhQuan = new System.Windows.Forms.Label();
-            this.lblDoanhThuBinhQuan = new System.Windows.Forms.Label();
+            this.lblGiaTriSanPham = new System.Windows.Forms.Label();
+            this.lblSanPhamDaBan = new System.Windows.Forms.Label();
+            this.pnlDoanhThuBinhQuan = new System.Windows.Forms.Panel();
             this.lblMoTaDoanhThuBinhQuan = new System.Windows.Forms.Label();
+            this.lblDoanhThuBinhQuan = new System.Windows.Forms.Label();
+            this.lblGiaTriDoanhThuBinhQuan = new System.Windows.Forms.Label();
             this.pnlBieuDoDoanhThu = new System.Windows.Forms.Panel();
-            this.pnlBieuDoSanPham = new System.Windows.Forms.Panel();
-            this.lblTieuDeBieuDoDoanhThu = new System.Windows.Forms.Label();
-            this.lblTieuDeBieuDoSanPham = new System.Windows.Forms.Label();
             this.chartDoanhThu = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.lblTieuDeBieuDoDoanhThu = new System.Windows.Forms.Label();
+            this.pnlBieuDoSanPham = new System.Windows.Forms.Panel();
             this.chartSanPham = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.lblTieuDeBieuDoSanPham = new System.Windows.Forms.Label();
             this.pnlDoanhThu.SuspendLayout();
             this.pnlHoaDon.SuspendLayout();
             this.pnlSanPhamDaBan.SuspendLayout();
             this.pnlDoanhThuBinhQuan.SuspendLayout();
             this.pnlBieuDoDoanhThu.SuspendLayout();
-            this.pnlBieuDoSanPham.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartDoanhThu)).BeginInit();
+            this.pnlBieuDoSanPham.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartSanPham)).BeginInit();
             this.SuspendLayout();
             // 
@@ -76,7 +76,7 @@
             this.lblTieuDe.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(120)))), ((int)(((byte)(55)))));
             this.lblTieuDe.Location = new System.Drawing.Point(12, 16);
             this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(350, 46);
+            this.lblTieuDe.Size = new System.Drawing.Size(347, 45);
             this.lblTieuDe.TabIndex = 0;
             this.lblTieuDe.Text = "Thống Kê Bán Hàng";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -116,16 +116,16 @@
             this.pnlDoanhThu.TabIndex = 3;
             this.pnlDoanhThu.Paint += new System.Windows.Forms.PaintEventHandler(this.pnlDoanhThu_Paint);
             // 
-            // lblTongDoanhThu
+            // lblMoTaDoanhThu
             // 
-            this.lblTongDoanhThu.AutoSize = true;
-            this.lblTongDoanhThu.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(106)))), ((int)(((byte)(195)))));
-            this.lblTongDoanhThu.Location = new System.Drawing.Point(15, 12);
-            this.lblTongDoanhThu.Name = "lblTongDoanhThu";
-            this.lblTongDoanhThu.Size = new System.Drawing.Size(175, 23);
-            this.lblTongDoanhThu.TabIndex = 0;
-            this.lblTongDoanhThu.Text = "TỔNG DOANH THU";
+            this.lblMoTaDoanhThu.AutoSize = true;
+            this.lblMoTaDoanhThu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoTaDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(82)))), ((int)(((byte)(120)))), ((int)(((byte)(181)))));
+            this.lblMoTaDoanhThu.Location = new System.Drawing.Point(15, 90);
+            this.lblMoTaDoanhThu.Name = "lblMoTaDoanhThu";
+            this.lblMoTaDoanhThu.Size = new System.Drawing.Size(142, 20);
+            this.lblMoTaDoanhThu.TabIndex = 2;
+            this.lblMoTaDoanhThu.Text = "Doanh Thu Trong Kỳ";
             // 
             // lblGiaTriDoanhThu
             // 
@@ -138,16 +138,16 @@
             this.lblGiaTriDoanhThu.Text = "--đ";
             this.lblGiaTriDoanhThu.Click += new System.EventHandler(this.lblGiaTriDoanhThu_Click);
             // 
-            // lblMoTaDoanhThu
+            // lblTongDoanhThu
             // 
-            this.lblMoTaDoanhThu.AutoSize = true;
-            this.lblMoTaDoanhThu.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoTaDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(82)))), ((int)(((byte)(120)))), ((int)(((byte)(181)))));
-            this.lblMoTaDoanhThu.Location = new System.Drawing.Point(15, 90);
-            this.lblMoTaDoanhThu.Name = "lblMoTaDoanhThu";
-            this.lblMoTaDoanhThu.Size = new System.Drawing.Size(142, 20);
-            this.lblMoTaDoanhThu.TabIndex = 2;
-            this.lblMoTaDoanhThu.Text = "Doanh Thu Trong Kỳ";
+            this.lblTongDoanhThu.AutoSize = true;
+            this.lblTongDoanhThu.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(53)))), ((int)(((byte)(106)))), ((int)(((byte)(195)))));
+            this.lblTongDoanhThu.Location = new System.Drawing.Point(15, 12);
+            this.lblTongDoanhThu.Name = "lblTongDoanhThu";
+            this.lblTongDoanhThu.Size = new System.Drawing.Size(175, 23);
+            this.lblTongDoanhThu.TabIndex = 0;
+            this.lblTongDoanhThu.Text = "TỔNG DOANH THU";
             // 
             // pnlHoaDon
             // 
@@ -162,6 +162,40 @@
             this.pnlHoaDon.Size = new System.Drawing.Size(270, 125);
             this.pnlHoaDon.TabIndex = 4;
             // 
+            // lblMoTaGiaTri
+            // 
+            this.lblMoTaGiaTri.AutoSize = true;
+            this.lblMoTaGiaTri.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(246)))), ((int)(((byte)(236)))));
+            this.lblMoTaGiaTri.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoTaGiaTri.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblMoTaGiaTri.Location = new System.Drawing.Point(15, 90);
+            this.lblMoTaGiaTri.Name = "lblMoTaGiaTri";
+            this.lblMoTaGiaTri.Size = new System.Drawing.Size(130, 20);
+            this.lblMoTaGiaTri.TabIndex = 2;
+            this.lblMoTaGiaTri.Text = "Hóa Đơn Trong Kỳ";
+            // 
+            // lblGiaTriHoaDon
+            // 
+            this.lblGiaTriHoaDon.AutoSize = true;
+            this.lblGiaTriHoaDon.Font = new System.Drawing.Font("Segoe UI", 22.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGiaTriHoaDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblGiaTriHoaDon.Location = new System.Drawing.Point(15, 42);
+            this.lblGiaTriHoaDon.Name = "lblGiaTriHoaDon";
+            this.lblGiaTriHoaDon.Size = new System.Drawing.Size(74, 50);
+            this.lblGiaTriHoaDon.TabIndex = 1;
+            this.lblGiaTriHoaDon.Text = "--đ";
+            // 
+            // lblTongHoaDon
+            // 
+            this.lblTongHoaDon.AutoSize = true;
+            this.lblTongHoaDon.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongHoaDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
+            this.lblTongHoaDon.Location = new System.Drawing.Point(15, 12);
+            this.lblTongHoaDon.Name = "lblTongHoaDon";
+            this.lblTongHoaDon.Size = new System.Drawing.Size(151, 23);
+            this.lblTongHoaDon.TabIndex = 0;
+            this.lblTongHoaDon.Text = "TỔNG HÓA ĐƠN";
+            // 
             // pnlSanPhamDaBan
             // 
             this.pnlSanPhamDaBan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(242)))), ((int)(((byte)(223)))));
@@ -174,6 +208,39 @@
             this.pnlSanPhamDaBan.Name = "pnlSanPhamDaBan";
             this.pnlSanPhamDaBan.Size = new System.Drawing.Size(270, 125);
             this.pnlSanPhamDaBan.TabIndex = 5;
+            // 
+            // lblTongSoLuongSanPham
+            // 
+            this.lblTongSoLuongSanPham.AutoSize = true;
+            this.lblTongSoLuongSanPham.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTongSoLuongSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblTongSoLuongSanPham.Location = new System.Drawing.Point(15, 90);
+            this.lblTongSoLuongSanPham.Name = "lblTongSoLuongSanPham";
+            this.lblTongSoLuongSanPham.Size = new System.Drawing.Size(179, 20);
+            this.lblTongSoLuongSanPham.TabIndex = 3;
+            this.lblTongSoLuongSanPham.Text = "Tổng Số Lượng Sẩn Phẩm";
+            // 
+            // lblGiaTriSanPham
+            // 
+            this.lblGiaTriSanPham.AutoSize = true;
+            this.lblGiaTriSanPham.Font = new System.Drawing.Font("Segoe UI", 22.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGiaTriSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblGiaTriSanPham.Location = new System.Drawing.Point(15, 42);
+            this.lblGiaTriSanPham.Name = "lblGiaTriSanPham";
+            this.lblGiaTriSanPham.Size = new System.Drawing.Size(52, 50);
+            this.lblGiaTriSanPham.TabIndex = 2;
+            this.lblGiaTriSanPham.Text = "--";
+            // 
+            // lblSanPhamDaBan
+            // 
+            this.lblSanPhamDaBan.AutoSize = true;
+            this.lblSanPhamDaBan.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSanPhamDaBan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
+            this.lblSanPhamDaBan.Location = new System.Drawing.Point(15, 12);
+            this.lblSanPhamDaBan.Name = "lblSanPhamDaBan";
+            this.lblSanPhamDaBan.Size = new System.Drawing.Size(182, 23);
+            this.lblSanPhamDaBan.TabIndex = 1;
+            this.lblSanPhamDaBan.Text = "SẢN PHẨM ĐÃ BÁN";
             // 
             // pnlDoanhThuBinhQuan
             // 
@@ -188,72 +255,27 @@
             this.pnlDoanhThuBinhQuan.Size = new System.Drawing.Size(270, 125);
             this.pnlDoanhThuBinhQuan.TabIndex = 5;
             // 
-            // lblTongHoaDon
+            // lblMoTaDoanhThuBinhQuan
             // 
-            this.lblTongHoaDon.AutoSize = true;
-            this.lblTongHoaDon.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongHoaDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.lblTongHoaDon.Location = new System.Drawing.Point(15, 12);
-            this.lblTongHoaDon.Name = "lblTongHoaDon";
-            this.lblTongHoaDon.Size = new System.Drawing.Size(151, 23);
-            this.lblTongHoaDon.TabIndex = 0;
-            this.lblTongHoaDon.Text = "TỔNG HÓA ĐƠN";
+            this.lblMoTaDoanhThuBinhQuan.AutoSize = true;
+            this.lblMoTaDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoTaDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(119)))), ((int)(((byte)(117)))), ((int)(((byte)(128)))));
+            this.lblMoTaDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 90);
+            this.lblMoTaDoanhThuBinhQuan.Name = "lblMoTaDoanhThuBinhQuan";
+            this.lblMoTaDoanhThuBinhQuan.Size = new System.Drawing.Size(151, 20);
+            this.lblMoTaDoanhThuBinhQuan.TabIndex = 3;
+            this.lblMoTaDoanhThuBinhQuan.Text = "Doanh Thu/ Hóa Đơn";
             // 
-            // lblGiaTriHoaDon
+            // lblDoanhThuBinhQuan
             // 
-            this.lblGiaTriHoaDon.AutoSize = true;
-            this.lblGiaTriHoaDon.Font = new System.Drawing.Font("Segoe UI", 22.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGiaTriHoaDon.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.lblGiaTriHoaDon.Location = new System.Drawing.Point(15, 42);
-            this.lblGiaTriHoaDon.Name = "lblGiaTriHoaDon";
-            this.lblGiaTriHoaDon.Size = new System.Drawing.Size(74, 50);
-            this.lblGiaTriHoaDon.TabIndex = 1;
-            this.lblGiaTriHoaDon.Text = "--đ";
-            // 
-            // lblMoTaGiaTri
-            // 
-            this.lblMoTaGiaTri.AutoSize = true;
-            this.lblMoTaGiaTri.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(229)))), ((int)(((byte)(246)))), ((int)(((byte)(236)))));
-            this.lblMoTaGiaTri.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoTaGiaTri.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(64)))), ((int)(((byte)(0)))));
-            this.lblMoTaGiaTri.Location = new System.Drawing.Point(15, 90);
-            this.lblMoTaGiaTri.Name = "lblMoTaGiaTri";
-            this.lblMoTaGiaTri.Size = new System.Drawing.Size(130, 20);
-            this.lblMoTaGiaTri.TabIndex = 2;
-            this.lblMoTaGiaTri.Text = "Hóa Đơn Trong Kỳ";
-            // 
-            // lblSanPhamDaBan
-            // 
-            this.lblSanPhamDaBan.AutoSize = true;
-            this.lblSanPhamDaBan.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSanPhamDaBan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblSanPhamDaBan.Location = new System.Drawing.Point(15, 12);
-            this.lblSanPhamDaBan.Name = "lblSanPhamDaBan";
-            this.lblSanPhamDaBan.Size = new System.Drawing.Size(182, 23);
-            this.lblSanPhamDaBan.TabIndex = 1;
-            this.lblSanPhamDaBan.Text = "SẢN PHẨM ĐÃ BÁN";
-            // 
-            // lblGiaTriSanPham
-            // 
-            this.lblGiaTriSanPham.AutoSize = true;
-            this.lblGiaTriSanPham.Font = new System.Drawing.Font("Segoe UI", 22.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGiaTriSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblGiaTriSanPham.Location = new System.Drawing.Point(15, 42);
-            this.lblGiaTriSanPham.Name = "lblGiaTriSanPham";
-            this.lblGiaTriSanPham.Size = new System.Drawing.Size(52, 50);
-            this.lblGiaTriSanPham.TabIndex = 2;
-            this.lblGiaTriSanPham.Text = "--";
-            // 
-            // lblTongSoLuongSanPham
-            // 
-            this.lblTongSoLuongSanPham.AutoSize = true;
-            this.lblTongSoLuongSanPham.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTongSoLuongSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
-            this.lblTongSoLuongSanPham.Location = new System.Drawing.Point(15, 90);
-            this.lblTongSoLuongSanPham.Name = "lblTongSoLuongSanPham";
-            this.lblTongSoLuongSanPham.Size = new System.Drawing.Size(179, 20);
-            this.lblTongSoLuongSanPham.TabIndex = 3;
-            this.lblTongSoLuongSanPham.Text = "Tổng Số Lượng Sẩn Phẩm";
+            this.lblDoanhThuBinhQuan.AutoSize = true;
+            this.lblDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(36)))), ((int)(((byte)(95)))));
+            this.lblDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 12);
+            this.lblDoanhThuBinhQuan.Name = "lblDoanhThuBinhQuan";
+            this.lblDoanhThuBinhQuan.Size = new System.Drawing.Size(229, 23);
+            this.lblDoanhThuBinhQuan.TabIndex = 2;
+            this.lblDoanhThuBinhQuan.Text = "DOANH THU BÌNH QUÂN";
             // 
             // lblGiaTriDoanhThuBinhQuan
             // 
@@ -268,28 +290,6 @@
             this.lblGiaTriDoanhThuBinhQuan.Text = "--đ";
             this.lblGiaTriDoanhThuBinhQuan.Click += new System.EventHandler(this.label7_Click);
             // 
-            // lblDoanhThuBinhQuan
-            // 
-            this.lblDoanhThuBinhQuan.AutoSize = true;
-            this.lblDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(36)))), ((int)(((byte)(95)))));
-            this.lblDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 12);
-            this.lblDoanhThuBinhQuan.Name = "lblDoanhThuBinhQuan";
-            this.lblDoanhThuBinhQuan.Size = new System.Drawing.Size(229, 23);
-            this.lblDoanhThuBinhQuan.TabIndex = 2;
-            this.lblDoanhThuBinhQuan.Text = "DOANH THU BÌNH QUÂN";
-            // 
-            // lblMoTaDoanhThuBinhQuan
-            // 
-            this.lblMoTaDoanhThuBinhQuan.AutoSize = true;
-            this.lblMoTaDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMoTaDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(119)))), ((int)(((byte)(117)))), ((int)(((byte)(128)))));
-            this.lblMoTaDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 90);
-            this.lblMoTaDoanhThuBinhQuan.Name = "lblMoTaDoanhThuBinhQuan";
-            this.lblMoTaDoanhThuBinhQuan.Size = new System.Drawing.Size(151, 20);
-            this.lblMoTaDoanhThuBinhQuan.TabIndex = 3;
-            this.lblMoTaDoanhThuBinhQuan.Text = "Doanh Thu/ Hóa Đơn";
-            // 
             // pnlBieuDoDoanhThu
             // 
             this.pnlBieuDoDoanhThu.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
@@ -299,40 +299,6 @@
             this.pnlBieuDoDoanhThu.Name = "pnlBieuDoDoanhThu";
             this.pnlBieuDoDoanhThu.Size = new System.Drawing.Size(560, 300);
             this.pnlBieuDoDoanhThu.TabIndex = 6;
-            // 
-            // pnlBieuDoSanPham
-            // 
-            this.pnlBieuDoSanPham.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.pnlBieuDoSanPham.Controls.Add(this.chartSanPham);
-            this.pnlBieuDoSanPham.Controls.Add(this.lblTieuDeBieuDoSanPham);
-            this.pnlBieuDoSanPham.Location = new System.Drawing.Point(610, 280);
-            this.pnlBieuDoSanPham.Name = "pnlBieuDoSanPham";
-            this.pnlBieuDoSanPham.Size = new System.Drawing.Size(560, 300);
-            this.pnlBieuDoSanPham.TabIndex = 7;
-            // 
-            // lblTieuDeBieuDoDoanhThu
-            // 
-            this.lblTieuDeBieuDoDoanhThu.AutoSize = true;
-            this.lblTieuDeBieuDoDoanhThu.BackColor = System.Drawing.Color.Transparent;
-            this.lblTieuDeBieuDoDoanhThu.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDeBieuDoDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(120)))), ((int)(((byte)(55)))));
-            this.lblTieuDeBieuDoDoanhThu.Location = new System.Drawing.Point(15, 15);
-            this.lblTieuDeBieuDoDoanhThu.Name = "lblTieuDeBieuDoDoanhThu";
-            this.lblTieuDeBieuDoDoanhThu.Size = new System.Drawing.Size(278, 25);
-            this.lblTieuDeBieuDoDoanhThu.TabIndex = 0;
-            this.lblTieuDeBieuDoDoanhThu.Text = "DOANH THU THEO THỜI GIAN";
-            // 
-            // lblTieuDeBieuDoSanPham
-            // 
-            this.lblTieuDeBieuDoSanPham.AutoSize = true;
-            this.lblTieuDeBieuDoSanPham.BackColor = System.Drawing.Color.Transparent;
-            this.lblTieuDeBieuDoSanPham.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTieuDeBieuDoSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(80)))), ((int)(((byte)(87)))));
-            this.lblTieuDeBieuDoSanPham.Location = new System.Drawing.Point(15, 15);
-            this.lblTieuDeBieuDoSanPham.Name = "lblTieuDeBieuDoSanPham";
-            this.lblTieuDeBieuDoSanPham.Size = new System.Drawing.Size(282, 25);
-            this.lblTieuDeBieuDoSanPham.TabIndex = 1;
-            this.lblTieuDeBieuDoSanPham.Text = "SỐ LƯỢNG SẢN PHẨM ĐÃ BÁN";
             // 
             // chartDoanhThu
             // 
@@ -391,6 +357,28 @@
             this.chartDoanhThu.TabIndex = 1;
             this.chartDoanhThu.Click += new System.EventHandler(this.chart1_Click);
             // 
+            // lblTieuDeBieuDoDoanhThu
+            // 
+            this.lblTieuDeBieuDoDoanhThu.AutoSize = true;
+            this.lblTieuDeBieuDoDoanhThu.BackColor = System.Drawing.Color.Transparent;
+            this.lblTieuDeBieuDoDoanhThu.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDeBieuDoDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(120)))), ((int)(((byte)(55)))));
+            this.lblTieuDeBieuDoDoanhThu.Location = new System.Drawing.Point(15, 15);
+            this.lblTieuDeBieuDoDoanhThu.Name = "lblTieuDeBieuDoDoanhThu";
+            this.lblTieuDeBieuDoDoanhThu.Size = new System.Drawing.Size(278, 25);
+            this.lblTieuDeBieuDoDoanhThu.TabIndex = 0;
+            this.lblTieuDeBieuDoDoanhThu.Text = "DOANH THU THEO THỜI GIAN";
+            // 
+            // pnlBieuDoSanPham
+            // 
+            this.pnlBieuDoSanPham.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlBieuDoSanPham.Controls.Add(this.chartSanPham);
+            this.pnlBieuDoSanPham.Controls.Add(this.lblTieuDeBieuDoSanPham);
+            this.pnlBieuDoSanPham.Location = new System.Drawing.Point(610, 280);
+            this.pnlBieuDoSanPham.Name = "pnlBieuDoSanPham";
+            this.pnlBieuDoSanPham.Size = new System.Drawing.Size(560, 300);
+            this.pnlBieuDoSanPham.TabIndex = 7;
+            // 
             // chartSanPham
             // 
             this.chartSanPham.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
@@ -431,7 +419,7 @@
             this.chartSanPham.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
             this.chartSanPham.Legends.Add(legend2);
-            this.chartSanPham.Location = new System.Drawing.Point(15, 55);
+            this.chartSanPham.Location = new System.Drawing.Point(20, 55);
             this.chartSanPham.Name = "chartSanPham";
             this.chartSanPham.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.Bright;
             series2.ChartArea = "ChartArea1";
@@ -441,6 +429,18 @@
             this.chartSanPham.Series.Add(series2);
             this.chartSanPham.Size = new System.Drawing.Size(530, 230);
             this.chartSanPham.TabIndex = 2;
+            // 
+            // lblTieuDeBieuDoSanPham
+            // 
+            this.lblTieuDeBieuDoSanPham.AutoSize = true;
+            this.lblTieuDeBieuDoSanPham.BackColor = System.Drawing.Color.Transparent;
+            this.lblTieuDeBieuDoSanPham.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDeBieuDoSanPham.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(73)))), ((int)(((byte)(80)))), ((int)(((byte)(87)))));
+            this.lblTieuDeBieuDoSanPham.Location = new System.Drawing.Point(15, 15);
+            this.lblTieuDeBieuDoSanPham.Name = "lblTieuDeBieuDoSanPham";
+            this.lblTieuDeBieuDoSanPham.Size = new System.Drawing.Size(282, 25);
+            this.lblTieuDeBieuDoSanPham.TabIndex = 1;
+            this.lblTieuDeBieuDoSanPham.Text = "SỐ LƯỢNG SẢN PHẨM ĐÃ BÁN";
             // 
             // frmThongKe
             // 
@@ -476,9 +476,9 @@
             this.pnlDoanhThuBinhQuan.PerformLayout();
             this.pnlBieuDoDoanhThu.ResumeLayout(false);
             this.pnlBieuDoDoanhThu.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.chartDoanhThu)).EndInit();
             this.pnlBieuDoSanPham.ResumeLayout(false);
             this.pnlBieuDoSanPham.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.chartDoanhThu)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.chartSanPham)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

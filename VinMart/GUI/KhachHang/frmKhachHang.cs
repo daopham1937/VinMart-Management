@@ -56,5 +56,10 @@ namespace VinMart.GUI.KhachHang
         {
 
         }
+
+        private void txtTimKiem_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

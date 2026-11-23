@@ -53,13 +53,13 @@
             this.grbDanhSachKhachHang = new System.Windows.Forms.GroupBox();
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.dgvKhachHang = new System.Windows.Forms.DataGridView();
-            this.txtTimKiem = new System.Windows.Forms.TextBox();
-            this.lblTimKiem = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.colMaKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colTenKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDiaChi = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.txtTimKiem = new System.Windows.Forms.TextBox();
+            this.lblTimKiem = new System.Windows.Forms.Label();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.grbThongTinKhachHang.SuspendLayout();
             this.grbDanhSachKhachHang.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKhachHang)).BeginInit();
@@ -98,9 +98,9 @@
             this.grbThongTinKhachHang.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grbThongTinKhachHang.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.grbThongTinKhachHang.Location = new System.Drawing.Point(9, 80);
-            this.grbThongTinKhachHang.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grbThongTinKhachHang.Margin = new System.Windows.Forms.Padding(4);
             this.grbThongTinKhachHang.Name = "grbThongTinKhachHang";
-            this.grbThongTinKhachHang.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grbThongTinKhachHang.Padding = new System.Windows.Forms.Padding(4);
             this.grbThongTinKhachHang.Size = new System.Drawing.Size(961, 270);
             this.grbThongTinKhachHang.TabIndex = 1;
             this.grbThongTinKhachHang.TabStop = false;
@@ -115,7 +115,7 @@
             this.btnLamMoi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLamMoi.ForeColor = System.Drawing.Color.White;
             this.btnLamMoi.Location = new System.Drawing.Point(474, 208);
-            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(4);
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(128, 35);
             this.btnLamMoi.TabIndex = 11;
@@ -132,7 +132,7 @@
             this.btnXoa.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnXoa.ForeColor = System.Drawing.Color.White;
             this.btnXoa.Location = new System.Drawing.Point(326, 208);
-            this.btnXoa.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(4);
             this.btnXoa.Name = "btnXoa";
             this.btnXoa.Size = new System.Drawing.Size(94, 35);
             this.btnXoa.TabIndex = 10;
@@ -148,7 +148,7 @@
             this.btnSua.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSua.ForeColor = System.Drawing.Color.White;
             this.btnSua.Location = new System.Drawing.Point(172, 208);
-            this.btnSua.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(4);
             this.btnSua.Name = "btnSua";
             this.btnSua.Size = new System.Drawing.Size(94, 35);
             this.btnSua.TabIndex = 9;
@@ -166,7 +166,7 @@
             this.btnThem.Image = global::VinMart.Properties.Resources._375045_layout_dashboard_vfa525ddc80__3_;
             this.btnThem.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnThem.Location = new System.Drawing.Point(19, 208);
-            this.btnThem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(4);
             this.btnThem.Name = "btnThem";
             this.btnThem.Size = new System.Drawing.Size(94, 35);
             this.btnThem.TabIndex = 8;
@@ -179,33 +179,30 @@
             this.txtTenKH.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtTenKH.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.txtTenKH.Location = new System.Drawing.Point(474, 60);
-            this.txtTenKH.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtTenKH.Margin = new System.Windows.Forms.Padding(4);
             this.txtTenKH.Name = "txtTenKH";
             this.txtTenKH.Size = new System.Drawing.Size(400, 30);
             this.txtTenKH.TabIndex = 6;
-            this.txtTenKH.Text = "Nhập họ và tên";
             // 
             // txtSDT
             // 
             this.txtSDT.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtSDT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(24)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.txtSDT.Location = new System.Drawing.Point(19, 142);
-            this.txtSDT.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtSDT.Margin = new System.Windows.Forms.Padding(4);
             this.txtSDT.Name = "txtSDT";
             this.txtSDT.Size = new System.Drawing.Size(400, 30);
             this.txtSDT.TabIndex = 5;
-            this.txtSDT.Text = "Nhập số điện thoại";
             // 
             // txtDiaChi
             // 
             this.txtDiaChi.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtDiaChi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.txtDiaChi.Location = new System.Drawing.Point(474, 142);
-            this.txtDiaChi.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtDiaChi.Margin = new System.Windows.Forms.Padding(4);
             this.txtDiaChi.Name = "txtDiaChi";
             this.txtDiaChi.Size = new System.Drawing.Size(400, 30);
             this.txtDiaChi.TabIndex = 7;
-            this.txtDiaChi.Text = "Nhập địa chỉ";
             // 
             // txtMaKH
             // 
@@ -213,7 +210,7 @@
             this.txtMaKH.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtMaKH.ForeColor = System.Drawing.Color.Black;
             this.txtMaKH.Location = new System.Drawing.Point(19, 60);
-            this.txtMaKH.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtMaKH.Margin = new System.Windows.Forms.Padding(4);
             this.txtMaKH.Name = "txtMaKH";
             this.txtMaKH.ReadOnly = true;
             this.txtMaKH.Size = new System.Drawing.Size(400, 31);
@@ -223,12 +220,12 @@
             // 
             this.lblDiaChi.AutoSize = true;
             this.lblDiaChi.BackColor = System.Drawing.Color.White;
-            this.lblDiaChi.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDiaChi.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDiaChi.ForeColor = System.Drawing.Color.Black;
             this.lblDiaChi.Location = new System.Drawing.Point(471, 117);
             this.lblDiaChi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDiaChi.Name = "lblDiaChi";
-            this.lblDiaChi.Size = new System.Drawing.Size(76, 23);
+            this.lblDiaChi.Size = new System.Drawing.Size(73, 23);
             this.lblDiaChi.TabIndex = 3;
             this.lblDiaChi.Text = "Địa Chỉ:";
             this.lblDiaChi.Click += new System.EventHandler(this.lblDiaChi_Click);
@@ -237,12 +234,12 @@
             // 
             this.lblSDT.AutoSize = true;
             this.lblSDT.BackColor = System.Drawing.Color.White;
-            this.lblSDT.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSDT.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSDT.ForeColor = System.Drawing.Color.Black;
             this.lblSDT.Location = new System.Drawing.Point(16, 117);
             this.lblSDT.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblSDT.Name = "lblSDT";
-            this.lblSDT.Size = new System.Drawing.Size(131, 23);
+            this.lblSDT.Size = new System.Drawing.Size(126, 23);
             this.lblSDT.TabIndex = 2;
             this.lblSDT.Text = "Số Điện Thoại:";
             this.lblSDT.Click += new System.EventHandler(this.label3_Click);
@@ -251,12 +248,12 @@
             // 
             this.lblTenKH.AutoSize = true;
             this.lblTenKH.BackColor = System.Drawing.Color.White;
-            this.lblTenKH.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTenKH.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTenKH.ForeColor = System.Drawing.Color.Black;
             this.lblTenKH.Location = new System.Drawing.Point(471, 35);
             this.lblTenKH.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTenKH.Name = "lblTenKH";
-            this.lblTenKH.Size = new System.Drawing.Size(100, 23);
+            this.lblTenKH.Size = new System.Drawing.Size(93, 23);
             this.lblTenKH.TabIndex = 1;
             this.lblTenKH.Text = "Họ và Tên:";
             // 
@@ -264,12 +261,12 @@
             // 
             this.lblMaKH.AutoSize = true;
             this.lblMaKH.BackColor = System.Drawing.Color.White;
-            this.lblMaKH.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMaKH.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblMaKH.ForeColor = System.Drawing.Color.Black;
             this.lblMaKH.Location = new System.Drawing.Point(16, 35);
             this.lblMaKH.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMaKH.Name = "lblMaKH";
-            this.lblMaKH.Size = new System.Drawing.Size(153, 23);
+            this.lblMaKH.Size = new System.Drawing.Size(141, 23);
             this.lblMaKH.TabIndex = 0;
             this.lblMaKH.Text = "Mã Khách Hàng:";
             // 
@@ -284,9 +281,9 @@
             this.grbDanhSachKhachHang.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grbDanhSachKhachHang.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.grbDanhSachKhachHang.Location = new System.Drawing.Point(9, 379);
-            this.grbDanhSachKhachHang.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grbDanhSachKhachHang.Margin = new System.Windows.Forms.Padding(4);
             this.grbDanhSachKhachHang.Name = "grbDanhSachKhachHang";
-            this.grbDanhSachKhachHang.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.grbDanhSachKhachHang.Padding = new System.Windows.Forms.Padding(4);
             this.grbDanhSachKhachHang.Size = new System.Drawing.Size(961, 283);
             this.grbDanhSachKhachHang.TabIndex = 2;
             this.grbDanhSachKhachHang.TabStop = false;
@@ -298,8 +295,8 @@
             this.btnTimKiem.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.btnTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnTimKiem.Font = new System.Drawing.Font("Segoe UI", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnTimKiem.Location = new System.Drawing.Point(425, 35);
-            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnTimKiem.Location = new System.Drawing.Point(442, 35);
+            this.btnTimKiem.Margin = new System.Windows.Forms.Padding(4);
             this.btnTimKiem.Name = "btnTimKiem";
             this.btnTimKiem.Size = new System.Drawing.Size(122, 33);
             this.btnTimKiem.TabIndex = 14;
@@ -339,8 +336,8 @@
             dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
             dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dgvKhachHang.DefaultCellStyle = dataGridViewCellStyle7;
-            this.dgvKhachHang.Location = new System.Drawing.Point(10, 71);
-            this.dgvKhachHang.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.dgvKhachHang.Location = new System.Drawing.Point(11, 76);
+            this.dgvKhachHang.Margin = new System.Windows.Forms.Padding(4);
             this.dgvKhachHang.MultiSelect = false;
             this.dgvKhachHang.Name = "dgvKhachHang";
             this.dgvKhachHang.ReadOnly = true;
@@ -359,39 +356,6 @@
             this.dgvKhachHang.Size = new System.Drawing.Size(934, 199);
             this.dgvKhachHang.TabIndex = 0;
             this.dgvKhachHang.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvKhachHang_CellContentClick);
-            // 
-            // txtTimKiem
-            // 
-            this.txtTimKiem.BackColor = System.Drawing.Color.White;
-            this.txtTimKiem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
-            this.txtTimKiem.Location = new System.Drawing.Point(170, 33);
-            this.txtTimKiem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Size = new System.Drawing.Size(251, 34);
-            this.txtTimKiem.TabIndex = 13;
-            // 
-            // lblTimKiem
-            // 
-            this.lblTimKiem.AutoSize = true;
-            this.lblTimKiem.BackColor = System.Drawing.Color.White;
-            this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTimKiem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
-            this.lblTimKiem.Location = new System.Drawing.Point(9, 40);
-            this.lblTimKiem.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.lblTimKiem.Name = "lblTimKiem";
-            this.lblTimKiem.Size = new System.Drawing.Size(162, 23);
-            this.lblTimKiem.TabIndex = 12;
-            this.lblTimKiem.Text = "Tìm Khách Hàng: ";
-            this.lblTimKiem.Click += new System.EventHandler(this.lblTimKiem_Click);
-            // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Green;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 57);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(970, 5);
-            this.flowLayoutPanel1.TabIndex = 3;
             // 
             // colMaKH
             // 
@@ -446,6 +410,40 @@
             this.colDiaChi.Name = "colDiaChi";
             this.colDiaChi.ReadOnly = true;
             // 
+            // txtTimKiem
+            // 
+            this.txtTimKiem.BackColor = System.Drawing.Color.White;
+            this.txtTimKiem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
+            this.txtTimKiem.Location = new System.Drawing.Point(129, 34);
+            this.txtTimKiem.Margin = new System.Windows.Forms.Padding(4);
+            this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.Size = new System.Drawing.Size(305, 34);
+            this.txtTimKiem.TabIndex = 13;
+            this.txtTimKiem.TextChanged += new System.EventHandler(this.txtTimKiem_TextChanged);
+            // 
+            // lblTimKiem
+            // 
+            this.lblTimKiem.AutoSize = true;
+            this.lblTimKiem.BackColor = System.Drawing.Color.White;
+            this.lblTimKiem.Font = new System.Drawing.Font("Segoe UI Black", 10.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTimKiem.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
+            this.lblTimKiem.Location = new System.Drawing.Point(16, 40);
+            this.lblTimKiem.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.lblTimKiem.Name = "lblTimKiem";
+            this.lblTimKiem.Size = new System.Drawing.Size(99, 23);
+            this.lblTimKiem.TabIndex = 12;
+            this.lblTimKiem.Text = "Tìm Kiếm: ";
+            this.lblTimKiem.Click += new System.EventHandler(this.lblTimKiem_Click);
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Green;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 57);
+            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(970, 5);
+            this.flowLayoutPanel1.TabIndex = 3;
+            // 
             // frmKhachHang
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(14F, 31F);
@@ -460,7 +458,7 @@
             this.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Margin = new System.Windows.Forms.Padding(5, 5, 5, 5);
+            this.Margin = new System.Windows.Forms.Padding(5);
             this.Name = "frmKhachHang";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Quản Lý Khách Hàng";
