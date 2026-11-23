@@ -22,7 +22,7 @@ namespace VinMart.BUS
         // 2. Thêm sản phẩm 
         public bool Them(SanPham sp)
         {
-            if(string.IsNullOrWhiteSpace(sp.TenSP) || 
+            if (string.IsNullOrWhiteSpace(sp.TenSP) ||
                 string.IsNullOrWhiteSpace(sp.DonViTinh) ||  // Kiểm tra các điều kiện trước khi thực thi    
                 sp.MaDM <= 0 ||
                 sp.DonGia < 0 ||
@@ -56,7 +56,7 @@ namespace VinMart.BUS
         // 4. Xóa sản phẩm 
         public bool Xoa(SanPham sp)
         {
-            if(sp.MaSP <= 0)
+            if (sp.MaSP <= 0)
             {
                 return false;
             }

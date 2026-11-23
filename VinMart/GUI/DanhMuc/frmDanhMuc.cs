@@ -2,36 +2,31 @@
 using System.Data.SqlClient;
 using System.Windows.Forms;
 using VinMart.BUS;
-using VinMart.Models;
-
 
 namespace VinMart.GUI.DanhMuc
 {
-    
     public partial class frmDanhMuc : Form
     {
-        private DanhMucBUS bus = new DanhMucBUS();
+        private readonly DanhMucBUS bus = new DanhMucBUS();
+
         public frmDanhMuc()
         {
             InitializeComponent();
         }
-     
 
-        // Hàm tải dữ liệu 
+        // Tải dữ liệu danh mục lên bảng
         private void LoadData()
         {
             dgvDanhMuc.DataSource = bus.LayDanhSach();
-            // Kiểm tra và đổi tên tiêu đề cột 
+
             if (dgvDanhMuc.Columns["MaDM"] != null)
                 dgvDanhMuc.Columns["MaDM"].HeaderText = "Mã danh mục";
             if (dgvDanhMuc.Columns["TenDM"] != null)
-                dgvDanhMuc.Columns["TenDM"].HeaderText = "Tên danh mục ";
+                dgvDanhMuc.Columns["TenDM"].HeaderText = "Tên danh mục";
             if (dgvDanhMuc.Columns["MoTa"] != null)
                 dgvDanhMuc.Columns["MoTa"].HeaderText = "Mô tả";
         }
 
-        
-        // Hàm xóa trắng các ô nhập 
         private void LamMoi()
         {
             txtMaDanhMuc.Clear();
@@ -41,10 +36,9 @@ namespace VinMart.GUI.DanhMuc
             txtTenDanhMuc.Focus();
         }
 
-        // Kiểm tra dữ liệu nhập bằng ErrorProvider
         private bool KiemTraNhap()
         {
-            epr.Clear(); // xóa epr cũ trước khi thực thi
+            epr.Clear();
             if (string.IsNullOrWhiteSpace(txtTenDanhMuc.Text))
             {
                 epr.SetError(txtTenDanhMuc, "Vui lòng nhập tên danh mục!");
@@ -59,27 +53,27 @@ namespace VinMart.GUI.DanhMuc
             LoadData();
         }
 
-        // DataGridView 
         private void dgvDanhMuc_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0) // Kiểm tra vị trí con trỏ đang bấm 
-            {
-                DataGridViewRow row = dgvDanhMuc.Rows[e.RowIndex]; // Hiển thị hàng 
-                txtMaDanhMuc.Text = row.Cells["MaDM"].Value?.ToString();
-                txtTenDanhMuc.Text = row.Cells["TenDM"].Value?.ToString(); // Ép kiểu để đẩy lên TextBox
-                txtMoTa.Text = row.Cells["MoTa"].Value?.ToString();
-                epr.Clear();
-            }
+            if (e.RowIndex < 0)
+                return;
+
+            DataGridViewRow row = dgvDanhMuc.Rows[e.RowIndex];
+            txtMaDanhMuc.Text = row.Cells["MaDM"].Value?.ToString();
+            txtTenDanhMuc.Text = row.Cells["TenDM"].Value?.ToString();
+            txtMoTa.Text = row.Cells["MoTa"].Value == DBNull.Value
+                ? string.Empty
+                : row.Cells["MoTa"].Value?.ToString();
+            epr.Clear();
         }
 
-        // Button Thêm, Sửa, Xóa, Làm mới
         private void btnThem_Click(object sender, EventArgs e)
         {
             if (!KiemTraNhap()) return;
 
             try
             {
-                Models.DanhMuc dm = new Models.DanhMuc  // Đóng gói và gửi 
+                var dm = new VinMart.Models.DanhMuc
                 {
                     TenDM = txtTenDanhMuc.Text.Trim(),
                     MoTa = txtMoTa.Text.Trim()
@@ -88,26 +82,23 @@ namespace VinMart.GUI.DanhMuc
                 if (bus.Them(dm))
                 {
                     MessageBox.Show("Thêm danh mục thành công!", "Thông báo");
-                    LoadData(); // Load lại bảng view và focus về tên danh mục 
-                    LamMoi();  
+                    LoadData();
+                    LamMoi();
                 }
-
             }
-            catch(SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
+            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
             {
                 epr.SetError(txtTenDanhMuc, "Tên danh mục này đã tồn tại!");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi"); 
-                // Hiển thị lỗi còn lại thay vì tắt đột ngột 
+                MessageBox.Show("Lỗi: " + ex.Message, "Lỗi");
             }
         }
 
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrWhiteSpace(txtMaDanhMuc.Text))
-            // Tránh người dùng sửa khi chưa có dữ liệu hiển thị
             {
                 MessageBox.Show("Vui lòng chọn danh mục cần sửa!", "Thông báo");
                 return;
@@ -116,11 +107,11 @@ namespace VinMart.GUI.DanhMuc
 
             try
             {
-                Models.DanhMuc dm = new Models.DanhMuc
+                var dm = new VinMart.Models.DanhMuc
                 {
-                    MaDM = int.Parse(txtMaDanhMuc.Text), //Ép sang kiểu số tránh Crash
+                    MaDM = int.Parse(txtMaDanhMuc.Text),
                     TenDM = txtTenDanhMuc.Text.Trim(),
-                    MoTa = txtMoTa.Text.Trim(),
+                    MoTa = txtMoTa.Text.Trim()
                 };
 
                 if (bus.Sua(dm))
@@ -134,12 +125,11 @@ namespace VinMart.GUI.DanhMuc
             {
                 epr.SetError(txtTenDanhMuc, "Tên danh mục đã tồn tại!");
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("Lỗi: " + ex.Message, "Lỗi");
             }
-        }        
-           
+        }
 
         private void btnXoa_Click(object sender, EventArgs e)
         {
@@ -150,13 +140,14 @@ namespace VinMart.GUI.DanhMuc
             }
 
             if (MessageBox.Show("Bạn có chắc muốn xóa danh mục này?", "Xác nhận",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
+
             try
             {
-                Models.DanhMuc dm = new Models.DanhMuc
+                var dm = new VinMart.Models.DanhMuc
                 {
-                    MaDM = int.Parse(txtMaDanhMuc.Text), 
+                    MaDM = int.Parse(txtMaDanhMuc.Text)
                 };
 
                 if (bus.Xoa(dm))
@@ -166,10 +157,10 @@ namespace VinMart.GUI.DanhMuc
                     LamMoi();
                 }
             }
-            catch(SqlException ex) when (ex.Number == 547)
+            catch (SqlException ex) when (ex.Number == 547)
             {
                 MessageBox.Show("Không thể xóa danh mục này vì đang có sản phẩm thuộc danh mục!",
-                 "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    "Cảnh báo", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             catch (Exception ex)
             {

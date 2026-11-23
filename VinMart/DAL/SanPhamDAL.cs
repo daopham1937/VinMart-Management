@@ -2,10 +2,6 @@
 using System.Data;
 using System.Data.SqlClient;
 using VinMart.Models;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace VinMart.DAL
 {
@@ -17,7 +13,7 @@ namespace VinMart.DAL
             DataTable dt = new DataTable();
             using (SqlConnection conn = DbConnection.GetConnection())
             {
-                string sql = @"Select sp.MaSP , sp.TenSP, sp.MaDM, dm.TenDM,
+                string sql = @"Select sp.MaSP, sp.TenSP, sp.MaDM, dm.TenDM,
                                       sp.DonGia, sp.SoLuongTon, sp.DonViTinh, sp.TrangThai
                                From SanPham sp
                                Inner join DanhMuc dm on sp.MaDM = dm.MaDM
@@ -92,7 +88,7 @@ namespace VinMart.DAL
             {
                 string sql = @"Select sp.MaSP, sp.TenSP, sp.MaDM, dm.TenDM, sp.DonGia,
                                       sp.SoLuongTon, sp.DonViTinh, sp.TrangThai from SanPham sp
-                               Inner Join DanhMuc dm On sp.MaDM = dm.MaDM
+                               Inner join DanhMuc dm On sp.MaDM = dm.MaDM
                                Where sp.TenSP Like @TuKhoa Or Cast(sp.MaSP as nvarchar) like @TuKhoa
                                Order by sp.MaSP ";
                 SqlCommand cmd = new SqlCommand(sql, conn);

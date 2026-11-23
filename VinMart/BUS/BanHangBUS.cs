@@ -1,7 +1,7 @@
 ﻿
 using System;
-using System.Data;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using VinMart.DAL;
 using VinMart.Models;
@@ -14,32 +14,31 @@ namespace VinMart.BUS
         private readonly HoaDonDAL hoaDonDAL = new HoaDonDAL();
 
         private readonly List<ChiTietHoaDon> gioHang =
-            new List<ChiTietHoaDon>();
+        new List<ChiTietHoaDon>();
 
         // 1. Chuyển dữ liệu từ DataTable sang List
         private List<SanPham> ChuyenDanhSachSanPham(DataTable dt)
         {
-            List<SanPham> danhSach = new List<SanPham>();
+        List<SanPham> danhSach = new List<SanPham>();
 
-            foreach (DataRow row in dt.Rows)
+        foreach (DataRow row in dt.Rows)
+        {
+            if (!Convert.ToBoolean(row["TrangThai"]))
+                continue;
+
+            danhSach.Add(new SanPham
             {
-                // Chỉ lấy sản phẩm đang hoạt động
-                if (!Convert.ToBoolean(row["TrangThai"]))
-                    continue;
+                MaSP = Convert.ToInt32(row["MaSP"]),
+                MaDM = Convert.ToInt32(row["MaDM"]),
+                TenSP = row["TenSP"].ToString(),
+                DonViTinh = row["DonViTinh"].ToString(),
+                DonGia = Convert.ToDecimal(row["DonGia"]),
+                SoLuongTon = Convert.ToInt32(row["SoLuongTon"]),
+                TrangThai = Convert.ToBoolean(row["TrangThai"])
+            });
+        }
 
-                danhSach.Add(new SanPham
-                {
-                    MaSP = Convert.ToInt32(row["MaSP"]),
-                    MaDM = Convert.ToInt32(row["MaDM"]),
-                    TenSP = row["TenSP"].ToString(),
-                    DonViTinh = row["DonViTinh"].ToString(),
-                    DonGia = Convert.ToDecimal(row["DonGia"]),
-                    SoLuongTon = Convert.ToInt32(row["SoLuongTon"]),
-                    TrangThai = Convert.ToBoolean(row["TrangThai"])
-                });
-            }
-
-            return danhSach;
+        return danhSach;
         }
 
         // 2. Lấy danh sách sản phẩm từ database
@@ -93,7 +92,7 @@ namespace VinMart.BUS
                 throw new Exception("Sản phẩm đã ngừng bán!");
 
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
-                x => x.MaSanPham == sanPham.MaSP);
+            x => x.MaSanPham == sanPham.MaSP);
 
             int soLuongDaThem =
                 chiTiet == null ? 0 : chiTiet.SoLuong;

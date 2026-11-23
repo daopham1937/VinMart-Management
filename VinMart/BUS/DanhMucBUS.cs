@@ -23,7 +23,7 @@ namespace VinMart.BUS
 
         public bool Them(DanhMuc dm)
         {
-            if (string.IsNullOrWhiteSpace(dm.TenDM)) 
+            if (string.IsNullOrWhiteSpace(dm.TenDM))
             {
                 return false;
             }
@@ -32,8 +32,7 @@ namespace VinMart.BUS
         }
 
         // 3. Sửa danh mục 
-
-        public bool  Sua(DanhMuc dm)
+        public bool Sua(DanhMuc dm)
         {
             if (dm.MaDM <= 0 || string.IsNullOrWhiteSpace(dm.TenDM))
             {
@@ -46,7 +45,7 @@ namespace VinMart.BUS
         // 4. Xóa danh mục 
         public bool Xoa(DanhMuc dm)
         {
-            if(dm.MaDM <= 0)
+            if (dm.MaDM <= 0)
             {
                 return false;
             }
