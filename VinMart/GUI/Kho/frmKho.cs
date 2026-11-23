@@ -41,5 +41,15 @@ namespace VinMart.GUI.Kho
         {
 
         }
+
+        private void frmKho_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTimKiem_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
