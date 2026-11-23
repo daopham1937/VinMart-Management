@@ -36,18 +36,14 @@ namespace VinMart.GUI.DanhMuc
         {
             txtMaDanhMuc.Clear();
             txtTenDanhMuc.Clear();
-            txtMoTa.Clear();
-            epr.Clear();
             txtTenDanhMuc.Focus();
         }
 
         // Kiểm tra dữ liệu nhập bằng ErrorProvider
         private bool KiemTraNhap()
         {
-            epr.Clear(); // xóa epr cũ trước khi thực thi
             if (string.IsNullOrWhiteSpace(txtTenDanhMuc.Text))
             {
-                epr.SetError(txtTenDanhMuc, "Vui lòng nhập tên danh mục!");
                 txtTenDanhMuc.Focus();
                 return false;
             }
@@ -67,8 +63,6 @@ namespace VinMart.GUI.DanhMuc
                 DataGridViewRow row = dgvDanhMuc.Rows[e.RowIndex]; // Hiển thị hàng 
                 txtMaDanhMuc.Text = row.Cells["MaDM"].Value?.ToString();
                 txtTenDanhMuc.Text = row.Cells["TenDM"].Value?.ToString(); // Ép kiểu để đẩy lên TextBox
-                txtMoTa.Text = row.Cells["MoTa"].Value?.ToString();
-                epr.Clear();
             }
         }
 
@@ -82,7 +76,6 @@ namespace VinMart.GUI.DanhMuc
                 Models.DanhMuc dm = new Models.DanhMuc  // Đóng gói và gửi 
                 {
                     TenDM = txtTenDanhMuc.Text.Trim(),
-                    MoTa = txtMoTa.Text.Trim()
                 };
 
                 if (bus.Them(dm))
@@ -92,10 +85,6 @@ namespace VinMart.GUI.DanhMuc
                     LamMoi();
                 }
 
-            }
-            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
-            {
-                epr.SetError(txtTenDanhMuc, "Tên danh mục này đã tồn tại!");
             }
             catch (Exception ex)
             {
@@ -120,7 +109,6 @@ namespace VinMart.GUI.DanhMuc
                 {
                     MaDM = int.Parse(txtMaDanhMuc.Text), //Ép sang kiểu số tránh Crash
                     TenDM = txtTenDanhMuc.Text.Trim(),
-                    MoTa = txtMoTa.Text.Trim(),
                 };
 
                 if (bus.Sua(dm))
@@ -129,10 +117,6 @@ namespace VinMart.GUI.DanhMuc
                     LoadData();
                     LamMoi();
                 }
-            }
-            catch (SqlException ex) when (ex.Number == 2627 || ex.Number == 2601)
-            {
-                epr.SetError(txtTenDanhMuc, "Tên danh mục đã tồn tại!");
             }
             catch (Exception ex)
             {

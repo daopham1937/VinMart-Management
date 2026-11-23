@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Windows.Forms;
 using VinMart.BUS;
 using VinMart.Models;
@@ -30,7 +31,7 @@ namespace VinMart.GUI.BanHang
 
             dgvSanPham.DataSource = null;
             dgvSanPham.DataSource =
-                banHangBUS.LaySanPhamMau();
+                banHangBUS.LayDanhSachSanPham();
 
             dgvSanPham.AutoSizeColumnsMode =
                 DataGridViewAutoSizeColumnsMode.Fill;
@@ -67,8 +68,22 @@ namespace VinMart.GUI.BanHang
                 return;
             }
 
-            SanPhamModel sanPham =
-                dgvSanPham.CurrentRow.DataBoundItem as SanPhamModel;
+            DataRowView row =
+                dgvSanPham.CurrentRow.DataBoundItem as DataRowView;
+
+            if (row == null)
+            {
+                MessageBox.Show("Không đọc được dữ liệu sản phẩm!");
+                return;
+            }
+
+            SanPhamModel sanPham = new SanPhamModel
+            {
+                MaSP = Convert.ToInt32(row["MaSP"]),
+                TenSP = row["TenSP"].ToString(),
+                DonGia = Convert.ToDecimal(row["DonGia"]),
+                SoLuongTon = Convert.ToInt32(row["SoLuongTon"])
+            };
 
             int soLuong = (int)nudSoLuong.Value;
 
@@ -78,8 +93,7 @@ namespace VinMart.GUI.BanHang
 
                 HienThiGioHang();
 
-                nudSoLuong.Value = 0;
-
+                nudSoLuong.Value = nudSoLuong.Minimum;
             }
             catch (Exception ex)
             {
@@ -143,7 +157,7 @@ namespace VinMart.GUI.BanHang
             dgvSanPham.ClearSelection();
             dgvSanPham.CurrentCell = null;
 
-            if (ketQua.Count == 0)
+            if (ketQua.Rows.Count == 0)
             {
                 MessageBox.Show(
                     "Không tìm thấy sản phẩm phù hợp!",

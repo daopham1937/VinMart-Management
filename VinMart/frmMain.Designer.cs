@@ -70,6 +70,7 @@
             this.btnTaiKhoan = new System.Windows.Forms.Button();
             this.btnNhanVien = new System.Windows.Forms.Button();
             this.btnTrangChu = new System.Windows.Forms.Button();
+            this.btnKho = new System.Windows.Forms.Button();
             this.pnlHeader.SuspendLayout();
             this.pnlStatus.SuspendLayout();
             this.pnlNoiDung.SuspendLayout();
@@ -409,6 +410,7 @@
             // pnlMenu
             // 
             this.pnlMenu.BackColor = System.Drawing.Color.White;
+            this.pnlMenu.Controls.Add(this.btnKho);
             this.pnlMenu.Controls.Add(this.btnDangXuat);
             this.pnlMenu.Controls.Add(this.btnThongKe);
             this.pnlMenu.Controls.Add(this.btnKhachHang);
@@ -433,7 +435,7 @@
             this.btnDangXuat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnDangXuat.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnDangXuat.ForeColor = System.Drawing.Color.DarkGreen;
-            this.btnDangXuat.Location = new System.Drawing.Point(3, 447);
+            this.btnDangXuat.Location = new System.Drawing.Point(4, 495);
             this.btnDangXuat.Name = "btnDangXuat";
             this.btnDangXuat.Size = new System.Drawing.Size(220, 42);
             this.btnDangXuat.TabIndex = 10;
@@ -510,6 +512,7 @@
             this.btnSanPham.TabIndex = 5;
             this.btnSanPham.Text = "Quản lý sản phẩm";
             this.btnSanPham.UseVisualStyleBackColor = true;
+            this.btnSanPham.Click += new System.EventHandler(this.btnSanPham_Click);
             // 
             // btnDanhMuc
             // 
@@ -524,6 +527,7 @@
             this.btnDanhMuc.TabIndex = 4;
             this.btnDanhMuc.Text = "Quản lý danh mục";
             this.btnDanhMuc.UseVisualStyleBackColor = true;
+            this.btnDanhMuc.Click += new System.EventHandler(this.btnDanhMuc_Click);
             // 
             // btnTaiKhoan
             // 
@@ -569,6 +573,18 @@
             this.btnTrangChu.Text = "Tổng quan";
             this.btnTrangChu.UseVisualStyleBackColor = false;
             this.btnTrangChu.Click += new System.EventHandler(this.btnTrangChu_Click);
+            // 
+            // btnKho
+            // 
+            this.btnKho.FlatAppearance.BorderSize = 0;
+            this.btnKho.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnKho.ForeColor = System.Drawing.Color.DarkGreen;
+            this.btnKho.Location = new System.Drawing.Point(4, 447);
+            this.btnKho.Name = "btnKho";
+            this.btnKho.Size = new System.Drawing.Size(220, 42);
+            this.btnKho.TabIndex = 11;
+            this.btnKho.Text = "Kho";
+            this.btnKho.UseVisualStyleBackColor = true;
             // 
             // frmMain
             // 
@@ -651,6 +667,7 @@
         private System.Windows.Forms.Label lblTrangThai;
         private System.Windows.Forms.GroupBox grpHuongDan;
         private System.Windows.Forms.Label lblHuongDan;
+        private System.Windows.Forms.Button btnKho;
     }
 }
 

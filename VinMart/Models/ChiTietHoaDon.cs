@@ -8,7 +8,7 @@ namespace VinMart.Models
 {
     internal class ChiTietHoaDon
     {
-        public string MaSanPham { get; set; }
+        public int MaSanPham { get; set; }
 
         public string TenSanPham { get; set; }
 

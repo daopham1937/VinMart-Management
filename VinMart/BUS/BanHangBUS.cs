@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,35 +10,11 @@ namespace VinMart.BUS
 {
     internal class BanHangBUS
     {
-        public List<SanPham> LaySanPhamMau()
+        private SanPhamBUS sanPhamBUS = new SanPhamBUS();
+
+        public DataTable LayDanhSachSanPham()
         {
-            List<SanPham> danhSach = new List<SanPham>();
-
-            danhSach.Add(new SanPham
-            {
-                MaSanPham = "SP01",
-                TenSanPham = "Sữa Vinamilk",
-                DonGia = 12000,
-                SoLuongTon = 50
-            });
-
-            danhSach.Add(new SanPham
-            {
-                MaSanPham = "SP02",
-                TenSanPham = "Mì Hảo Hảo",
-                DonGia = 4000,
-                SoLuongTon = 100
-            });
-
-            danhSach.Add(new SanPham
-            {
-                MaSanPham = "SP03",
-                TenSanPham = "Coca Cola",
-                DonGia = 10000,
-                SoLuongTon = 30
-            });
-
-            return danhSach;
+            return sanPhamBUS.LayDanhSach();
         }
         // 2. Danh sách sản phẩm trong hóa đơn đang lập
         private List<ChiTietHoaDon> gioHang =
@@ -63,7 +40,7 @@ namespace VinMart.BUS
             }
 
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
-                x => x.MaSanPham == sanPham.MaSanPham
+                x => x.MaSanPham == sanPham.MaSP
             );
 
             int soLuongDaThem =
@@ -84,8 +61,8 @@ namespace VinMart.BUS
             {
                 gioHang.Add(new ChiTietHoaDon
                 {
-                    MaSanPham = sanPham.MaSanPham,
-                    TenSanPham = sanPham.TenSanPham,
+                    MaSanPham = sanPham.MaSP,
+                    TenSanPham = sanPham.TenSP,
                     DonGia = sanPham.DonGia,
                     SoLuong = soLuong
                 });
@@ -97,7 +74,7 @@ namespace VinMart.BUS
         {
             return gioHang.Sum(x => x.ThanhTien);
         }
-        public void XoaKhoiGio(string maSanPham)
+        public void XoaKhoiGio(int maSanPham)
         {
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
                 x => x.MaSanPham == maSanPham
@@ -110,26 +87,24 @@ namespace VinMart.BUS
 
             gioHang.Remove(chiTiet);
         }
-        public List<SanPham> TimKiemSanPham(string tuKhoa)
+        public DataTable TimKiemSanPham(string tuKhoa)
         {
-            List<SanPham> danhSach = LaySanPhamMau();
+            DataTable dt = LayDanhSachSanPham();
 
             if (string.IsNullOrWhiteSpace(tuKhoa))
-            {
-                return danhSach;
-            }
+                return dt;
 
-            tuKhoa = tuKhoa.Trim();
+            string timKiem = tuKhoa.Trim()
+                .Replace("'", "''")
+                .Replace("[", "[[]")
+                .Replace("%", "[%]")
+                .Replace("*", "[*]");
 
-            return danhSach.Where(sp =>
-                sp.MaSanPham.IndexOf(
-                    tuKhoa,
-                    StringComparison.OrdinalIgnoreCase) >= 0
-                ||
-                sp.TenSanPham.IndexOf(
-                    tuKhoa,
-                    StringComparison.OrdinalIgnoreCase) >= 0
-            ).ToList();
+            DataView dv = dt.DefaultView;
+
+            dv.RowFilter = "TenSP LIKE '%" + timKiem + "%'";
+
+            return dv.ToTable();
         }
 
     }

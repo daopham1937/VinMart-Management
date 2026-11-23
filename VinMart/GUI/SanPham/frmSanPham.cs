@@ -64,43 +64,9 @@ namespace VinMart.GUI.SanPham
             txtDonViTinh.Clear();
             txtTimKiem.Clear();
             if (cboDanhMuc.Items.Count > 0) cboDanhMuc.SelectedIndex = 0;
-            epr.Clear();
             txtTenSanPham.Focus();
         }
-
-        // 4. Kiểm tra dữ liệu nhập bẳng ErrorProvider 
-        private bool KiemTraNhap()
-        {
-            epr.Clear();
-            bool hopLe = true; // Vì có 5 test lên phải tạo biến kiểm tra từng lần 
-
-            if (string.IsNullOrWhiteSpace(txtTenSanPham.Text))
-            {
-                epr.SetError(txtTenSanPham, "Vui lòng nhập tên sản phẩm!");
-                hopLe = false;
-            }
-            if (cboDanhMuc.SelectedValue == null)
-            {
-                epr.SetError(cboDanhMuc, "Vui lòng chọn danh mục!");
-                hopLe = false;
-            }
-            if (!decimal.TryParse(txtDonGia.Text, out decimal gia) || gia < 0)
-            {
-                epr.SetError(txtDonGia, "Vui lòng nhập đơn giá >= 0!");
-                hopLe = false;
-            }
-            if (!int.TryParse(txtSoLuongTon.Text, out int ton) || ton < 0)
-            {
-                epr.SetError(txtSoLuongTon, "Vui lòng nhập số lượng tồn >= 0!");
-                hopLe = false;
-            }
-            if (string.IsNullOrWhiteSpace(txtDonViTinh.Text))
-            {
-                epr.SetError(txtDonViTinh, "Vui lòng nhập đơn vị tính!");
-                hopLe = false;
-            }
-            return hopLe;
-        }
+        
 
         // Load 
         private void frmSanPham_Load(object sender, EventArgs e)
@@ -124,7 +90,6 @@ namespace VinMart.GUI.SanPham
                 txtDonGia.Text = row.Cells["DonGia"].Value?.ToString();
                 txtSoLuongTon.Text = row.Cells["SoLuongTon"].Value?.ToString();
                 txtDonViTinh.Text = row.Cells["DonViTinh"].Value?.ToString();
-                epr.Clear();
             }
         }
 
@@ -133,13 +98,6 @@ namespace VinMart.GUI.SanPham
 
         private void btnThem_Click(object sender, EventArgs e)
         {
-
-            if (!KiemTraNhap()) return;
-            if (spBus.KiemTraTrungTen(txtTenSanPham.Text))
-            {
-                epr.SetError(txtTenSanPham, "Tên sản phẩm này đã tồn tại!");
-                return;
-            }
 
             try
             {
@@ -173,13 +131,6 @@ namespace VinMart.GUI.SanPham
                 MessageBox.Show("Vui lòng chọn sản phẩm cần sửa!", "Thông báo");
                 return;
             }
-            if (spBus.KiemTraTrungTen(txtTenSanPham.Text, int.Parse(txtMaSanPham.Text)))
-            {
-                epr.SetError(txtTenSanPham, "Tên sản phẩm này đã tồn tại!");
-                return;
-            }
-            if (!KiemTraNhap()) return;
-
             try
             {
                 Models.SanPham sp = new Models.SanPham

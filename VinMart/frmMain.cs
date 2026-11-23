@@ -10,16 +10,23 @@ using System.Windows.Forms;
 using VinMart.GUI.NhanVien;
 using VinMart.GUI.TaiKhoan;
 using VinMart.Helpers;
+using VinMart.GUI.DanhMuc;
+using VinMart.GUI.SanPham;
 
 namespace VinMart
 {
     public partial class frmMain : Form
     {
         private Form formDangMo = null;
+        private readonly List<Control> controlsTrangChu = new List<Control>();
 
         public frmMain()
         {
             InitializeComponent();
+            foreach (Control control in pnlTrangChu.Controls)
+            {
+                controlsTrangChu.Add(control);
+            }
 
         }
 
@@ -135,6 +142,15 @@ namespace VinMart
             {
                 control.Visible = true;
             }
+        }
+        private void btnDanhMuc_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new frmDanhMuc());
+        }
+
+        private void btnSanPham_Click(object sender, EventArgs e)
+        {
+            MoFormTrongPanel(new frmSanPham());
         }
 
     }

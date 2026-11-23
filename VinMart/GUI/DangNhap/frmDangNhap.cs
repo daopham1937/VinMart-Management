@@ -65,9 +65,6 @@ namespace VinMart.GUI.DangNhap
                 // Lưu phiên đăng nhập
                 Session.DangNhap(taiKhoan);
 
-
-                Session.DangNhap(taiKhoan);
-
                 MessageBox.Show(
                     "Đăng nhập thành công!",
                     "Thông báo",

@@ -29,61 +29,48 @@
         private void InitializeComponent()
         {
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.label1 = new System.Windows.Forms.Label();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.grbThongTinDanhMuc = new System.Windows.Forms.GroupBox();
             this.txtTenDanhMuc = new System.Windows.Forms.TextBox();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
+            this.lblTenDM = new System.Windows.Forms.Label();
             this.btnSua = new System.Windows.Forms.Button();
             this.txtMaDanhMuc = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lblMaDM = new System.Windows.Forms.Label();
             this.btnThem = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.groupBox1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.groupBox2.SuspendLayout();
+            this.dgvDanhMuc = new System.Windows.Forms.DataGridView();
+            this.grbBangDanhMuc = new System.Windows.Forms.GroupBox();
+            this.lblTieuDe = new System.Windows.Forms.Label();
+            this.grbThongTinDanhMuc.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDanhMuc)).BeginInit();
+            this.grbBangDanhMuc.SuspendLayout();
             this.SuspendLayout();
             // 
-            // label1
+            // grbThongTinDanhMuc
             // 
-            this.label1.BackColor = System.Drawing.Color.ForestGreen;
-            this.label1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(0, 0);
-            this.label1.Name = "label1";
-            this.label1.Padding = new System.Windows.Forms.Padding(15, 5, 15, 5);
-            this.label1.Size = new System.Drawing.Size(801, 91);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "VINMART\r\n\r\nHệ thống quản lý danh mục sản phẩm\r\n";
-            // 
-            // groupBox1
-            // 
-            this.groupBox1.BackColor = System.Drawing.Color.White;
-            this.groupBox1.Controls.Add(this.txtTenDanhMuc);
-            this.groupBox1.Controls.Add(this.btnLamMoi);
-            this.groupBox1.Controls.Add(this.btnXoa);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.btnSua);
-            this.groupBox1.Controls.Add(this.txtMaDanhMuc);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.btnThem);
-            this.groupBox1.Font = new System.Drawing.Font("Segoe UI", 15F);
-            this.groupBox1.ForeColor = System.Drawing.Color.ForestGreen;
-            this.groupBox1.Location = new System.Drawing.Point(30, 148);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(725, 250);
-            this.groupBox1.TabIndex = 1;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Thông tin danh mục ";
+            this.grbThongTinDanhMuc.BackColor = System.Drawing.Color.White;
+            this.grbThongTinDanhMuc.Controls.Add(this.txtTenDanhMuc);
+            this.grbThongTinDanhMuc.Controls.Add(this.btnLamMoi);
+            this.grbThongTinDanhMuc.Controls.Add(this.btnXoa);
+            this.grbThongTinDanhMuc.Controls.Add(this.lblTenDM);
+            this.grbThongTinDanhMuc.Controls.Add(this.btnSua);
+            this.grbThongTinDanhMuc.Controls.Add(this.txtMaDanhMuc);
+            this.grbThongTinDanhMuc.Controls.Add(this.lblMaDM);
+            this.grbThongTinDanhMuc.Controls.Add(this.btnThem);
+            this.grbThongTinDanhMuc.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grbThongTinDanhMuc.ForeColor = System.Drawing.Color.ForestGreen;
+            this.grbThongTinDanhMuc.Location = new System.Drawing.Point(30, 89);
+            this.grbThongTinDanhMuc.Name = "grbThongTinDanhMuc";
+            this.grbThongTinDanhMuc.Size = new System.Drawing.Size(725, 250);
+            this.grbThongTinDanhMuc.TabIndex = 1;
+            this.grbThongTinDanhMuc.TabStop = false;
+            this.grbThongTinDanhMuc.Text = "Thông tin danh mục ";
             // 
             // txtTenDanhMuc
             // 
             this.txtTenDanhMuc.Location = new System.Drawing.Point(228, 103);
             this.txtTenDanhMuc.Name = "txtTenDanhMuc";
-            this.txtTenDanhMuc.Size = new System.Drawing.Size(379, 41);
+            this.txtTenDanhMuc.Size = new System.Drawing.Size(379, 38);
             this.txtTenDanhMuc.TabIndex = 3;
             // 
             // btnLamMoi
@@ -112,16 +99,16 @@
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = false;
             // 
-            // label3
+            // lblTenDM
             // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.label3.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label3.Location = new System.Drawing.Point(55, 114);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(134, 25);
-            this.label3.TabIndex = 2;
-            this.label3.Text = "Tên danh mục:";
+            this.lblTenDM.AutoSize = true;
+            this.lblTenDM.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lblTenDM.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblTenDM.Location = new System.Drawing.Point(55, 114);
+            this.lblTenDM.Name = "lblTenDM";
+            this.lblTenDM.Size = new System.Drawing.Size(134, 25);
+            this.lblTenDM.TabIndex = 2;
+            this.lblTenDM.Text = "Tên danh mục:";
             // 
             // btnSua
             // 
@@ -140,19 +127,20 @@
             // 
             this.txtMaDanhMuc.Location = new System.Drawing.Point(228, 40);
             this.txtMaDanhMuc.Name = "txtMaDanhMuc";
-            this.txtMaDanhMuc.Size = new System.Drawing.Size(379, 41);
+            this.txtMaDanhMuc.ReadOnly = true;
+            this.txtMaDanhMuc.Size = new System.Drawing.Size(379, 38);
             this.txtMaDanhMuc.TabIndex = 1;
             // 
-            // label2
+            // lblMaDM
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Segoe UI", 11F);
-            this.label2.ForeColor = System.Drawing.SystemColors.ControlText;
-            this.label2.Location = new System.Drawing.Point(55, 49);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(132, 25);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "Mã danh mục:";
+            this.lblMaDM.AutoSize = true;
+            this.lblMaDM.Font = new System.Drawing.Font("Segoe UI", 11F);
+            this.lblMaDM.ForeColor = System.Drawing.SystemColors.ControlText;
+            this.lblMaDM.Location = new System.Drawing.Point(55, 49);
+            this.lblMaDM.Name = "lblMaDM";
+            this.lblMaDM.Size = new System.Drawing.Size(132, 25);
+            this.lblMaDM.TabIndex = 0;
+            this.lblMaDM.Text = "Mã danh mục:";
             // 
             // btnThem
             // 
@@ -167,70 +155,82 @@
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
             // 
-            // dataGridView1
+            // dgvDanhMuc
             // 
-            this.dataGridView1.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataGridView1.BackgroundColor = System.Drawing.Color.White;
+            this.dgvDanhMuc.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvDanhMuc.BackgroundColor = System.Drawing.Color.White;
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 15F);
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dataGridView1.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(32, 45);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(673, 150);
-            this.dataGridView1.TabIndex = 6;
+            this.dgvDanhMuc.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvDanhMuc.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvDanhMuc.Location = new System.Drawing.Point(21, 45);
+            this.dgvDanhMuc.Name = "dgvDanhMuc";
+            this.dgvDanhMuc.RowHeadersWidth = 51;
+            this.dgvDanhMuc.RowTemplate.Height = 24;
+            this.dgvDanhMuc.Size = new System.Drawing.Size(684, 212);
+            this.dgvDanhMuc.TabIndex = 6;
             // 
-            // groupBox2
+            // grbBangDanhMuc
             // 
-            this.groupBox2.Controls.Add(this.dataGridView1);
-            this.groupBox2.Font = new System.Drawing.Font("Segoe UI", 15F);
-            this.groupBox2.ForeColor = System.Drawing.Color.ForestGreen;
-            this.groupBox2.Location = new System.Drawing.Point(30, 433);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(725, 225);
-            this.groupBox2.TabIndex = 7;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Bảng danh mục ";
+            this.grbBangDanhMuc.Controls.Add(this.dgvDanhMuc);
+            this.grbBangDanhMuc.Font = new System.Drawing.Font("Segoe UI", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grbBangDanhMuc.ForeColor = System.Drawing.Color.ForestGreen;
+            this.grbBangDanhMuc.Location = new System.Drawing.Point(30, 345);
+            this.grbBangDanhMuc.Name = "grbBangDanhMuc";
+            this.grbBangDanhMuc.Size = new System.Drawing.Size(725, 274);
+            this.grbBangDanhMuc.TabIndex = 7;
+            this.grbBangDanhMuc.TabStop = false;
+            this.grbBangDanhMuc.Text = "Bảng danh mục ";
+            // 
+            // lblTieuDe
+            // 
+            this.lblTieuDe.AutoSize = true;
+            this.lblTieuDe.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDe.ForeColor = System.Drawing.Color.DarkGreen;
+            this.lblTieuDe.Location = new System.Drawing.Point(30, 25);
+            this.lblTieuDe.Name = "lblTieuDe";
+            this.lblTieuDe.Size = new System.Drawing.Size(551, 41);
+            this.lblTieuDe.TabIndex = 8;
+            this.lblTieuDe.Text = "Hệ thống quản lý danh mục sản phẩm";
             // 
             // frmDanhMuc
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(801, 702);
-            this.Controls.Add(this.groupBox2);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.label1);
+            this.ClientSize = new System.Drawing.Size(793, 643);
+            this.Controls.Add(this.lblTieuDe);
+            this.Controls.Add(this.grbBangDanhMuc);
+            this.Controls.Add(this.grbThongTinDanhMuc);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "frmDanhMuc";
             this.Text = "frmDanhMuc";
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.groupBox2.ResumeLayout(false);
+            this.grbThongTinDanhMuc.ResumeLayout(false);
+            this.grbThongTinDanhMuc.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvDanhMuc)).EndInit();
+            this.grbBangDanhMuc.ResumeLayout(false);
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox grbThongTinDanhMuc;
         private System.Windows.Forms.TextBox txtMaDanhMuc;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label lblMaDM;
+        private System.Windows.Forms.Label lblTenDM;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.Button btnLamMoi;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnXoa;
-        private System.Windows.Forms.DataGridView dataGridView1;
+        private System.Windows.Forms.DataGridView dgvDanhMuc;
         private System.Windows.Forms.TextBox txtTenDanhMuc;
-        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.GroupBox grbBangDanhMuc;
+        private System.Windows.Forms.Label lblTieuDe;
     }
 }
