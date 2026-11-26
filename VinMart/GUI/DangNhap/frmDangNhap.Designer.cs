@@ -76,9 +76,9 @@
             this.txtMatKhau.Location = new System.Drawing.Point(77, 336);
             this.txtMatKhau.MaxLength = 100;
             this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(304, 30);
             this.txtMatKhau.TabIndex = 5;
+            this.txtMatKhau.UseSystemPasswordChar = true;
             // 
             // txtTenDangNhap
             // 
@@ -113,7 +113,8 @@
             this.chkHienMatKhau.Size = new System.Drawing.Size(170, 27);
             this.chkHienMatKhau.TabIndex = 6;
             this.chkHienMatKhau.Text = "HIển thị mật khẩu";
-            this.chkHienMatKhau.UseVisualStyleBackColor = true;
+            this.chkHienMatKhau.UseVisualStyleBackColor = false;
+            this.chkHienMatKhau.Click += new System.EventHandler(this.chkHienMatKhau_CheckedChanged);
             // 
             // btnDangNhap
             // 

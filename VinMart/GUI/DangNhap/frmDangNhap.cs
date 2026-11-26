@@ -103,6 +103,11 @@ namespace VinMart.GUI.DangNhap
                     MessageBoxIcon.Error);
             }
         }
+        private void chkHienMatKhau_CheckedChanged(object sender, EventArgs e)
+        {
+            txtMatKhau.PasswordChar = '\0';
+            txtMatKhau.UseSystemPasswordChar = !chkHienMatKhau.Checked;
+        }
 
         private void btnThoat_Click(object sender, EventArgs e)
         {

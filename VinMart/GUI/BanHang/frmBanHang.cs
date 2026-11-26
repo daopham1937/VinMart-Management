@@ -150,7 +150,7 @@ namespace VinMart.GUI.BanHang
                     .DefaultCellStyle.Format = "N0";
             }
 
-            label3.Text = "Tổng tiền: " +
+            lblTongTien.Text = "Tổng tiền: " +
                 banHangBUS.TinhTongTien().ToString("N0") + " đ";
 
             dgvGioHang.ClearSelection();

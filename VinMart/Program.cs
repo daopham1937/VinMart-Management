@@ -19,11 +19,6 @@ namespace VinMart
 
             sw.Stop();
 
-            MessageBox.Show(
-                "Thời gian kết nối SQL: " +
-                sw.ElapsedMilliseconds + " ms"
-            );
-
             if (ketNoi)
             {
                 MessageBox.Show("Kết nối SQL Server thành công!");
