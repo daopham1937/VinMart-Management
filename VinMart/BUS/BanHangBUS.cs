@@ -1,7 +1,6 @@
-﻿
-using System;
-using System.Data;
+﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using VinMart.DAL;
 using VinMart.Models;
@@ -23,7 +22,6 @@ namespace VinMart.BUS
 
             foreach (DataRow row in dt.Rows)
             {
-                // Chỉ lấy sản phẩm đang hoạt động
                 if (!Convert.ToBoolean(row["TrangThai"]))
                     continue;
 

@@ -2,7 +2,6 @@
 using System;
 using System.Windows.Forms;
 using VinMart.GUI.DangNhap;
-using VinMart.GUI.BanHang;
 
 namespace VinMart
 {
@@ -14,8 +13,13 @@ namespace VinMart
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            // Giữ nguyên kiểm tra kết nối SQL Server
-            if (VinMart.DAL.DbConnection.TestConnection())
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+
+            bool ketNoi = VinMart.DAL.DbConnection.TestConnection();
+
+            sw.Stop();
+
+            if (ketNoi)
             {
                 MessageBox.Show("Kết nối SQL Server thành công!");
             }

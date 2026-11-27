@@ -106,6 +106,7 @@
             this.btnLamMoi.TabIndex = 16;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // btnDatLaiMatKhau
             // 
@@ -120,6 +121,7 @@
             this.btnDatLaiMatKhau.TabIndex = 15;
             this.btnDatLaiMatKhau.Text = "Đặt lại mật khẩu";
             this.btnDatLaiMatKhau.UseVisualStyleBackColor = false;
+            this.btnDatLaiMatKhau.Click += new System.EventHandler(this.btnDatLaiMatKhau_Click);
             // 
             // btnKhoa
             // 
@@ -134,6 +136,7 @@
             this.btnKhoa.TabIndex = 14;
             this.btnKhoa.Text = "Khóa";
             this.btnKhoa.UseVisualStyleBackColor = false;
+            this.btnKhoa.Click += new System.EventHandler(this.btnKhoa_Click);
             // 
             // btnSua
             // 
@@ -148,6 +151,7 @@
             this.btnSua.TabIndex = 13;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
             // btnThem
             // 
@@ -162,6 +166,7 @@
             this.btnThem.TabIndex = 12;
             this.btnThem.Text = "Thêm";
             this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
             // chkTrangThai
             // 
@@ -181,6 +186,9 @@
             this.cboVaiTro.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cboVaiTro.Font = new System.Drawing.Font("Segoe UI Semibold", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cboVaiTro.FormattingEnabled = true;
+            this.cboVaiTro.Items.AddRange(new object[] {
+            "Admin",
+            "Nhân Viên"});
             this.cboVaiTro.Location = new System.Drawing.Point(176, 159);
             this.cboVaiTro.Name = "cboVaiTro";
             this.cboVaiTro.Size = new System.Drawing.Size(190, 31);
@@ -209,10 +217,11 @@
             // txtMatKhau
             // 
             this.txtMatKhau.Location = new System.Drawing.Point(506, 104);
+            this.txtMatKhau.MaxLength = 100;
             this.txtMatKhau.Name = "txtMatKhau";
-            this.txtMatKhau.PasswordChar = '*';
             this.txtMatKhau.Size = new System.Drawing.Size(210, 30);
             this.txtMatKhau.TabIndex = 7;
+            this.txtMatKhau.UseSystemPasswordChar = true;
             // 
             // txtTenDangNhap
             // 
@@ -283,6 +292,8 @@
             // grpDanhSach
             // 
             this.grpDanhSach.Controls.Add(this.dgvTaiKhoan);
+            this.grpDanhSach.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpDanhSach.ForeColor = System.Drawing.Color.DarkGreen;
             this.grpDanhSach.Location = new System.Drawing.Point(25, 381);
             this.grpDanhSach.Name = "grpDanhSach";
             this.grpDanhSach.Size = new System.Drawing.Size(835, 249);
@@ -308,6 +319,7 @@
             this.dgvTaiKhoan.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTaiKhoan.Size = new System.Drawing.Size(829, 220);
             this.dgvTaiKhoan.TabIndex = 0;
+            this.dgvTaiKhoan.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvTaiKhoan_CellClick);
             // 
             // frmTaiKhoan
             // 
@@ -323,6 +335,7 @@
             this.Name = "frmTaiKhoan";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý tài khoản";
+            this.Load += new System.EventHandler(this.frmTaiKhoan_Load);
             this.grpThongTin.ResumeLayout(false);
             this.grpThongTin.PerformLayout();
             this.grpDanhSach.ResumeLayout(false);
