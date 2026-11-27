@@ -296,7 +296,7 @@
             this.lblMoTaDoanhThuBinhQuan.TabIndex = 3;
             this.lblMoTaDoanhThuBinhQuan.Text = "Doanh thu / hóa đơn";
             // 
-            // lblDoanhThuBinhQuan
+            // lblSanPhamDaBan
             // 
             this.lblDoanhThuBinhQuan.AutoSize = true;
             this.lblDoanhThuBinhQuan.BackColor = System.Drawing.Color.Transparent;
@@ -321,6 +321,30 @@
             this.lblGiaTriDoanhThuBinhQuan.TabIndex = 1;
             this.lblGiaTriDoanhThuBinhQuan.Text = "0 đ";
             this.lblGiaTriDoanhThuBinhQuan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblGiaTriDoanhThuBinhQuan.Click += new System.EventHandler(this.label7_Click);
+            // 
+            // lblDoanhThuBinhQuan
+            // 
+            this.lblDoanhThuBinhQuan.AutoSize = true;
+            this.lblDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(57)))), ((int)(((byte)(36)))), ((int)(((byte)(95)))));
+            this.lblDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 12);
+            this.lblDoanhThuBinhQuan.Name = "lblDoanhThuBinhQuan";
+            this.lblDoanhThuBinhQuan.Size = new System.Drawing.Size(216, 23);
+            this.lblDoanhThuBinhQuan.TabIndex = 2;
+            this.lblDoanhThuBinhQuan.Text = "DOANH THU BÌNH QUÂN";
+            // 
+            // lblGiaTriDoanhThuBinhQuan
+            // 
+            this.lblGiaTriDoanhThuBinhQuan.AutoSize = true;
+            this.lblGiaTriDoanhThuBinhQuan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(234)))), ((int)(((byte)(254)))));
+            this.lblGiaTriDoanhThuBinhQuan.Font = new System.Drawing.Font("Segoe UI", 22.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblGiaTriDoanhThuBinhQuan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(48)))), ((int)(((byte)(57)))));
+            this.lblGiaTriDoanhThuBinhQuan.Location = new System.Drawing.Point(15, 42);
+            this.lblGiaTriDoanhThuBinhQuan.Name = "lblGiaTriDoanhThuBinhQuan";
+            this.lblGiaTriDoanhThuBinhQuan.Size = new System.Drawing.Size(74, 50);
+            this.lblGiaTriDoanhThuBinhQuan.TabIndex = 1;
+            this.lblGiaTriDoanhThuBinhQuan.Text = "--đ";
             this.lblGiaTriDoanhThuBinhQuan.Click += new System.EventHandler(this.label7_Click);
             // 
             // pnlBieuDoDoanhThu
@@ -423,6 +447,28 @@
             this.pnlBieuDoSanPham.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlBieuDoSanPham.Name = "pnlBieuDoSanPham";
             this.pnlBieuDoSanPham.Size = new System.Drawing.Size(485, 402);
+            this.pnlBieuDoSanPham.TabIndex = 7;
+            // 
+            // lblTieuDeBieuDoDoanhThu
+            // 
+            this.lblTieuDeBieuDoDoanhThu.AutoSize = true;
+            this.lblTieuDeBieuDoDoanhThu.BackColor = System.Drawing.Color.Transparent;
+            this.lblTieuDeBieuDoDoanhThu.Font = new System.Drawing.Font("Segoe UI", 10.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTieuDeBieuDoDoanhThu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(120)))), ((int)(((byte)(55)))));
+            this.lblTieuDeBieuDoDoanhThu.Location = new System.Drawing.Point(15, 15);
+            this.lblTieuDeBieuDoDoanhThu.Name = "lblTieuDeBieuDoDoanhThu";
+            this.lblTieuDeBieuDoDoanhThu.Size = new System.Drawing.Size(278, 25);
+            this.lblTieuDeBieuDoDoanhThu.TabIndex = 0;
+            this.lblTieuDeBieuDoDoanhThu.Text = "DOANH THU THEO THỜI GIAN";
+            // 
+            // pnlBieuDoSanPham
+            // 
+            this.pnlBieuDoSanPham.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.pnlBieuDoSanPham.Controls.Add(this.chartSanPham);
+            this.pnlBieuDoSanPham.Controls.Add(this.lblTieuDeBieuDoSanPham);
+            this.pnlBieuDoSanPham.Location = new System.Drawing.Point(610, 280);
+            this.pnlBieuDoSanPham.Name = "pnlBieuDoSanPham";
+            this.pnlBieuDoSanPham.Size = new System.Drawing.Size(560, 300);
             this.pnlBieuDoSanPham.TabIndex = 7;
             // 
             // chartSanPham
