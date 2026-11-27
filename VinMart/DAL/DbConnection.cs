@@ -25,8 +25,15 @@ namespace VinMart.DAL
                     return true;
                 }
             }
-            catch (Exception)
+            catch (Exception ex)
             {
+                System.Windows.Forms.MessageBox.Show(
+                    "Lỗi kết nối SQL Server:\n" + ex.Message,
+                    "Thông báo lỗi",
+                    System.Windows.Forms.MessageBoxButtons.OK,
+                    System.Windows.Forms.MessageBoxIcon.Error
+                );
+
                 return false;
             }
         }
