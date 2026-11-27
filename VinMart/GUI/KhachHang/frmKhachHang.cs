@@ -61,5 +61,10 @@ namespace VinMart.GUI.KhachHang
         {
 
         }
+
+        private void lblMaKH_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

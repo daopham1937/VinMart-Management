@@ -466,6 +466,7 @@
             this.Name = "frmThongKe";
             this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Thống Kê Bán Hàng";
+            this.Load += new System.EventHandler(this.frmThongKe_Load);
             this.pnlDoanhThu.ResumeLayout(false);
             this.pnlDoanhThu.PerformLayout();
             this.pnlHoaDon.ResumeLayout(false);

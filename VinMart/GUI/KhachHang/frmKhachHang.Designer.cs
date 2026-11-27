@@ -54,7 +54,7 @@
             this.btnTimKiem = new System.Windows.Forms.Button();
             this.dgvKhachHang = new System.Windows.Forms.DataGridView();
             this.colMaKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colTenKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colHoTen = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDiaChi = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.txtTimKiem = new System.Windows.Forms.TextBox();
@@ -269,6 +269,7 @@
             this.lblMaKH.Size = new System.Drawing.Size(141, 23);
             this.lblMaKH.TabIndex = 0;
             this.lblMaKH.Text = "Mã Khách Hàng:";
+            this.lblMaKH.Click += new System.EventHandler(this.lblMaKH_Click);
             // 
             // grbDanhSachKhachHang
             // 
@@ -325,7 +326,7 @@
             this.dgvKhachHang.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvKhachHang.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colMaKH,
-            this.colTenKH,
+            this.colHoTen,
             this.colSDT,
             this.colDiaChi});
             dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
@@ -371,18 +372,18 @@
             this.colMaKH.Name = "colMaKH";
             this.colMaKH.ReadOnly = true;
             // 
-            // colTenKH
+            // colHoTen
             // 
-            this.colTenKH.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.colHoTen.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(255)))), ((int)(((byte)(192)))));
             dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
-            this.colTenKH.DefaultCellStyle = dataGridViewCellStyle4;
-            this.colTenKH.HeaderText = "Tên Khách Hàng";
-            this.colTenKH.MinimumWidth = 6;
-            this.colTenKH.Name = "colTenKH";
-            this.colTenKH.ReadOnly = true;
+            this.colHoTen.DefaultCellStyle = dataGridViewCellStyle4;
+            this.colHoTen.HeaderText = "Họ và Tên";
+            this.colHoTen.MinimumWidth = 6;
+            this.colHoTen.Name = "colHoTen";
+            this.colHoTen.ReadOnly = true;
             // 
             // colSDT
             // 
@@ -496,7 +497,7 @@
         private System.Windows.Forms.Button btnTimKiem;
         private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
         private System.Windows.Forms.DataGridViewTextBoxColumn colMaKH;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colTenKH;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colHoTen;
         private System.Windows.Forms.DataGridViewTextBoxColumn colSDT;
         private System.Windows.Forms.DataGridViewTextBoxColumn colDiaChi;
     }

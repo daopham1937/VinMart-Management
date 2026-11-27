@@ -78,5 +78,10 @@ namespace VinMart.GUI.ThongKe
         {
 
         }
+
+        private void frmThongKe_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }
