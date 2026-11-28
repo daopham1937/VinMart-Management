@@ -21,7 +21,6 @@ namespace VinMart.GUI.KhachHang
         {
             InitializeComponent();
 
-            // Gắn sự kiện cho các nút
             btnThem.Click -= btnThem_Click;
             btnThem.Click += btnThem_Click;
 
@@ -37,28 +36,23 @@ namespace VinMart.GUI.KhachHang
             btnTimKiem.Click -= button1_Click;
             btnTimKiem.Click += button1_Click;
 
-            // Gắn sự kiện tìm kiếm khi nhập từ khóa
             txtTimKiem.TextChanged -= txtTimKiem_TextChanged;
             txtTimKiem.TextChanged += txtTimKiem_TextChanged;
 
-            // Gắn sự kiện chọn dòng
             dgvKhachHang.CellContentClick -= dgvKhachHang_CellContentClick;
             dgvKhachHang.CellClick -= dgvKhachHang_CellClick;
             dgvKhachHang.CellClick += dgvKhachHang_CellClick;
 
-            // Gắn sự kiện khi mở Form
             this.Load -= frmKhachHang_Load;
             this.Load += frmKhachHang_Load;
         }
-
-        // 1. THIẾT LẬP DATAGRIDVIEW
 
         private void CauHinhDataGridView()
         {
             dgvKhachHang.AutoGenerateColumns = false;
 
             dgvKhachHang.Columns["colMaKH"].DataPropertyName = "MaKH";
-            dgvKhachHang.Columns["colTenKH"].DataPropertyName = "HoTen";
+            dgvKhachHang.Columns["colHoTen"].DataPropertyName = "HoTen";
             dgvKhachHang.Columns["colSDT"].DataPropertyName = "SoDienThoai";
             dgvKhachHang.Columns["colDiaChi"].DataPropertyName = "DiaChi";
 
@@ -69,15 +63,11 @@ namespace VinMart.GUI.KhachHang
             dgvKhachHang.MultiSelect = false;
         }
 
-        // 2. TẢI DANH SÁCH KHÁCH HÀNG
-
         private void LoadDanhSachKhachHang()
         {
             dgvKhachHang.DataSource = bus.GetAll();
             dgvKhachHang.ClearSelection();
         }
-
-        // 3. XÓA THÔNG TIN NHẬP LIỆU
 
         private void ClearInputs()
         {
@@ -87,33 +77,24 @@ namespace VinMart.GUI.KhachHang
             txtDiaChi.Clear();
 
             dgvKhachHang.ClearSelection();
-
             txtTenKH.Focus();
         }
-
-        // 4. HIỂN THỊ THÔNG TIN KHÁCH HÀNG
 
         private void HienThiThongTin(int rowIndex)
         {
             if (rowIndex < 0 || rowIndex >= dgvKhachHang.Rows.Count)
-            {
                 return;
-            }
 
             DataGridViewRow row = dgvKhachHang.Rows[rowIndex];
 
             if (row.IsNewRow)
-            {
                 return;
-            }
 
             txtMaKH.Text = Convert.ToString(row.Cells["colMaKH"].Value);
-            txtTenKH.Text = Convert.ToString(row.Cells["colTenKH"].Value);
+            txtTenKH.Text = Convert.ToString(row.Cells["colHoTen"].Value);
             txtSDT.Text = Convert.ToString(row.Cells["colSDT"].Value);
             txtDiaChi.Text = Convert.ToString(row.Cells["colDiaChi"].Value);
         }
-
-        // 5. KIỂM TRA MÃ KHÁCH HÀNG
 
         private bool KiemTraMaKH(out int maKH)
         {
@@ -134,7 +115,6 @@ namespace VinMart.GUI.KhachHang
             return true;
         }
 
-        // 6. XỬ LÝ LỖI CƠ SỞ DỮ LIỆU
 
         private void HienThiLoi(Exception ex, string thaoTac)
         {
@@ -144,7 +124,8 @@ namespace VinMart.GUI.KhachHang
 
             if (sqlEx != null)
             {
-                if (sqlEx.Number == 2601)
+                if ((sqlEx.Number == 2601 || sqlEx.Number == 2627)
+                    && sqlEx.Message.Contains("UX_KH_SDT"))
                 {
                     thongBao = "Số điện thoại này đã tồn tại.";
                 }
@@ -170,8 +151,6 @@ namespace VinMart.GUI.KhachHang
             );
         }
 
-        // 7. FORM LOAD
-
         private void frmKhachHang_Load(object sender, EventArgs e)
         {
             try
@@ -187,8 +166,6 @@ namespace VinMart.GUI.KhachHang
                 HienThiLoi(ex, "Tải danh sách khách hàng");
             }
         }
-
-        // 8. THÊM KHÁCH HÀNG
 
         private void btnThem_Click(object sender, EventArgs e)
         {
@@ -214,7 +191,7 @@ namespace VinMart.GUI.KhachHang
                 }
                 else
                 {
-                    MessageBox.Show("Không thể thêm khách hàng.");
+                    MessageBox.Show("Thêm khách hàng thất bại.");
                 }
             }
             catch (Exception ex)
@@ -223,14 +200,10 @@ namespace VinMart.GUI.KhachHang
             }
         }
 
-        // 9. SỬA KHÁCH HÀNG
-
         private void btnSua_Click(object sender, EventArgs e)
         {
             if (!KiemTraMaKH(out int maKH))
-            {
                 return;
-            }
 
             try
             {
@@ -264,14 +237,10 @@ namespace VinMart.GUI.KhachHang
             }
         }
 
-        // 10. XÓA KHÁCH HÀNG
-
         private void btnXoa_Click(object sender, EventArgs e)
         {
             if (!KiemTraMaKH(out int maKH))
-            {
                 return;
-            }
 
             DialogResult xacNhan = MessageBox.Show(
                 "Bạn có chắc chắn muốn xóa khách hàng này không?",
@@ -281,9 +250,7 @@ namespace VinMart.GUI.KhachHang
             );
 
             if (xacNhan != DialogResult.Yes)
-            {
                 return;
-            }
 
             try
             {
@@ -312,21 +279,13 @@ namespace VinMart.GUI.KhachHang
             }
         }
 
-        // 11. LÀM MỚI
-
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
             try
             {
-                if (!string.IsNullOrEmpty(txtTimKiem.Text))
-                {
-                    txtTimKiem.Clear();
-                }
-                else
-                {
-                    LoadDanhSachKhachHang();
-                }
+                txtTimKiem.Clear();
 
+                LoadDanhSachKhachHang();
                 ClearInputs();
             }
             catch (Exception ex)
@@ -334,8 +293,6 @@ namespace VinMart.GUI.KhachHang
                 HienThiLoi(ex, "Làm mới danh sách");
             }
         }
-
-        // 12. TÌM KIẾM KHÁCH HÀNG
 
         private void TimKiemKhachHang()
         {
@@ -360,32 +317,23 @@ namespace VinMart.GUI.KhachHang
             txtDiaChi.Clear();
         }
 
-        // 13. NÚT TÌM KIẾM
-
         private void button1_Click(object sender, EventArgs e)
         {
             TimKiemKhachHang();
         }
-
-        // 14. TÌM KIẾM KHI NHẬP TỪ KHÓA
 
         private void txtTimKiem_TextChanged(object sender, EventArgs e)
         {
             TimKiemKhachHang();
         }
 
-        // 15. CHỌN DÒNG TRONG DATAGRIDVIEW
-
         private void dgvKhachHang_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             HienThiThongTin(e.RowIndex);
         }
 
-        // 16. GIỮ LẠI CÁC SỰ KIỆN CŨ
-
         private void dgvKhachHang_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            // Sự kiện cũ, không sử dụng nữa.
         }
 
         private void lblTieuDe_Click(object sender, EventArgs e)
@@ -405,10 +353,6 @@ namespace VinMart.GUI.KhachHang
         }
 
         private void lblMaKH_Click(object sender, EventArgs e)
-        {
-        }
-
-        private void btnThem_Click_1(object sender, EventArgs e)
         {
         }
     }
