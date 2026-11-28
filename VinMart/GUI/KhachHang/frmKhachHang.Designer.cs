@@ -60,9 +60,6 @@
             this.colTenKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colSDT = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colDiaChi = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.txtTimKiem = new System.Windows.Forms.TextBox();
-            this.lblTimKiem = new System.Windows.Forms.Label();
-            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
             this.grbThongTinKhachHang.SuspendLayout();
             this.grbDanhSachKhachHang.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvKhachHang)).BeginInit();
@@ -497,15 +494,6 @@
             this.lblTimKiem.TabIndex = 12;
             this.lblTimKiem.Text = "Tìm Kiếm: ";
             this.lblTimKiem.Click += new System.EventHandler(this.lblTimKiem_Click);
-            // 
-            // flowLayoutPanel1
-            // 
-            this.flowLayoutPanel1.BackColor = System.Drawing.Color.Green;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(12, 57);
-            this.flowLayoutPanel1.Margin = new System.Windows.Forms.Padding(4);
-            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(970, 5);
-            this.flowLayoutPanel1.TabIndex = 3;
             // 
             // frmKhachHang
             // 
