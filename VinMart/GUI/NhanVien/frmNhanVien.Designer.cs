@@ -30,30 +30,30 @@
         {
             this.lblTieuDe = new System.Windows.Forms.Label();
             this.grpThongTin = new System.Windows.Forms.GroupBox();
-            this.grpDanhSach = new System.Windows.Forms.GroupBox();
-            this.lblMaNV = new System.Windows.Forms.Label();
-            this.lblHoTen = new System.Windows.Forms.Label();
-            this.lblSDT = new System.Windows.Forms.Label();
-            this.lblChucVu = new System.Windows.Forms.Label();
-            this.lblGioiTinh = new System.Windows.Forms.Label();
-            this.lblNgaySinh = new System.Windows.Forms.Label();
-            this.lblDiaChi = new System.Windows.Forms.Label();
-            this.lblTrangThaiNV = new System.Windows.Forms.Label();
-            this.txtMaNV = new System.Windows.Forms.TextBox();
-            this.txtDiaChi = new System.Windows.Forms.TextBox();
-            this.txtHoTen = new System.Windows.Forms.TextBox();
-            this.txtSDT = new System.Windows.Forms.TextBox();
-            this.cboGioiTinh = new System.Windows.Forms.ComboBox();
-            this.cboChucVu = new System.Windows.Forms.ComboBox();
-            this.dtpNgaySinh = new System.Windows.Forms.DateTimePicker();
-            this.chkTrangThai = new System.Windows.Forms.CheckBox();
-            this.btnThem = new System.Windows.Forms.Button();
-            this.btnSua = new System.Windows.Forms.Button();
-            this.btnXoa = new System.Windows.Forms.Button();
             this.btnLamMoi = new System.Windows.Forms.Button();
-            this.btnTimKiem = new System.Windows.Forms.Button();
-            this.txtTimKiem = new System.Windows.Forms.TextBox();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.btnSua = new System.Windows.Forms.Button();
+            this.btnThem = new System.Windows.Forms.Button();
+            this.chkTrangThai = new System.Windows.Forms.CheckBox();
+            this.dtpNgaySinh = new System.Windows.Forms.DateTimePicker();
+            this.cboChucVu = new System.Windows.Forms.ComboBox();
+            this.cboGioiTinh = new System.Windows.Forms.ComboBox();
+            this.txtSDT = new System.Windows.Forms.TextBox();
+            this.txtHoTen = new System.Windows.Forms.TextBox();
+            this.txtDiaChi = new System.Windows.Forms.TextBox();
+            this.txtMaNV = new System.Windows.Forms.TextBox();
+            this.lblTrangThaiNV = new System.Windows.Forms.Label();
+            this.lblDiaChi = new System.Windows.Forms.Label();
+            this.lblNgaySinh = new System.Windows.Forms.Label();
+            this.lblGioiTinh = new System.Windows.Forms.Label();
+            this.lblChucVu = new System.Windows.Forms.Label();
+            this.lblSDT = new System.Windows.Forms.Label();
+            this.lblHoTen = new System.Windows.Forms.Label();
+            this.lblMaNV = new System.Windows.Forms.Label();
+            this.grpDanhSach = new System.Windows.Forms.GroupBox();
             this.dgvNhanVien = new System.Windows.Forms.DataGridView();
+            this.txtTimKiem = new System.Windows.Forms.TextBox();
+            this.btnTimKiem = new System.Windows.Forms.Button();
             this.grpThongTin.SuspendLayout();
             this.grpDanhSach.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvNhanVien)).BeginInit();
@@ -104,150 +104,100 @@
             this.grpThongTin.TabStop = false;
             this.grpThongTin.Text = "Thông tin nhân viên";
             // 
-            // grpDanhSach
+            // btnLamMoi
             // 
-            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpDanhSach.Controls.Add(this.dgvNhanVien);
-            this.grpDanhSach.Controls.Add(this.txtTimKiem);
-            this.grpDanhSach.Controls.Add(this.btnTimKiem);
-            this.grpDanhSach.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grpDanhSach.ForeColor = System.Drawing.Color.DarkGreen;
-            this.grpDanhSach.Location = new System.Drawing.Point(25, 530);
-            this.grpDanhSach.Name = "grpDanhSach";
-            this.grpDanhSach.Size = new System.Drawing.Size(820, 205);
-            this.grpDanhSach.TabIndex = 2;
-            this.grpDanhSach.TabStop = false;
-            this.grpDanhSach.Text = "Danh sách nhân viên";
+            this.btnLamMoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
+            this.btnLamMoi.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLamMoi.FlatAppearance.BorderSize = 0;
+            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLamMoi.ForeColor = System.Drawing.Color.White;
+            this.btnLamMoi.Location = new System.Drawing.Point(535, 365);
+            this.btnLamMoi.Name = "btnLamMoi";
+            this.btnLamMoi.Size = new System.Drawing.Size(150, 40);
+            this.btnLamMoi.TabIndex = 20;
+            this.btnLamMoi.Text = "Làm mới";
+            this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
-            // lblMaNV
+            // btnXoa
             // 
-            this.lblMaNV.AutoSize = true;
-            this.lblMaNV.BackColor = System.Drawing.Color.Transparent;
-            this.lblMaNV.Location = new System.Drawing.Point(25, 35);
-            this.lblMaNV.Name = "lblMaNV";
-            this.lblMaNV.Size = new System.Drawing.Size(117, 23);
-            this.lblMaNV.TabIndex = 0;
-            this.lblMaNV.Text = "Mã nhân viên";
-            this.lblMaNV.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnXoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.btnXoa.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnXoa.FlatAppearance.BorderSize = 0;
+            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXoa.ForeColor = System.Drawing.Color.White;
+            this.btnXoa.Location = new System.Drawing.Point(365, 365);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(150, 40);
+            this.btnXoa.TabIndex = 19;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
             // 
-            // lblHoTen
+            // btnSua
             // 
-            this.lblHoTen.AutoSize = true;
-            this.lblHoTen.BackColor = System.Drawing.Color.Transparent;
-            this.lblHoTen.Location = new System.Drawing.Point(425, 35);
-            this.lblHoTen.Name = "lblHoTen";
-            this.lblHoTen.Size = new System.Drawing.Size(87, 23);
-            this.lblHoTen.TabIndex = 1;
-            this.lblHoTen.Text = "Họ và tên";
-            this.lblHoTen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnSua.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
+            this.btnSua.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnSua.FlatAppearance.BorderSize = 0;
+            this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnSua.ForeColor = System.Drawing.Color.White;
+            this.btnSua.Location = new System.Drawing.Point(195, 365);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(150, 40);
+            this.btnSua.TabIndex = 18;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = false;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
-            // lblSDT
+            // btnThem
             // 
-            this.lblSDT.AutoSize = true;
-            this.lblSDT.BackColor = System.Drawing.Color.Transparent;
-            this.lblSDT.Location = new System.Drawing.Point(25, 195);
-            this.lblSDT.Name = "lblSDT";
-            this.lblSDT.Size = new System.Drawing.Size(116, 23);
-            this.lblSDT.TabIndex = 2;
-            this.lblSDT.Text = "Số điện thoại";
-            this.lblSDT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnThem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
+            this.btnThem.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnThem.FlatAppearance.BorderSize = 0;
+            this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnThem.ForeColor = System.Drawing.Color.White;
+            this.btnThem.Location = new System.Drawing.Point(25, 365);
+            this.btnThem.Name = "btnThem";
+            this.btnThem.Size = new System.Drawing.Size(150, 40);
+            this.btnThem.TabIndex = 17;
+            this.btnThem.Text = "Thêm";
+            this.btnThem.UseVisualStyleBackColor = false;
+            this.btnThem.Click += new System.EventHandler(this.btnThem_Click);
             // 
-            // lblChucVu
+            // chkTrangThai
             // 
-            this.lblChucVu.AutoSize = true;
-            this.lblChucVu.BackColor = System.Drawing.Color.Transparent;
-            this.lblChucVu.Location = new System.Drawing.Point(25, 275);
-            this.lblChucVu.Name = "lblChucVu";
-            this.lblChucVu.Size = new System.Drawing.Size(74, 23);
-            this.lblChucVu.TabIndex = 3;
-            this.lblChucVu.Text = "Chức vụ";
-            this.lblChucVu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.chkTrangThai.AutoSize = true;
+            this.chkTrangThai.Checked = true;
+            this.chkTrangThai.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkTrangThai.Location = new System.Drawing.Point(425, 305);
+            this.chkTrangThai.Name = "chkTrangThai";
+            this.chkTrangThai.Size = new System.Drawing.Size(146, 27);
+            this.chkTrangThai.TabIndex = 15;
+            this.chkTrangThai.Text = "Đang làm việc";
+            this.chkTrangThai.UseVisualStyleBackColor = true;
             // 
-            // lblGioiTinh
+            // dtpNgaySinh
             // 
-            this.lblGioiTinh.AutoSize = true;
-            this.lblGioiTinh.BackColor = System.Drawing.Color.Transparent;
-            this.lblGioiTinh.Location = new System.Drawing.Point(25, 115);
-            this.lblGioiTinh.Name = "lblGioiTinh";
-            this.lblGioiTinh.Size = new System.Drawing.Size(80, 23);
-            this.lblGioiTinh.TabIndex = 4;
-            this.lblGioiTinh.Text = "Giới tính";
-            this.lblGioiTinh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.dtpNgaySinh.CalendarForeColor = System.Drawing.Color.Black;
+            this.dtpNgaySinh.CalendarTitleBackColor = System.Drawing.Color.White;
+            this.dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
+            this.dtpNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpNgaySinh.Location = new System.Drawing.Point(425, 140);
+            this.dtpNgaySinh.Name = "dtpNgaySinh";
+            this.dtpNgaySinh.ShowCheckBox = true;
+            this.dtpNgaySinh.Size = new System.Drawing.Size(340, 30);
+            this.dtpNgaySinh.TabIndex = 14;
             // 
-            // lblNgaySinh
+            // cboChucVu
             // 
-            this.lblNgaySinh.AutoSize = true;
-            this.lblNgaySinh.BackColor = System.Drawing.Color.Transparent;
-            this.lblNgaySinh.Location = new System.Drawing.Point(425, 115);
-            this.lblNgaySinh.Name = "lblNgaySinh";
-            this.lblNgaySinh.Size = new System.Drawing.Size(89, 23);
-            this.lblNgaySinh.TabIndex = 5;
-            this.lblNgaySinh.Text = "Ngày sinh";
-            this.lblNgaySinh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblDiaChi
-            // 
-            this.lblDiaChi.AutoSize = true;
-            this.lblDiaChi.BackColor = System.Drawing.Color.Transparent;
-            this.lblDiaChi.Location = new System.Drawing.Point(425, 195);
-            this.lblDiaChi.Name = "lblDiaChi";
-            this.lblDiaChi.Size = new System.Drawing.Size(65, 23);
-            this.lblDiaChi.TabIndex = 6;
-            this.lblDiaChi.Text = "Địa chỉ";
-            this.lblDiaChi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // lblTrangThaiNV
-            // 
-            this.lblTrangThaiNV.AutoSize = true;
-            this.lblTrangThaiNV.BackColor = System.Drawing.Color.Transparent;
-            this.lblTrangThaiNV.Location = new System.Drawing.Point(425, 275);
-            this.lblTrangThaiNV.Name = "lblTrangThaiNV";
-            this.lblTrangThaiNV.Size = new System.Drawing.Size(92, 23);
-            this.lblTrangThaiNV.TabIndex = 7;
-            this.lblTrangThaiNV.Text = "Trạng thái";
-            this.lblTrangThaiNV.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
-            // txtMaNV
-            // 
-            this.txtMaNV.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtMaNV.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.txtMaNV.Location = new System.Drawing.Point(25, 60);
-            this.txtMaNV.MaxLength = 100;
-            this.txtMaNV.Name = "txtMaNV";
-            this.txtMaNV.ReadOnly = true;
-            this.txtMaNV.Size = new System.Drawing.Size(340, 30);
-            this.txtMaNV.TabIndex = 8;
-            // 
-            // txtDiaChi
-            // 
-            this.txtDiaChi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtDiaChi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.txtDiaChi.Location = new System.Drawing.Point(425, 220);
-            this.txtDiaChi.MaxLength = 100;
-            this.txtDiaChi.Name = "txtDiaChi";
-            this.txtDiaChi.Size = new System.Drawing.Size(340, 30);
-            this.txtDiaChi.TabIndex = 9;
-            // 
-            // txtHoTen
-            // 
-            this.txtHoTen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtHoTen.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.txtHoTen.Location = new System.Drawing.Point(425, 60);
-            this.txtHoTen.MaxLength = 100;
-            this.txtHoTen.Name = "txtHoTen";
-            this.txtHoTen.Size = new System.Drawing.Size(340, 30);
-            this.txtHoTen.TabIndex = 10;
-            // 
-            // txtSDT
-            // 
-            this.txtSDT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtSDT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.txtSDT.Location = new System.Drawing.Point(25, 220);
-            this.txtSDT.MaxLength = 10;
-            this.txtSDT.Name = "txtSDT";
-            this.txtSDT.Size = new System.Drawing.Size(340, 30);
-            this.txtSDT.TabIndex = 11;
+            this.cboChucVu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboChucVu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cboChucVu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.cboChucVu.FormattingEnabled = true;
+            this.cboChucVu.Location = new System.Drawing.Point(25, 300);
+            this.cboChucVu.Name = "cboChucVu";
+            this.cboChucVu.Size = new System.Drawing.Size(340, 31);
+            this.cboChucVu.TabIndex = 13;
             // 
             // cboGioiTinh
             // 
@@ -264,117 +214,150 @@
             this.cboGioiTinh.Size = new System.Drawing.Size(340, 31);
             this.cboGioiTinh.TabIndex = 12;
             // 
-            // cboChucVu
+            // txtSDT
             // 
-            this.cboChucVu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboChucVu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cboChucVu.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
-            this.cboChucVu.FormattingEnabled = true;
-            this.cboChucVu.Location = new System.Drawing.Point(25, 300);
-            this.cboChucVu.Name = "cboChucVu";
-            this.cboChucVu.Size = new System.Drawing.Size(340, 31);
-            this.cboChucVu.TabIndex = 13;
+            this.txtSDT.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtSDT.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.txtSDT.Location = new System.Drawing.Point(25, 220);
+            this.txtSDT.MaxLength = 10;
+            this.txtSDT.Name = "txtSDT";
+            this.txtSDT.Size = new System.Drawing.Size(340, 30);
+            this.txtSDT.TabIndex = 11;
             // 
-            // dtpNgaySinh
+            // txtHoTen
             // 
-            this.dtpNgaySinh.CalendarForeColor = System.Drawing.Color.Black;
-            this.dtpNgaySinh.CalendarTitleBackColor = System.Drawing.Color.White;
-            this.dtpNgaySinh.CustomFormat = "dd/MM/yyyy";
-            this.dtpNgaySinh.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpNgaySinh.Location = new System.Drawing.Point(425, 140);
-            this.dtpNgaySinh.Name = "dtpNgaySinh";
-            this.dtpNgaySinh.Size = new System.Drawing.Size(340, 30);
-            this.dtpNgaySinh.TabIndex = 14;
+            this.txtHoTen.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtHoTen.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.txtHoTen.Location = new System.Drawing.Point(425, 60);
+            this.txtHoTen.MaxLength = 100;
+            this.txtHoTen.Name = "txtHoTen";
+            this.txtHoTen.Size = new System.Drawing.Size(340, 30);
+            this.txtHoTen.TabIndex = 10;
             // 
-            // chkTrangThai
+            // txtDiaChi
             // 
-            this.chkTrangThai.AutoSize = true;
-            this.chkTrangThai.Checked = true;
-            this.chkTrangThai.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkTrangThai.Location = new System.Drawing.Point(425, 305);
-            this.chkTrangThai.Name = "chkTrangThai";
-            this.chkTrangThai.Size = new System.Drawing.Size(146, 27);
-            this.chkTrangThai.TabIndex = 15;
-            this.chkTrangThai.Text = "Đang làm việc";
-            this.chkTrangThai.UseVisualStyleBackColor = true;
+            this.txtDiaChi.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtDiaChi.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.txtDiaChi.Location = new System.Drawing.Point(425, 220);
+            this.txtDiaChi.MaxLength = 100;
+            this.txtDiaChi.Name = "txtDiaChi";
+            this.txtDiaChi.Size = new System.Drawing.Size(340, 30);
+            this.txtDiaChi.TabIndex = 9;
             // 
-            // btnThem
+            // txtMaNV
             // 
-            this.btnThem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
-            this.btnThem.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnThem.FlatAppearance.BorderSize = 0;
-            this.btnThem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnThem.ForeColor = System.Drawing.Color.White;
-            this.btnThem.Location = new System.Drawing.Point(25, 365);
-            this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(150, 40);
-            this.btnThem.TabIndex = 17;
-            this.btnThem.Text = "Thêm";
-            this.btnThem.UseVisualStyleBackColor = false;
+            this.txtMaNV.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtMaNV.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(65)))), ((int)(((byte)(85)))));
+            this.txtMaNV.Location = new System.Drawing.Point(25, 60);
+            this.txtMaNV.MaxLength = 100;
+            this.txtMaNV.Name = "txtMaNV";
+            this.txtMaNV.ReadOnly = true;
+            this.txtMaNV.Size = new System.Drawing.Size(340, 30);
+            this.txtMaNV.TabIndex = 8;
             // 
-            // btnSua
+            // lblTrangThaiNV
             // 
-            this.btnSua.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.btnSua.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSua.FlatAppearance.BorderSize = 0;
-            this.btnSua.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSua.ForeColor = System.Drawing.Color.White;
-            this.btnSua.Location = new System.Drawing.Point(195, 365);
-            this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(150, 40);
-            this.btnSua.TabIndex = 18;
-            this.btnSua.Text = "Sửa";
-            this.btnSua.UseVisualStyleBackColor = false;
+            this.lblTrangThaiNV.AutoSize = true;
+            this.lblTrangThaiNV.BackColor = System.Drawing.Color.Transparent;
+            this.lblTrangThaiNV.Location = new System.Drawing.Point(425, 275);
+            this.lblTrangThaiNV.Name = "lblTrangThaiNV";
+            this.lblTrangThaiNV.Size = new System.Drawing.Size(92, 23);
+            this.lblTrangThaiNV.TabIndex = 7;
+            this.lblTrangThaiNV.Text = "Trạng thái";
+            this.lblTrangThaiNV.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // btnXoa
+            // lblDiaChi
             // 
-            this.btnXoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.btnXoa.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnXoa.FlatAppearance.BorderSize = 0;
-            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnXoa.ForeColor = System.Drawing.Color.White;
-            this.btnXoa.Location = new System.Drawing.Point(365, 365);
-            this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(150, 40);
-            this.btnXoa.TabIndex = 19;
-            this.btnXoa.Text = "Xóa";
-            this.btnXoa.UseVisualStyleBackColor = false;
+            this.lblDiaChi.AutoSize = true;
+            this.lblDiaChi.BackColor = System.Drawing.Color.Transparent;
+            this.lblDiaChi.Location = new System.Drawing.Point(425, 195);
+            this.lblDiaChi.Name = "lblDiaChi";
+            this.lblDiaChi.Size = new System.Drawing.Size(65, 23);
+            this.lblDiaChi.TabIndex = 6;
+            this.lblDiaChi.Text = "Địa chỉ";
+            this.lblDiaChi.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // btnLamMoi
+            // lblNgaySinh
             // 
-            this.btnLamMoi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(100)))), ((int)(((byte)(116)))), ((int)(((byte)(139)))));
-            this.btnLamMoi.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLamMoi.FlatAppearance.BorderSize = 0;
-            this.btnLamMoi.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLamMoi.ForeColor = System.Drawing.Color.White;
-            this.btnLamMoi.Location = new System.Drawing.Point(535, 365);
-            this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(150, 40);
-            this.btnLamMoi.TabIndex = 20;
-            this.btnLamMoi.Text = "Làm mới";
-            this.btnLamMoi.UseVisualStyleBackColor = false;
+            this.lblNgaySinh.AutoSize = true;
+            this.lblNgaySinh.BackColor = System.Drawing.Color.Transparent;
+            this.lblNgaySinh.Location = new System.Drawing.Point(425, 115);
+            this.lblNgaySinh.Name = "lblNgaySinh";
+            this.lblNgaySinh.Size = new System.Drawing.Size(89, 23);
+            this.lblNgaySinh.TabIndex = 5;
+            this.lblNgaySinh.Text = "Ngày sinh";
+            this.lblNgaySinh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // btnTimKiem
+            // lblGioiTinh
             // 
-            this.btnTimKiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
-            this.btnTimKiem.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnTimKiem.FlatAppearance.BorderSize = 0;
-            this.btnTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnTimKiem.ForeColor = System.Drawing.Color.White;
-            this.btnTimKiem.Location = new System.Drawing.Point(630, 28);
-            this.btnTimKiem.Name = "btnTimKiem";
-            this.btnTimKiem.Size = new System.Drawing.Size(150, 35);
-            this.btnTimKiem.TabIndex = 0;
-            this.btnTimKiem.Text = "Tìm kiếm";
-            this.btnTimKiem.UseVisualStyleBackColor = false;
+            this.lblGioiTinh.AutoSize = true;
+            this.lblGioiTinh.BackColor = System.Drawing.Color.Transparent;
+            this.lblGioiTinh.Location = new System.Drawing.Point(25, 115);
+            this.lblGioiTinh.Name = "lblGioiTinh";
+            this.lblGioiTinh.Size = new System.Drawing.Size(80, 23);
+            this.lblGioiTinh.TabIndex = 4;
+            this.lblGioiTinh.Text = "Giới tính";
+            this.lblGioiTinh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // txtTimKiem
+            // lblChucVu
             // 
-            this.txtTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.txtTimKiem.Location = new System.Drawing.Point(20, 30);
-            this.txtTimKiem.Name = "txtTimKiem";
-            this.txtTimKiem.Size = new System.Drawing.Size(590, 30);
-            this.txtTimKiem.TabIndex = 1;
+            this.lblChucVu.AutoSize = true;
+            this.lblChucVu.BackColor = System.Drawing.Color.Transparent;
+            this.lblChucVu.Location = new System.Drawing.Point(25, 275);
+            this.lblChucVu.Name = "lblChucVu";
+            this.lblChucVu.Size = new System.Drawing.Size(74, 23);
+            this.lblChucVu.TabIndex = 3;
+            this.lblChucVu.Text = "Chức vụ";
+            this.lblChucVu.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblSDT
+            // 
+            this.lblSDT.AutoSize = true;
+            this.lblSDT.BackColor = System.Drawing.Color.Transparent;
+            this.lblSDT.Location = new System.Drawing.Point(25, 195);
+            this.lblSDT.Name = "lblSDT";
+            this.lblSDT.Size = new System.Drawing.Size(116, 23);
+            this.lblSDT.TabIndex = 2;
+            this.lblSDT.Text = "Số điện thoại";
+            this.lblSDT.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblHoTen
+            // 
+            this.lblHoTen.AutoSize = true;
+            this.lblHoTen.BackColor = System.Drawing.Color.Transparent;
+            this.lblHoTen.Location = new System.Drawing.Point(425, 35);
+            this.lblHoTen.Name = "lblHoTen";
+            this.lblHoTen.Size = new System.Drawing.Size(87, 23);
+            this.lblHoTen.TabIndex = 1;
+            this.lblHoTen.Text = "Họ và tên";
+            this.lblHoTen.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblMaNV
+            // 
+            this.lblMaNV.AutoSize = true;
+            this.lblMaNV.BackColor = System.Drawing.Color.Transparent;
+            this.lblMaNV.Location = new System.Drawing.Point(25, 35);
+            this.lblMaNV.Name = "lblMaNV";
+            this.lblMaNV.Size = new System.Drawing.Size(117, 23);
+            this.lblMaNV.TabIndex = 0;
+            this.lblMaNV.Text = "Mã nhân viên";
+            this.lblMaNV.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // grpDanhSach
+            // 
+            this.grpDanhSach.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpDanhSach.Controls.Add(this.dgvNhanVien);
+            this.grpDanhSach.Controls.Add(this.txtTimKiem);
+            this.grpDanhSach.Controls.Add(this.btnTimKiem);
+            this.grpDanhSach.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.grpDanhSach.ForeColor = System.Drawing.Color.DarkGreen;
+            this.grpDanhSach.Location = new System.Drawing.Point(25, 530);
+            this.grpDanhSach.Name = "grpDanhSach";
+            this.grpDanhSach.Size = new System.Drawing.Size(820, 261);
+            this.grpDanhSach.TabIndex = 2;
+            this.grpDanhSach.TabStop = false;
+            this.grpDanhSach.Text = "Danh sách nhân viên";
             // 
             // dgvNhanVien
             // 
@@ -392,8 +375,32 @@
             this.dgvNhanVien.RowHeadersWidth = 51;
             this.dgvNhanVien.RowTemplate.Height = 24;
             this.dgvNhanVien.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvNhanVien.Size = new System.Drawing.Size(780, 124);
+            this.dgvNhanVien.Size = new System.Drawing.Size(780, 180);
             this.dgvNhanVien.TabIndex = 2;
+            this.dgvNhanVien.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvNhanVien_CellClick);
+            // 
+            // txtTimKiem
+            // 
+            this.txtTimKiem.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.txtTimKiem.Location = new System.Drawing.Point(20, 30);
+            this.txtTimKiem.Name = "txtTimKiem";
+            this.txtTimKiem.Size = new System.Drawing.Size(590, 30);
+            this.txtTimKiem.TabIndex = 1;
+            // 
+            // btnTimKiem
+            // 
+            this.btnTimKiem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(21)))), ((int)(((byte)(128)))), ((int)(((byte)(61)))));
+            this.btnTimKiem.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTimKiem.FlatAppearance.BorderSize = 0;
+            this.btnTimKiem.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnTimKiem.ForeColor = System.Drawing.Color.White;
+            this.btnTimKiem.Location = new System.Drawing.Point(630, 28);
+            this.btnTimKiem.Name = "btnTimKiem";
+            this.btnTimKiem.Size = new System.Drawing.Size(150, 35);
+            this.btnTimKiem.TabIndex = 0;
+            this.btnTimKiem.Text = "Tìm kiếm";
+            this.btnTimKiem.UseVisualStyleBackColor = false;
+            this.btnTimKiem.Click += new System.EventHandler(this.btnTimKiem_Click);
             // 
             // frmNhanVien
             // 
@@ -401,7 +408,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoScroll = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(241)))), ((int)(((byte)(245)))), ((int)(((byte)(249)))));
-            this.ClientSize = new System.Drawing.Size(882, 760);
+            this.ClientSize = new System.Drawing.Size(882, 803);
             this.Controls.Add(this.grpDanhSach);
             this.Controls.Add(this.grpThongTin);
             this.Controls.Add(this.lblTieuDe);
@@ -412,6 +419,7 @@
             this.MinimizeBox = false;
             this.Name = "frmNhanVien";
             this.ShowInTaskbar = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.Manual;
             this.Text = "Quản lý nhân viên";
             this.grpThongTin.ResumeLayout(false);
             this.grpThongTin.PerformLayout();
