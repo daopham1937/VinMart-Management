@@ -43,6 +43,8 @@ namespace VinMart
                 return;
             }
 
+            lblNguoiDung.Text = "Xin chào, " + Session.TenDangNhap;
+
             // Kiểm tra vai trò
             PhanQuyen();
         }

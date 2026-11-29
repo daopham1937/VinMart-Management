@@ -99,17 +99,19 @@
             // 
             // lblNguoiDung
             // 
+            this.lblNguoiDung.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNguoiDung.AutoSize = true;
-            this.lblNguoiDung.Location = new System.Drawing.Point(983, 47);
+            this.lblNguoiDung.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNguoiDung.Location = new System.Drawing.Point(958, 35);
             this.lblNguoiDung.Name = "lblNguoiDung";
-            this.lblNguoiDung.Size = new System.Drawing.Size(130, 20);
+            this.lblNguoiDung.Size = new System.Drawing.Size(155, 25);
             this.lblNguoiDung.TabIndex = 2;
             this.lblNguoiDung.Text = "Xin chào, Admin";
             // 
             // lblTenHeThong
             // 
             this.lblTenHeThong.AutoSize = true;
-            this.lblTenHeThong.Location = new System.Drawing.Point(25, 35);
+            this.lblTenHeThong.Location = new System.Drawing.Point(37, 39);
             this.lblTenHeThong.Name = "lblTenHeThong";
             this.lblTenHeThong.Size = new System.Drawing.Size(208, 20);
             this.lblTenHeThong.TabIndex = 1;
@@ -118,9 +120,10 @@
             // lblLogo
             // 
             this.lblLogo.AutoSize = true;
-            this.lblLogo.Location = new System.Drawing.Point(75, 10);
+            this.lblLogo.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLogo.Location = new System.Drawing.Point(78, 9);
             this.lblLogo.Name = "lblLogo";
-            this.lblLogo.Size = new System.Drawing.Size(83, 20);
+            this.lblLogo.Size = new System.Drawing.Size(120, 29);
             this.lblLogo.TabIndex = 0;
             this.lblLogo.Text = "VINMART";
             // 
@@ -137,6 +140,7 @@
             // 
             // lblPhienBan
             // 
+            this.lblPhienBan.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblPhienBan.AutoSize = true;
             this.lblPhienBan.Font = new System.Drawing.Font("Segoe UI Light", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPhienBan.ForeColor = System.Drawing.Color.DimGray;
@@ -169,6 +173,7 @@
             // 
             // pnlTrangChu
             // 
+            this.pnlTrangChu.AutoScroll = true;
             this.pnlTrangChu.Controls.Add(this.grpHuongDan);
             this.pnlTrangChu.Controls.Add(this.lblMoTa);
             this.pnlTrangChu.Controls.Add(this.lblChaoMung);
@@ -181,11 +186,13 @@
             // 
             // grpHuongDan
             // 
+            this.grpHuongDan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpHuongDan.Controls.Add(this.lblHuongDan);
             this.grpHuongDan.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grpHuongDan.Location = new System.Drawing.Point(25, 515);
             this.grpHuongDan.Name = "grpHuongDan";
-            this.grpHuongDan.Size = new System.Drawing.Size(560, 77);
+            this.grpHuongDan.Size = new System.Drawing.Size(656, 77);
             this.grpHuongDan.TabIndex = 3;
             this.grpHuongDan.TabStop = false;
             this.grpHuongDan.Text = "HƯỚNG DẪN SỬ DỤNG";
@@ -223,6 +230,8 @@
             // 
             // grpTongQuan
             // 
+            this.grpTongQuan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpTongQuan.Controls.Add(this.pnlTongNhanVien);
             this.grpTongQuan.Controls.Add(this.pnlTongHoaDon);
             this.grpTongQuan.Controls.Add(this.pnlDoanhThu);
@@ -280,6 +289,8 @@
             // 
             // pnlTongHoaDon
             // 
+            this.pnlTongHoaDon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlTongHoaDon.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(247)))), ((int)(((byte)(237)))));
             this.pnlTongHoaDon.Controls.Add(this.lblMoTaHoaDon);
             this.pnlTongHoaDon.Controls.Add(this.lblTieuDeHoaDon);
