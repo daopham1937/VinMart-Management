@@ -217,42 +217,6 @@ namespace VinMart.BUS
         }
 
 
-
-        public bool CapNhatTrangThai(int maTK, bool trangThai)
-        {
-            // 1. Kiểm tra quyền Admin
-            if (!Session.LaAdmin)
-                throw new Exception("Bạn không có quyền quản lý tài khoản!");
-
-            // 2. Kiểm tra tài khoản được chọn
-            if (maTK <= 0)
-                throw new Exception("Vui lòng chọn tài khoản!");
-
-            // 3. Không cho Admin tự khóa tài khoản
-            if (maTK == Session.MaTK && !trangThai)
-                throw new Exception(
-                    "Không thể tự khóa tài khoản đang đăng nhập!");
-
-            TaiKhoanDAL dal = new TaiKhoanDAL();
-
-            // 4. Kiểm tra khi MỞ KHÓA tài khoản
-            if (trangThai)
-            {
-                bool nhanVienHoatDong =
-                    dal.NhanVienDangHoatDongTheoTaiKhoan(maTK);
-
-                if (!nhanVienHoatDong)
-                {
-                    throw new Exception(
-                        "Không thể mở khóa tài khoản vì nhân viên " +
-                        "đã ngừng hoạt động hoặc không tồn tại!");
-                }
-            }
-
-            // 5. Cập nhật trạng thái tài khoản
-            return dal.CapNhatTrangThai(maTK, trangThai);
-        }
-
         public bool DatLaiMatKhau(int maTK, string matKhauMoi)
         {
             // 1. Kiểm tra quyền Admin
@@ -286,6 +250,25 @@ namespace VinMart.BUS
             TaiKhoanDAL dal = new TaiKhoanDAL();
 
             return dal.DatLaiMatKhau(maTK, matKhauHash);
+        }
+        public bool XoaTaiKhoan(int maTK)
+        {
+            // Kiểm tra quyền Admin
+            if (!Session.LaAdmin)
+                throw new Exception(
+                    "Bạn không có quyền xóa tài khoản!");
+
+            // Kiểm tra tài khoản được chọn
+            if (maTK <= 0)
+                throw new Exception(
+                    "Vui lòng chọn tài khoản cần xóa!");
+
+            // Không cho phép tự xóa tài khoản
+            if (maTK == Session.MaTK)
+                throw new Exception(
+                    "Bạn không thể xóa tài khoản đang đăng nhập!");
+
+            return taiKhoanDAL.XoaTaiKhoan(maTK);
         }
 
     }

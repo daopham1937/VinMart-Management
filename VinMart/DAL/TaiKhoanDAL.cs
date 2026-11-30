@@ -300,25 +300,6 @@ namespace VinMart.DAL
                 return cmd.ExecuteNonQuery() == 1;
             }
         }
-
-        public bool CapNhatTrangThai(int maTK, bool trangThai)
-        {
-            string sql = @"
-        UPDATE dbo.TaiKhoan
-        SET TrangThai = @TrangThai
-        WHERE MaTK = @MaTK";
-
-            using (SqlConnection conn = DbConnection.GetConnection())
-            using (SqlCommand cmd = new SqlCommand(sql, conn))
-            {
-                cmd.Parameters.Add("@MaTK", SqlDbType.Int).Value = maTK;
-                cmd.Parameters.Add("@TrangThai", SqlDbType.Bit).Value = trangThai;
-
-                conn.Open();
-
-                return cmd.ExecuteNonQuery() == 1;
-            }
-        }
         public bool NhanVienDangHoatDongTheoTaiKhoan(int maTK)
         {
             string sql = @"
@@ -362,7 +343,23 @@ namespace VinMart.DAL
                 return cmd.ExecuteNonQuery() == 1;
             }
         }
+        public bool XoaTaiKhoan(int maTK)
+        {
+            string sql = @"
+        DELETE FROM dbo.TaiKhoan
+        WHERE MaTK = @MaTK";
 
+            using (SqlConnection conn = DbConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaTK", SqlDbType.Int)
+                    .Value = maTK;
+
+                conn.Open();
+
+                return cmd.ExecuteNonQuery() == 1;
+            }
+        }
 
     }
 }

@@ -229,71 +229,56 @@ namespace VinMart.GUI.TaiKhoan
                     MessageBox.Show("Không tìm thấy tài khoản cần sửa!");
                 }
             }
-            catch (Exception ex)
-            {
+            catch (Exception ex) {
                 MessageBox.Show(
                     "Lỗi cập nhật tài khoản:\n" + ex.Message);
             }
         }
         private void btnKhoa_Click(object sender, EventArgs e)
         {
-            if (maTaiKhoanDangChon <= 0)
-            {
-                MessageBox.Show("Vui lòng chọn tài khoản cần khóa hoặc mở khóa!");
+            if (maTaiKhoanDangChon <= 0) {
+                MessageBox.Show(
+                    "Vui lòng chọn tài khoản cần xóa!");
                 return;
             }
 
             try
             {
-                // Trạng thái hiện tại trên Form
-                bool dangHoatDong = chkTrangThai.Checked;
-
-                // Đảo trạng thái
-                bool trangThaiMoi = !dangHoatDong;
-
-                string hanhDong = trangThaiMoi ? "mở khóa" : "khóa";
-
                 DialogResult xacNhan = MessageBox.Show(
-                    "Bạn có chắc chắn muốn " + hanhDong + " tài khoản này?",
-                    "Xác nhận",
+                    "Bạn có chắc chắn muốn xóa tài khoản "
+                    + txtTenDangNhap.Text + " không?\n\n"
+                    + "Tài khoản sẽ bị xóa vĩnh viễn!",
+                    "Xác nhận xóa",
                     MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                    MessageBoxIcon.Warning);
 
                 if (xacNhan != DialogResult.Yes)
                     return;
 
-                bool ketQua = taiKhoanBUS.CapNhatTrangThai(
-                    maTaiKhoanDangChon,
-                    trangThaiMoi);
+                bool ketQua = taiKhoanBUS.XoaTaiKhoan(
+                    maTaiKhoanDangChon);
 
-                if (ketQua)
-                {
+                if (ketQua){
                     MessageBox.Show(
-                        (trangThaiMoi ? "Mở khóa" : "Khóa")
-                        + " tài khoản thành công!");
+                        "Xóa tài khoản thành công!",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
 
-                    // Xóa lựa chọn hiện tại
-                    maTaiKhoanDangChon = -1;
-                    txtMaTK.Clear();
-                    txtTenDangNhap.Clear();
-                    txtMatKhau.Clear();
-                    cboVaiTro.SelectedIndex = -1;
-                    chkTrangThai.Checked = true;
-                    cboNhanVien.Enabled = true;
-
-                    // Cập nhật giao diện
-                    TaiDanhSachTaiKhoan();
-                    TaiDanhSachNhanVien();
+                    btnLamMoi_Click(sender, e);
                 }
-                else
-                {
-                    MessageBox.Show("Không tìm thấy tài khoản!");
+                else{
+                    MessageBox.Show(
+                        "Không tìm thấy tài khoản cần xóa!");
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Không thể thay đổi trạng thái tài khoản!\n" + ex.Message);
+                    "Lỗi xóa tài khoản:\n" + ex.Message,
+                    "Thông báo lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 

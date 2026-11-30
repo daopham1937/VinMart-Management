@@ -248,7 +248,41 @@ namespace VinMart.DAL
                 }
             }
         }
+        public bool XoaNhanVien(int maNV)
+        {
+            string sql = @"
+        IF EXISTS (
+            SELECT 1 FROM dbo.HoaDon
+            WHERE MaNV = @MaNV
+        )
+        BEGIN
+            THROW 50001,
+            N'Nhân viên đã lập hóa đơn, không thể xóa!', 1;
+        END;
 
+        IF EXISTS (
+            SELECT 1 FROM dbo.TaiKhoan
+            WHERE MaNV = @MaNV
+        )
+        BEGIN
+            THROW 50002,
+            N'Vui lòng xóa tài khoản liên kết trước!', 1;
+        END;
+
+        DELETE FROM dbo.NhanVien
+        WHERE MaNV = @MaNV;";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(sql, conn))
+            {
+                cmd.Parameters.Add("@MaNV", SqlDbType.Int)
+                    .Value = maNV;
+
+                conn.Open();
+
+                return cmd.ExecuteNonQuery() > 0;
+            }
+        }
 
         public DataTable TimKiemNhanVien(string tuKhoa)
         {

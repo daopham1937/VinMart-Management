@@ -174,6 +174,24 @@ namespace VinMart.BUS
 
             return dal.TimKiemNhanVien(tuKhoa);
         }
+        public bool XoaNhanVien(int maNV)
+        {
+            if (!Session.LaAdmin)
+                throw new Exception(
+                    "Bạn không có quyền xóa nhân viên!");
+
+            if (maNV <= 0)
+                throw new Exception(
+                    "Vui lòng chọn nhân viên cần xóa!");
+
+            if (maNV == Session.MaNV)
+                throw new Exception(
+                    "Bạn không thể xóa chính mình!");
+
+            NhanVienDAL dal = new NhanVienDAL();
+
+            return dal.XoaNhanVien(maNV);
+        }
 
     }
 }

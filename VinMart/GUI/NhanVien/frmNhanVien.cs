@@ -254,67 +254,35 @@ namespace VinMart.GUI.NhanVien
         {
             if (maNhanVienDangChon <= 0)
             {
-                MessageBox.Show("Vui lòng chọn nhân viên!");
+                MessageBox.Show("Vui lòng chọn nhân viên cần xóa!");
                 return;
             }
 
             try
             {
-                // Lấy trạng thái thực tế từ dòng đang chọn
-                DataGridViewRow row = dgvNhanVien.CurrentRow;
-
-                if (row == null ||
-                    Convert.ToInt32(row.Cells["MaNV"].Value)
-                        != maNhanVienDangChon)
-                {
-                    MessageBox.Show("Vui lòng chọn lại nhân viên!");
-                    return;
-                }
-
-                bool trangThaiHienTai =
-                    Convert.ToBoolean(row.Cells["TrangThai"].Value);
-
-                bool trangThaiMoi = !trangThaiHienTai;
-
-                string hanhDong = trangThaiMoi
-                    ? "kích hoạt lại"
-                    : "ngừng hoạt động";
-
                 DialogResult xacNhan = MessageBox.Show(
-                    "Bạn có chắc chắn muốn " + hanhDong
-                    + " nhân viên này?",
-                    "Xác nhận",
+                    "Bạn có chắc chắn muốn xóa nhân viên "
+                    + txtHoTen.Text + " không?\n\n"
+                    + "Dữ liệu sẽ bị xóa vĩnh viễn!",
+                    "Xác nhận xóa",
                     MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                    MessageBoxIcon.Warning);
 
                 if (xacNhan != DialogResult.Yes)
                     return;
 
-                bool ketQua = nhanVienBUS.CapNhatTrangThai(
-                    maNhanVienDangChon,
-                    trangThaiMoi);
+                bool ketQua = nhanVienBUS.XoaNhanVien(
+                    maNhanVienDangChon);
 
                 if (ketQua)
                 {
                     MessageBox.Show(
-                        "Đã " + hanhDong + " nhân viên thành công!");
+                        "Xóa nhân viên thành công!",
+                        "Thông báo",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
 
-                    maNhanVienDangChon = -1;
-                    TaiDanhSachNhanVien();
-                    dgvNhanVien.ClearSelection();
-
-                    txtMaNV.Clear();
-                    txtHoTen.Clear();
-                    txtSDT.Clear();
-                    txtDiaChi.Clear();
-
-                    cboGioiTinh.SelectedIndex = -1;
-                    cboChucVu.SelectedIndex = -1;
-
-                    dtpNgaySinh.Value = DateTime.Today;
-                    dtpNgaySinh.Checked = false;
-
-                    chkTrangThai.Checked = true;
+                    btnLamMoi_Click(sender, e);
                 }
                 else
                 {
@@ -324,8 +292,10 @@ namespace VinMart.GUI.NhanVien
             catch (Exception ex)
             {
                 MessageBox.Show(
-                    "Lỗi thay đổi trạng thái nhân viên:\n"
-                    + ex.Message);
+                    "Lỗi xóa nhân viên:\n" + ex.Message,
+                    "Thông báo lỗi",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
             }
         }
 

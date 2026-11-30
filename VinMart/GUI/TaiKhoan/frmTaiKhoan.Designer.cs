@@ -32,7 +32,7 @@
             this.grpThongTin = new System.Windows.Forms.GroupBox();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.btnDatLaiMatKhau = new System.Windows.Forms.Button();
-            this.btnKhoa = new System.Windows.Forms.Button();
+            this.btnXoa = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.btnThem = new System.Windows.Forms.Button();
             this.chkTrangThai = new System.Windows.Forms.CheckBox();
@@ -69,7 +69,7 @@
             // 
             this.grpThongTin.Controls.Add(this.btnLamMoi);
             this.grpThongTin.Controls.Add(this.btnDatLaiMatKhau);
-            this.grpThongTin.Controls.Add(this.btnKhoa);
+            this.grpThongTin.Controls.Add(this.btnXoa);
             this.grpThongTin.Controls.Add(this.btnSua);
             this.grpThongTin.Controls.Add(this.btnThem);
             this.grpThongTin.Controls.Add(this.chkTrangThai);
@@ -123,20 +123,20 @@
             this.btnDatLaiMatKhau.UseVisualStyleBackColor = false;
             this.btnDatLaiMatKhau.Click += new System.EventHandler(this.btnDatLaiMatKhau_Click);
             // 
-            // btnKhoa
+            // btnXoa
             // 
-            this.btnKhoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
-            this.btnKhoa.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnKhoa.FlatAppearance.BorderSize = 0;
-            this.btnKhoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnKhoa.ForeColor = System.Drawing.Color.White;
-            this.btnKhoa.Location = new System.Drawing.Point(243, 228);
-            this.btnKhoa.Name = "btnKhoa";
-            this.btnKhoa.Size = new System.Drawing.Size(100, 40);
-            this.btnKhoa.TabIndex = 14;
-            this.btnKhoa.Text = "Khóa";
-            this.btnKhoa.UseVisualStyleBackColor = false;
-            this.btnKhoa.Click += new System.EventHandler(this.btnKhoa_Click);
+            this.btnXoa.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(220)))), ((int)(((byte)(38)))), ((int)(((byte)(38)))));
+            this.btnXoa.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnXoa.FlatAppearance.BorderSize = 0;
+            this.btnXoa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnXoa.ForeColor = System.Drawing.Color.White;
+            this.btnXoa.Location = new System.Drawing.Point(243, 228);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(100, 40);
+            this.btnXoa.TabIndex = 14;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = false;
+            this.btnXoa.Click += new System.EventHandler(this.btnKhoa_Click);
             // 
             // btnSua
             // 
@@ -364,7 +364,7 @@
         private System.Windows.Forms.Label lblVaiTro;
         private System.Windows.Forms.Button btnLamMoi;
         private System.Windows.Forms.Button btnDatLaiMatKhau;
-        private System.Windows.Forms.Button btnKhoa;
+        private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Button btnSua;
         private System.Windows.Forms.Button btnThem;
         private System.Windows.Forms.DataGridView dgvTaiKhoan;
