@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using VinMart.DAL;
 
 namespace VinMart.BUS
@@ -26,20 +22,26 @@ namespace VinMart.BUS
                 return hoaDonDAL.LayChiTietHoaDon(maHD);
             }
 
-            public DataTable TimKiemHoaDon(string tuKhoa)
+        public DataTable TimKiemHoaDon(string tuKhoa)
+        {
+            if (string.IsNullOrWhiteSpace(tuKhoa))
             {
-                int maHD;
-
-                if (!int.TryParse(tuKhoa, out maHD) || maHD <= 0)
-                {
-                    throw new Exception(
-                        "Vui lòng nhập mã hóa đơn hợp lệ.");
-                }
-
-                return hoaDonDAL.TimKiemHoaDon(maHD);
+                throw new Exception(
+                    "Vui lòng nhập từ khóa tìm kiếm.");
             }
 
-            public DataTable LocHoaDonTheoNgay(
+            tuKhoa = tuKhoa.Trim();
+
+            if (tuKhoa.Length > 100)
+            {
+                throw new Exception(
+                    "Từ khóa không được vượt quá 100 ký tự.");
+            }
+
+            return hoaDonDAL.TimKiemHoaDon(tuKhoa);
+        }
+
+        public DataTable LocHoaDonTheoNgay(
                 DateTime tuNgay, DateTime denNgay)
             {
                 if (tuNgay.Date > denNgay.Date)
