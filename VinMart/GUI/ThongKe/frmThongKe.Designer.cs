@@ -99,7 +99,7 @@
             // 
             // pnlDuongKe
             // 
-            this.pnlDuongKe.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            this.pnlDuongKe.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlDuongKe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(25)))), ((int)(((byte)(140)))), ((int)(((byte)(45)))));
             this.pnlDuongKe.Location = new System.Drawing.Point(20, 80);
@@ -326,7 +326,7 @@
             // 
             // pnlBieuDoDoanhThu
             // 
-            this.pnlBieuDoDoanhThu.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            this.pnlBieuDoDoanhThu.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlBieuDoDoanhThu.BackColor = System.Drawing.Color.White;
             this.pnlBieuDoDoanhThu.Controls.Add(this.chartDoanhThu);
@@ -334,13 +334,13 @@
             this.pnlBieuDoDoanhThu.Location = new System.Drawing.Point(20, 280);
             this.pnlBieuDoDoanhThu.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlBieuDoDoanhThu.Name = "pnlBieuDoDoanhThu";
-            this.pnlBieuDoDoanhThu.Size = new System.Drawing.Size(498, 458);
+            this.pnlBieuDoDoanhThu.Size = new System.Drawing.Size(525, 458);
             this.pnlBieuDoDoanhThu.TabIndex = 6;
             // 
             // chartDoanhThu
             // 
-            this.chartDoanhThu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.chartDoanhThu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.chartDoanhThu.BorderlineWidth = 0;
             chartArea1.AlignmentOrientation = ((System.Windows.Forms.DataVisualization.Charting.AreaAlignmentOrientations)((System.Windows.Forms.DataVisualization.Charting.AreaAlignmentOrientations.Vertical | System.Windows.Forms.DataVisualization.Charting.AreaAlignmentOrientations.Horizontal)));
@@ -396,7 +396,7 @@
             series1.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
             series1.Name = "DoanhThu";
             this.chartDoanhThu.Series.Add(series1);
-            this.chartDoanhThu.Size = new System.Drawing.Size(478, 403);
+            this.chartDoanhThu.Size = new System.Drawing.Size(505, 403);
             this.chartDoanhThu.TabIndex = 1;
             this.chartDoanhThu.Click += new System.EventHandler(this.chart1_Click);
             // 
@@ -415,21 +415,21 @@
             // 
             // pnlBieuDoSanPham
             // 
-            this.pnlBieuDoSanPham.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            this.pnlBieuDoSanPham.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left)));
             this.pnlBieuDoSanPham.BackColor = System.Drawing.Color.White;
             this.pnlBieuDoSanPham.Controls.Add(this.chartSanPham);
             this.pnlBieuDoSanPham.Controls.Add(this.lblTieuDeBieuDoSanPham);
-            this.pnlBieuDoSanPham.Location = new System.Drawing.Point(520, 240);
+            this.pnlBieuDoSanPham.Location = new System.Drawing.Point(566, 280);
             this.pnlBieuDoSanPham.Margin = new System.Windows.Forms.Padding(2, 3, 2, 3);
             this.pnlBieuDoSanPham.Name = "pnlBieuDoSanPham";
-            this.pnlBieuDoSanPham.Size = new System.Drawing.Size(485, 402);
+            this.pnlBieuDoSanPham.Size = new System.Drawing.Size(604, 458);
             this.pnlBieuDoSanPham.TabIndex = 7;
             // 
             // chartSanPham
             // 
-            this.chartSanPham.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
-            | System.Windows.Forms.AnchorStyles.Left)
+            this.chartSanPham.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.chartSanPham.BorderlineWidth = 0;
             chartArea2.AxisX.Enabled = System.Windows.Forms.DataVisualization.Charting.AxisEnabled.True;
@@ -481,7 +481,7 @@
             series2.LegendText = "Số lượng đã bán";
             series2.Name = "SanPhamDaBan";
             this.chartSanPham.Series.Add(series2);
-            this.chartSanPham.Size = new System.Drawing.Size(451, 357);
+            this.chartSanPham.Size = new System.Drawing.Size(570, 413);
             this.chartSanPham.TabIndex = 2;
             // 
             // lblTieuDeBieuDoSanPham
