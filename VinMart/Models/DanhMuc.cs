@@ -1,0 +1,15 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace VinMart.Models
+{
+    public class DanhMuc
+    {
+        public int MaDM { get; set; }
+        public string TenDM { get; set; }
+        public string MoTa { get; set; }
+    }
+}
