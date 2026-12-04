@@ -30,10 +30,6 @@ namespace VinMart.GUI.ThongKe
             KhoiTaoGiaoDien();
         }
 
-        // =========================
-        // 1. KHOI TAO GIAO DIEN
-        // =========================
-
         private void KhoiTaoGiaoDien()
         {
             BoGocPanel(pnlDoanhThu, 15);
@@ -113,10 +109,6 @@ namespace VinMart.GUI.ThongKe
             capNhat();
         }
 
-        // =========================
-        // 2. TAI DU LIEU THONG KE
-        // =========================
-
         private void frmThongKe_Load(object sender, EventArgs e)
         {
             TaiThongKe();
@@ -141,10 +133,6 @@ namespace VinMart.GUI.ThongKe
                 );
             }
         }
-
-        // =========================
-        // 3. THONG KE TONG QUAN
-        // =========================
 
         private void TaiThongKeTongQuan()
         {
@@ -206,10 +194,6 @@ namespace VinMart.GUI.ThongKe
 
             return Convert.ToInt64(row[tenCot]);
         }
-
-        // =========================
-        // 4. BIEU DO DOANH THU
-        // =========================
 
         private void KhoiTaoBieuDoDoanhThu()
         {
@@ -286,10 +270,6 @@ namespace VinMart.GUI.ThongKe
             chartDoanhThu.Invalidate();
         }
 
-        // =========================
-        // 5. BIEU DO TOP 10 SAN PHAM
-        // =========================
-
         private void KhoiTaoBieuDoSanPham()
         {
             chartSanPham.Series.Clear();
@@ -365,10 +345,6 @@ namespace VinMart.GUI.ThongKe
 
             chartSanPham.Invalidate();
         }
-
-        // =========================
-        // 6. CAC SU KIEN DESIGNER CU
-        // =========================
 
         private void lblTieuDe_Click(object sender, EventArgs e)
         {
