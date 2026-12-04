@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using VinMart.Models;
 
 namespace VinMart.DAL
@@ -14,11 +12,15 @@ namespace VinMart.DAL
         public int ThanhToan(
             int maNV,
             string phuongThucTT,
-            List<ChiTietHoaDon> gioHang)
+            List<ChiTietHoaDon> gioHang,
+            int? maKH = null)
         {
             if (maNV <= 0)
+            {
                 throw new Exception("Mã nhân viên không hợp lệ.");
-
+            }
+            if (maKH.HasValue && maKH.Value <= 0)
+                throw new Exception("Mã khách hàng không hợp lệ.");
             if (phuongThucTT != "Tiền mặt" &&
                 phuongThucTT != "Chuyển khoản")
                 throw new Exception("Phương thức thanh toán không hợp lệ.");
@@ -41,7 +43,7 @@ namespace VinMart.DAL
                             INSERT INTO dbo.HoaDon
                                 (MaNV, MaKH, TongTien, PhuongThucTT)
                             OUTPUT INSERTED.MaHD
-                            VALUES (@MaNV, NULL, 0, @PhuongThucTT)";
+                            VALUES (@MaNV, @MaKH, 0, @PhuongThucTT)";
 
                         int maHD;
 
@@ -51,12 +53,16 @@ namespace VinMart.DAL
                             cmd.Parameters.Add("@MaNV", SqlDbType.Int).Value = maNV;
                             cmd.Parameters.Add("@PhuongThucTT", SqlDbType.NVarChar, 30)
                                 .Value = phuongThucTT;
-
+                            cmd.Parameters.Add("@MaKH", SqlDbType.Int)
+                                .Value = maKH.HasValue
+                                ? (object)maKH.Value
+                                : DBNull.Value;
                             maHD = Convert.ToInt32(cmd.ExecuteScalar());
                         }
 
                         // 2. Lưu từng sản phẩm và trừ tồn kho
-                        foreach (ChiTietHoaDon item in gioHang)
+                        foreach (ChiTietHoaDon item in
+                                gioHang.OrderBy(x => x.MaSanPham))
                         {
                             if (item.MaSanPham <= 0 ||
                                 item.SoLuong <= 0 ||
@@ -121,6 +127,7 @@ namespace VinMart.DAL
                             {
                                 cmd.Parameters.Add("@MaSP", SqlDbType.Int)
                                     .Value = item.MaSanPham;
+
                                 cmd.Parameters.Add("@SoLuong", SqlDbType.Int)
                                     .Value = item.SoLuong;
 
@@ -131,7 +138,6 @@ namespace VinMart.DAL
                                         " không còn đủ hàng hoặc đã ngừng bán.");
                                 }
                             }
-
                             string sqlChiTiet = @"
                                 INSERT INTO dbo.ChiTietHoaDon
                                     (MaHD, MaSP, SoLuong, DonGia)
@@ -186,7 +192,16 @@ namespace VinMart.DAL
                     }
                     catch
                     {
-                        transaction.Rollback();
+                        try
+                        {
+                            transaction.Rollback();
+                        }
+                        catch (Exception rollbackEx)
+                        {
+                            System.Diagnostics.Debug.WriteLine(
+                                "Lỗi Rollback: " + rollbackEx.Message);
+                        }
+
                         throw;
                     }
                 }
@@ -200,10 +215,16 @@ namespace VinMart.DAL
             nv.HoTen AS TenNhanVien,
             hd.NgayLap,
             hd.TongTien,
-            hd.PhuongThucTT
+            hd.PhuongThucTT,
+            hd.MaKH,
+            ISNULL(kh.HoTen, N'Khách lẻ') AS TenKhachHang,
+            ISNULL(kh.SoDienThoai, '') AS SoDienThoai,
+            ISNULL(kh.DiaChi, N'') AS DiaChi
         FROM dbo.HoaDon hd
         INNER JOIN dbo.NhanVien nv
             ON hd.MaNV = nv.MaNV
+        LEFT JOIN dbo.KhachHang kh
+            ON hd.MaKH = kh.MaKH
         ORDER BY hd.NgayLap DESC, hd.MaHD DESC";
 
             using (SqlConnection conn = DbConnection.GetConnection())
@@ -257,10 +278,16 @@ namespace VinMart.DAL
             nv.HoTen AS TenNhanVien,
             hd.NgayLap,
             hd.TongTien,
-            hd.PhuongThucTT
+            hd.PhuongThucTT,
+            hd.MaKH,
+            ISNULL(kh.HoTen, N'Khách lẻ') AS TenKhachHang,
+            ISNULL(kh.SoDienThoai, '') AS SoDienThoai,
+            ISNULL(kh.DiaChi, N'') AS DiaChi
         FROM dbo.HoaDon hd
         INNER JOIN dbo.NhanVien nv
             ON hd.MaNV = nv.MaNV
+        LEFT JOIN dbo.KhachHang kh
+            ON hd.MaKH = kh.MaKH
         WHERE hd.MaHD = @MaHD";
 
             using (SqlConnection conn = DbConnection.GetConnection())
@@ -269,6 +296,55 @@ namespace VinMart.DAL
                 {
                     cmd.Parameters.Add("@MaHD", SqlDbType.Int)
                         .Value = maHD;
+
+                    using (SqlDataAdapter adapter =
+                        new SqlDataAdapter(cmd))
+                    {
+                        DataTable dt = new DataTable();
+                        adapter.Fill(dt);
+                        return dt;
+                    }
+                }
+            }
+        }
+
+        public DataTable TimKiemHoaDon(string tuKhoa)
+        {
+            string sql = @"
+        SELECT
+            hd.MaHD,
+            nv.HoTen AS TenNhanVien,
+            hd.NgayLap,
+            hd.TongTien,
+            hd.PhuongThucTT,
+            hd.MaKH,
+            ISNULL(kh.HoTen, N'Khách lẻ') AS TenKhachHang,
+            ISNULL(kh.SoDienThoai, '') AS SoDienThoai,
+            ISNULL(kh.DiaChi, N'') AS DiaChi
+        FROM dbo.HoaDon hd
+        INNER JOIN dbo.NhanVien nv
+            ON hd.MaNV = nv.MaNV
+        LEFT JOIN dbo.KhachHang kh
+            ON hd.MaKH = kh.MaKH
+        WHERE hd.MaHD = TRY_CONVERT(INT, @TuKhoa)
+           OR ISNULL(kh.HoTen, N'Khách lẻ') LIKE @TimKiem
+           OR kh.SoDienThoai LIKE @TimKiem
+        ORDER BY hd.NgayLap DESC, hd.MaHD DESC";
+
+            using (SqlConnection conn = DbConnection.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(sql, conn))
+                {
+                    cmd.Parameters.Add("@TuKhoa", SqlDbType.NVarChar, 100)
+                        .Value = tuKhoa;
+
+                    string mauTimKiem = tuKhoa
+                        .Replace("[", "[[]")
+                        .Replace("%", "[%]")
+                        .Replace("_", "[_]");
+
+                    cmd.Parameters.Add("@TimKiem", SqlDbType.NVarChar, 302)
+                        .Value = "%" + mauTimKiem + "%";
 
                     using (SqlDataAdapter adapter =
                         new SqlDataAdapter(cmd))
@@ -289,10 +365,16 @@ namespace VinMart.DAL
             nv.HoTen AS TenNhanVien,
             hd.NgayLap,
             hd.TongTien,
-            hd.PhuongThucTT
+            hd.PhuongThucTT,
+            hd.MaKH,
+            ISNULL(kh.HoTen, N'Khách lẻ') AS TenKhachHang,
+            ISNULL(kh.SoDienThoai, '') AS SoDienThoai,
+            ISNULL(kh.DiaChi, N'') AS DiaChi
         FROM dbo.HoaDon hd
         INNER JOIN dbo.NhanVien nv
             ON hd.MaNV = nv.MaNV
+        LEFT JOIN dbo.KhachHang kh
+            ON hd.MaKH = kh.MaKH
         WHERE hd.NgayLap >= @TuNgay
           AND hd.NgayLap < @DenNgay
         ORDER BY hd.NgayLap DESC, hd.MaHD DESC";

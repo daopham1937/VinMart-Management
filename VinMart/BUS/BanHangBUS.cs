@@ -124,16 +124,28 @@ namespace VinMart.BUS
                 });
             }
         }
+        public void LamMoiGioHang()
+        {
+            gioHang.Clear();
+        }
 
         // 6. Xóa sản phẩm khỏi giỏ hàng
         public void XoaKhoiGio(int maSanPham)
         {
+            if (maSanPham <= 0)
+            {
+                throw new Exception(
+                    "Mã sản phẩm không hợp lệ!");
+            }
+
             ChiTietHoaDon chiTiet = gioHang.FirstOrDefault(
                 x => x.MaSanPham == maSanPham);
 
             if (chiTiet == null)
+            {
                 throw new Exception(
                     "Không tìm thấy sản phẩm trong giỏ hàng!");
+            }
 
             gioHang.Remove(chiTiet);
         }
@@ -145,13 +157,28 @@ namespace VinMart.BUS
         }
 
         // 8. Thanh toán
-        public int ThanhToan(int maNV, string phuongThucTT)
+        public int ThanhToan(
+            int maNV,
+            string phuongThucTT,
+            int? maKH = null)
         {
             if (maNV <= 0)
-                throw new Exception("Mã nhân viên không hợp lệ!");
+            {
+                throw new Exception(
+                    "Mã nhân viên không hợp lệ.");
+            }
+
+            if (maKH.HasValue && maKH.Value <= 0)
+            {
+                throw new Exception(
+                    "Mã khách hàng không hợp lệ.");
+            }
 
             if (gioHang.Count == 0)
-                throw new Exception("Giỏ hàng đang trống!");
+            {
+                throw new Exception(
+                    "Giỏ hàng đang trống!");
+            }
 
             if (phuongThucTT != "Tiền mặt" &&
                 phuongThucTT != "Chuyển khoản")
@@ -161,7 +188,10 @@ namespace VinMart.BUS
             }
 
             int maHD = hoaDonDAL.ThanhToan(
-                maNV, phuongThucTT, LayGioHang());
+                maNV,
+                phuongThucTT,
+                LayGioHang(),
+                maKH);
 
             gioHang.Clear();
 
