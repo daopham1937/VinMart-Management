@@ -56,8 +56,12 @@ namespace VinMart.DAL
             using (SqlConnection conn = DbConnection.GetConnection())
             {
                 string query = @"
+            IF @SoDienThoai IS NOT NULL
+             AND EXISTS (SELECT 1 FROM KhachHang WHERE SoDienThoai = @SoDienThoai)
+              THROW 50001, N'Số điện thoại này đã tồn tại.', 1;
+
             INSERT INTO KhachHang (HoTen, SoDienThoai, DiaChi)
-            VALUES (@HoTen, @SoDienThoai, @DiaChi)";
+              VALUES (@HoTen, @SoDienThoai, @DiaChi)";
 
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {

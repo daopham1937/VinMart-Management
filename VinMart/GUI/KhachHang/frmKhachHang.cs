@@ -133,6 +133,10 @@ namespace VinMart.GUI.KhachHang
                 {
                     thongBao = "Không thể xóa khách hàng vì khách hàng đã phát sinh hóa đơn.";
                 }
+                else if (sqlEx.Number == 50001)
+                {
+                    thongBao = sqlEx.Message;
+                }
                 else
                 {
                     thongBao += "\nChi tiết: " + sqlEx.Message;
